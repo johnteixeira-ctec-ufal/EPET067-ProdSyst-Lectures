@@ -1,0 +1,277 @@
+---
+title: "Exercício: Diagrama de Fases e Flash"
+subtitle: "EPET-067 Instalações de Produção Petrolíferas — Notas de Aula 09"
+author:
+  - name: Jonathan da Cunha Teixeira
+    affiliation: Universidade Federal de Alagoas (UFAL), Centro de Tecnologia (CTEC), Curso de Engenharia de Petróleo
+    email: jonathan.teixeira@ctec.ufal.br
+abstract: |
+  Estas notas consolidam, por meio de um estudo de caso integrador (base direta do Projeto Computacional 2 e da Lista 04), o projeto e a otimização termodinâmica de um trem de separação multiestágio alimentado pela corrente de chegada do *manifold* (1 kmol/s). Compara-se o cálculo simplificado via equação de Wilson modificada frente à simulação rigorosa com Peng–Robinson no DWSIM para uma mistura real de 14 componentes ($\text{N}_2, \text{CO}_2$ e $\text{C}_1\text{--}\text{C}_{10}$), detalhando o equacionamento exato das métricas de superfície ($q_{\bar{o}}$, $q_{\bar{g}}$, RGO total e $B_o$), a otimização das pressões intermediárias e o acoplamento sistêmico entre a pressão do 1º separador, a contrapressão nos poços (Análise Nodal) e o consumo de potência de compressão (Guo, Liu & Tan, 2017, Cap. 10 e 11; Stanko, 2022, Cap. 2, 4 e Apêndice G; Jansen, 2020, Cap. 2 e 8).
+keywords: [trem de separação, otimização de estágios, recuperação de líquido, RGO, fator volume de formação, Wilson vs. Peng-Robinson, DWSIM, acoplamento poço-superfície]
+lang: pt-BR
+other-links:
+  - text: "Página da Aula 09"
+    href: "../09-exercise-phase-diagram-flash.html"
+    icon: "journal-text"
+  - text: "Slides RevealJS (09)"
+    href: "../../slides/09-exercise-phase-diagram-flash.html"
+    icon: "easel"
+  - text: "Slides em PDF (09)"
+    href: "../../slides/pdf/09-exercise-phase-diagram-flash.pdf"
+    icon: "file-earmark-pdf"
+  - text: "Lista 04 (AB2)"
+    href: "../../assignments/lista-04.html"
+    icon: "pencil-square"
+  - text: "Projeto Computacional 2 (AB2)"
+    href: "../../assignments/projeto-02.html"
+    icon: "pencil-square"
+  - text: "Índice de Aulas (Lectures)"
+    href: "../index.html"
+    icon: "collection"
+  - text: "Início do Curso"
+    href: "../../index.html"
+    icon: "house"
+---
+
+::: {.callout-note appearance="simple"}
+**Navegação na disciplina:** [🏠 Início do Curso](../../index.html) · [📖 Índice de Aulas](../index.html) · [📋 Página da Aula 09](../09-exercise-phase-diagram-flash.html) · [🎞️ Slides (RevealJS)](../../slides/09-exercise-phase-diagram-flash.html) · [⬇️ Slides (PDF)](../../slides/pdf/09-exercise-phase-diagram-flash.pdf) · [📝 Lista 04](../../assignments/lista-04.html) · [📝 Projeto Computacional 2](../../assignments/projeto-02.html)
+:::
+
+::: {.callout-tip title="Como estudar com estas notas expandidas"}
+Este manuscrito reorganiza integralmente os slides da **Aula 09** em texto corrido e os aprofunda com blocos adicionais de engenharia (**Fundamentação teórica**, **Nota de engenharia**, **Observação** e **Atenção / Armadilha**), além de uma **Síntese de Engenharia e Integração Sistêmica** baseada nos livros-texto de **Guo, Liu & Tan (2017)**, **Stanko (2022)** e **Jansen (2020)**. Utilize os links acima (ou na barra lateral direita) para alternar entre o manuscrito, os slides interativos RevealJS, a página da aula e as listas/projetos associados.
+:::
+
+# Caracterização da corrente do *manifold* e fatores operacionais da separação {#sec-1}
+
+Na chegada à unidade de produção, o fluido multifásico proveniente do *manifold* reflete a mistura combinada dos poços produtores. Suas características composicionais, termodinâmicas e hidrodinâmicas (regime de golfadas, espumas, emulsões, parafinas e contaminantes ácidos) condicionam todo o desempenho do trem de separação (Guo, Liu & Tan, 2017, Cap. 10).
+
+## Produção de hidrocarbonetos
+
+***Produzir, separar***, transportar e armazenar fluidos de petróleo são as principais responsabilidades de um engenheiro de petróleo e gás natural.
+
+![Produção de hidrocarbonetos](img/production-scheme.png){fig-align="center" width="70%"}
+
+## Facilidades de Produção
+
+![Facilidades de Produção offshore](img/process-diagrama-og-2.png){fig-align="center" width="70%"}
+
+![Facilidades de Produção especificações das correntes.](img/process-diagram-og-vals.png){fig-align="center" width="70%"}
+
+## Separação de óleo e gás produzidos
+
+![Imagem de um separador trifásico.](img/sep.png){fig-align="center" width="70%"}
+
+![Separação da água, óleo e gás produzidos](img/sep-description.png){fig-align="center" width="70%"}
+
+## Características da corrente de fluxo
+
+Tipos de fluidos/fases dependerá de:
+
+* Tipos de poços/reservatório
+  * gás seco (<span style="color:red;">gás</span> <span style="color:blue;">água</span>)
+  * gás condensado ([não-]retrógrado) (<span style="color:red;">gás</span>, <span style="color:orange;">condensados</span>, <span style="color:blue;">água</span>)
+  * óleo ([não-]retrógrado) (<span style="color:red;">gás</span>, <span style="color:green;">óleo</span>, <span style="color:orange;">condensados</span>, <span style="color:blue;">água</span>)
+
+Poderá ser uma mistura:
+* heterogênea
+* Homogênea (emulsão, espuma)
+
+Separação completa dependerá de:
+* Pressão
+* Temperatura
+* Densidade
+* Composição
+
+::: {.callout-note title="Nota de engenharia: Diagnóstico composicional rápido das duas misturas do exercício"}
+Observe a natureza física das duas composições estudadas nesta aula (**Jansen, 2020, §2.4; McCain, 1990**):
+
+- **Mistura ternária didática ($50\%\;\text{C}_1$, $20\%\;\text{C}_3$, $30\%\;\text{C}_{10}$)**: o propano ($\text{C}_3$) atua como **componente-chave intermediário (*swing component*)** — ele é leve o suficiente para escapar para o gás se a despressurização for brusca, mas pesado o suficiente para ser retido no óleo de tanque ($\text{C}_{10}$) se o escalonamento de pressões for bem projetado!
+- **Mistura de 14 componentes ($42{,}9\%\;\text{C}_1$, $\sim 13{,}3\%\;\text{C}_2\text{--}\text{C}_6$, $43{,}3\%\;\text{C}_7\text{--}\text{C}_{10}$, mais $\text{N}_2$ e $\text{CO}_2$)**: representa um **óleo leve rico em intermediários** ($\text{C}_7\text{+}$ acima de $43\%$ molar garante forte fase líquida, enquanto a fração $\text{C}_3\text{--}\text{C}_6$ responde diretamente à otimização dos estágios de separação).
+:::
+
+## Fatores que afetam a separação
+
+![Características da corrente de fluxo](img/stream-types.png){fig-align="center" width="70%"}
+
+* Vazão de gás e líquido
+* Pressão e temperatura de operação e projeto
+* Regime de fluxo (Slugging ou Surging)
+* Propriedades físicas (densidade, compressibilidade,…)
+* Presença de impurezas (parafina, areia, calcário,…)
+* Tendências de formação de espuma do óleo
+* Tendências corrosivas dos líquidos ou gases
+
+::: {.callout-warning title="Atenção / Armadilha: Fenômenos não ideais de garantia de escoamento dentro dos separadores"}
+O cálculo *flash* assume **equilíbrio termodinâmico instantâneo e separação mecânica perfeita** ($100\%$ de eficiência física entre gás e líquido). Em campo (**Stanko, 2022, Cap. 7; Guo et al., 2017, §10.2**), quatro perturbações violam essa hipótese ideal e exigem margens de projeto:
+
+1. **Golfadas (*slugging* hidrodinâmico ou severo de *riser*)**: ondas intermitentes de líquido inundam o vaso, reduzindo a área livre de gás e provocando arraste de líquido (*carryover*) para os compressores;
+2. **Espumas (*foaming*)**: bolhas estabilizadas por asfaltenos/resinas reduzem drasticamente a capacidade efetiva de gás e enganam sensores de nível por flutuador (exigindo injeção de antiespumante siliconado e maior tempo de retenção);
+3. **Emulsões estáveis água-em-óleo**: exigem aquecimento, desemulsificante químico a montante do *choke*/*manifold* e campo eletrostático a jusante;
+4. **Deposição de parafinas, incrustações (*scale*) e areia**: entopem extratores de névoa tipo *wire-mesh*, chicanas e válvulas de descarga `LV`.
+:::
+
+# Modelagem em cascata: código simplificado (Wilson) versus DWSIM (Peng–Robinson) {#sec-2}
+
+Primeiro avalia-se uma mistura ternária sintética ($\text{C}_1, \text{C}_3, \text{C}_{10}$) em 3 estágios com $K_i$ de Wilson + Rachford–Rice + densidades por Peng–Robinson, permitindo acompanhar analiticamente a cascata molar de cada estágio antes de passar à composição multicomponente completa.
+
+## Simulação de Produção (Programa/scripts fornecido)
+
+![Simulação de Produção (Programa fornecido)](https://i.ytimg.com/vi/GXYRgQ0zvq8/maxresdefault.jpg){fig-align="center" width="70%"}
+
+![Ilustração do flowsheet no HYSYS, porém utilizaremos o DWSIM](img/process-sim.png){fig-align="center" width="70%"}
+
+::: {.callout-important title="Fundamentação teórica: Por que a equação de Wilson diverge de Peng–Robinson em altas pressões?"}
+No programa simplificado, as constantes de equilíbrio são estimadas pela correlação de Wilson $K_i = (p_{c,i}/p)\exp[5{,}373(1+\omega_i)(1 - T_{c,i}/T)]$, que assume comportamento ideal independentemente do meio solvente. A $50\text{--}80\text{ bar}$ (1º estágio), a fase vapor densa dissolve mais pesados do que um gás ideal ($\phi_i^V < 1$ para pesados) e a fase líquida rica em metano afasta-se fortemente da lei de Raoult: Wilson **não captura a convergência $K_i \to 1$** em alta pressão, errando significativamente a partição do metano e do propano no separador HP! No tanque atmosférico ($1{,}01325\text{ bar}$), onde $\phi_i^V \approx 1$, ambos os modelos aproximam-se muito mais. Explicar essa diferença física é ponto central da avaliação desta aula e do [Projeto Computacional 2](../../assignments/projeto-02.html).
+:::
+
+## Composição da linha do manifold (Programas)
+
+| componente |  fração molar |
+| ---------  | ---------- |
+| Metano     | 0.5 |
+| Propano    | 0.2 |
+| Decano     | 0.3 |
+
+### Condições nos estágios de separação
+
+| processo | T(°C) | P (bar) |
+| -------- | ----- | ------- |
+| estágio 1| 70 | 50 |
+| estágio 2| 50 | 35 |
+| estágio 3 (tanque de estoque)| 15.66 | 1.01325 |
+
+![Condições nos estágios de separação](img/3stages-sep.png){fig-align="center" width="70%"}
+
+## Requerido
+
+Considerando uma linha de fluxo de 1 kmol/s, calcule o seguinte:
+* Composições de líquido e gás nos separadores e fração molar (V) de cada estágio (Use a equação de Wilson modificada para estimar as razões de equilíbrio Ki e o equação de Rachford-Rice, conforme programas fornecidos)
+
+* Estimar a vazão (em Sm³/d) de óleo e gás de superfície e a produção de GOR. Para isso você terá que: 
+    1. Calcular a composição do óleo e gás de superfície, 
+    2. calcular o fluxo molar de gás e óleo
+    3. Calcule a densidade de óleo e gás de superfície. (Para calcular densidades usando a Equação de Estado de Peng Robinson).
+* Comparar com a composição sorteado (usando sua matrícula)
+
+::: {.callout-important title="Nota de engenharia: Formulário completo da cascata molar para $q_{\bar{o}}$, $q_{\bar{g}}$, RGO e $B_o$"}
+Seja $\dot{n}_0 = 1\text{ kmol/s} = 86\,400\text{ kmol/d}$ ($8{,}64\times 10^7\text{ mol/d}$) a vazão molar de alimentação do 1º estágio. Em um trem de $N_{est}$ estágios em cascata sem reciclo de condensado, **apenas a corrente líquida $\dot{n}_{L,k}$ do estágio $k$ alimenta o estágio $k+1$** ($z_{i,k+1} = x_{i,k}$):
+
+$$\dot{n}_{L,k} = \dot{n}_{L,k-1}\,(1 - V_k), \qquad \dot{n}_{V,k} = \dot{n}_{L,k-1}\,V_k \qquad (k = 1,\dots,N_{est};\; \dot{n}_{L,0} = \dot{n}_0)$$
+
+Ao final do último estágio (tanque em condições-padrão $p_{sc} = 1{,}01325\text{ bar}, T_{sc} = 15{,}66\ ^\circ\text{C} = 288{,}81\text{ K}$):
+
+1. **Fração molar global recuperada como óleo estabilizado**: $\eta_{L,\text{molar}} = \dfrac{\dot{n}_{L,N_{est}}}{\dot{n}_0} = \prod_{k=1}^{N_{est}} (1 - V_k)$;
+2. **Vazão volumétrica de óleo de superfície ($q_{\bar{o}}$)**: com a massa molar média do óleo de tanque $M_{o,st} = \sum_i x_{i,N_{est}} M_i$ [$\text{kg/kmol}$] e sua massa específica $\rho_{o,st}$ [$\text{kg/m}^3$] calculada por Peng–Robinson em $(p_{sc}, T_{sc})$:
+   $$q_{\bar{o}}\;[\text{Sm}^3/\text{d}] = \frac{86\,400 \cdot \dot{n}_{L,N_{est}}\;[\text{kmol/s}] \cdot M_{o,st}\;[\text{kg/kmol}]}{\rho_{o,st}\;[\text{kg/m}^3]} = \frac{86\,400\,\dot{n}_{L,N_{est}}\,Z_{L,st}\,R\,T_{sc}}{p_{sc}}$$
+3. **Vazão volumétrica total de gás produzido ($q_{\bar{g}}$)**: somando os mols de gás liberados em **todos** os estágios, $\dot{n}_{V,\text{tot}} = \sum_{k=1}^{N_{est}} \dot{n}_{V,k} = \dot{n}_0 - \dot{n}_{L,N_{est}}$, e convertendo para volume nas condições-padrão ($Z_{g,sc} \approx 1$ ou calculado por PR para a mistura gasosa combinada $y_{i,\text{tot}} = \sum_k \dot{n}_{V,k} y_{i,k} / \dot{n}_{V,\text{tot}}$):
+   $$q_{\bar{g}}\;[\text{Sm}^3/\text{d}] = \frac{86\,400 \cdot \dot{n}_{V,\text{tot}}\;[\text{kmol/s}] \cdot Z_{g,sc}\,R\,T_{sc}}{p_{sc}}$$
+4. **Razão Gás–Óleo de produção (RGO total)**:
+   $$\mathrm{RGO}\;[\text{Sm}^3/\text{Sm}^3] = \frac{q_{\bar{g}}}{q_{\bar{o}}}$$
+5. **Fator volume de formação do óleo ($B_o$)** (referido à corrente líquida na entrada ou condição de reservatório $V_{L,\text{in}}$): $B_o = \dot{V}_{L,\text{in}} / q_{\bar{o}}$ (**Stanko, 2022, §4.1 e Apêndice G**).
+:::
+
+# Estudo paramétrico da mistura de 14 componentes, otimização e integração sistêmica {#sec-3}
+
+Aplicação ao fluido de 14 componentes ($1\text{ kmol/s}$ a $75\ ^\circ\text{C}$ e $65\text{ bar}$), investigando o número de estágios (1 a 4), a otimização de $(p_3, T_3)$ para mínima RGO e a sensibilidade à pressão de operação do 1º estágio ($80, 50$ e $30\text{ bar}$).
+
+## Composição da linha do manifold (DWSIM)
+
+| componente |  fração molar |
+| ---------  | ---------- |
+| Nitrogênio | 0.003672 |
+| CO2        | 0.001092 |
+| Metano     | 0.429256 |
+| Etano     | 0.046897 |
+| Propano    | 0.029618 |
+| i‐butano   | 0.014919 |
+| n‐butano   | 0.009325 |
+| i‐pentano  | 0.008446 |
+| n‐pentano  | 0.005030 |
+| Hexano     | 0.018433 |
+| Heptano    | 0.041418 |
+| Octano     | 0.049891 |
+| Nonano     | 0.038403 |
+| Decano     | 0.303600 |
+
+
+### Condições nos estágios de separação
+
+| processo | T(°C) | P (bar) |
+| -------- | ----- | ------- |
+| estágio 1| 75 | 65 |
+| estágio 2| 65 | 20 |
+| estágio 3| 60 | 2 |
+| Condição padrão (tanque de estoque) | 15.66 | 1.01325 |
+
+### Requerido
+
+Considerando uma linha de fluxo de 1 kmol/s, calcule o seguinte:
+1. Altere o número de estágios: 1, 2 e 4 estágios
+2. Proponha a temperatura e a pressão do 3° estágio (incógnitas $T_3$ e $p_3$) de modo que o GOR seja mínimo (maior recuperação de líquido estável) ao usar 3 estágios
+3. Compare a recuperação de líquido no final do trem de separação para 1, 2 e 3 estágios. Criar um gráfico de recuperação de líquidos no 3° estágio
+4. Mude a composição para uma linha de gás (a ser fornecido)
+5. Análise de sensibilidade da primeira etapa, P (80, 50 a 30)
+
+![Fluxo de trabalho](img/sumary-sep.png){fig-align="center" width="70%"}
+
+::: {.callout-warning title="Nota de engenharia: Visão sistêmica integrada: por que não podemos escolher $p_1$ olhando só para a recuperação de líquido?"}
+Na análise de sensibilidade final do exercício ($p_1 = 80, 50\text{ e }30\text{ bar}$), você observará como a pressão do separador de 1º estágio afeta a recuperação termodinâmica de líquido. Porém, como engenheiro de produção integrado, **jamais otimize $p_1$ isoladamente da rede a montante e da compressão a jusante**:
+
+- **Efeito a montante (Poços e Análise Nodal — [Aula 04](../04-nodal-analysis/index.html))**: elevar $p_1$ de $30\text{ bar}$ para $80\text{ bar}$ impõe $+50\text{ bar}$ de contrapressão na saída das *flowlines*, o que encurta drasticamente a duração do *plateau* dos poços (ou exige bombas/elevação artificial mais potentes)!
+- **Efeito no próprio vaso (Dimensionamento — [Aula 07](../07-prod-syst-calc/index.html))**: baixar $p_1$ de $80\text{ bar}$ para $30\text{ bar}$ reduz $\rho_g$ em $\sim 2{,}7\times$, aumentando a vazão volumétrica in-situ e a velocidade do gás — exigindo um separador HP de diâmetro muito maior pela equação de Souders–Brown;
+- **Efeito a jusante (Compressão de Exportação/*Gas-Lift*)**: se o gasoduto de exportação opera a $200\text{ bar}$, baixar a sucção do compressor principal de $80\text{ bar}$ ($r_p = 2{,}5$) para $30\text{ bar}$ ($r_p = 6{,}7$) multiplica o número de estágios e o consumo de potência elétrica/turbina de compressão ($W_{\text{comp}} \propto \ln(p_{desc}/p_{suc})$)!
+
+O ponto ótimo de projeto da UEP é aquele que maximiza o valor econômico global do sistema **Reservatório $\to$ Poço $\to$ Rede $\to$ Separação $\to$ Compressão** respeitando todas as restrições operacionais.
+:::
+
+# Síntese de Engenharia e Integração Sistêmica {#sec-sintese}
+A tabela abaixo sintetiza as respostas qualitativas esperadas na análise paramétrica deste exercício integrador e do [Projeto Computacional 2](../../assignments/projeto-02.html), servindo como guia de verificação física dos seus resultados numéricos:
+
+| Variável Manipulada | Efeito sobre Vazão de Óleo Estabilizado ($q_{\bar{o}}$) e °API | Efeito sobre RGO Total e $B_o$ | Impacto Integrado nos Demais Subsistemas da UEP |
+|:---|:---|:---|:---|
+| **Aumento de 1 $\to$ 2 $\to$ 3 estágios** | **Cresce significativamente** de $1 \to 2 \to 3$ (retém $\text{C}_3\text{--}\text{C}_6$); ganho marginal pequeno de $3 \to 4$ | **RGO diminui** e **$B_o$ diminui** até estabilizar em 3–4 estágios | Aumenta CAPEX/espaço de vasos e malhas de controle ([Aula 05](../05-flow-diagram-system/index.html)), mas reduz potência total de recompressão |
+| **Otimização de $p_2, p_3$ intermediárias** | Apresenta **máximo interior** bem definido próximo (mas não idêntico) à razão geométrica $R_p$ | Apresenta **mínimo interior** de RGO correspondente ao máximo de líquido | Define as pressões de sucção dos estágios *booster* (VRU / compressor MP) |
+| **Redução das temperaturas dos separadores ($T_k \downarrow$)** | Aumenta a retenção de leves/intermediários no líquido dos separadores, mas atenção ao *flash* final no tanque! | Reduz RGO nos estágios quentes, porém leves excessivos podem vaporizar no tanque se RVP estourar | Resfriamento exige trocadores/utilidades; temperaturas muito baixas sob alta pressão agravam risco de **hidratos** e **parafinas** e dificultam quebra de **emulsão água–óleo** |
+| **Redução da pressão do 1º estágio ($p_1: 80 \to 30\text{ bar}$)** | Altera o ponto inicial da cascata no envelope de fases (avaliar curva específica do fluido) | Altera partição de gás entre 1º estágio (HP) e estágios seguintes | **Ganha vazão nos poços** (menor contrapressão nodal na [Aula 04](../04-nodal-analysis/index.html)), mas **encarece separador HP** (Souders–Brown) e **eleva fortemente a potência de compressão** |
+
+# Perguntas de revisão {#sec-revisao}
+
+1. Explique passo a passo como converter os resultados molares ($V_k, x_{i,k}, y_{i,k}$) de um trem de três *flashes* em cascata nas grandezas de engenharia de superfície: $q_{\bar{o}}$ [$\text{Sm}^3/\text{d}$], $q_{\bar{g}}$ [$\text{Sm}^3/\text{d}$], RGO [$\text{Sm}^3/\text{Sm}^3$] e $B_o$.
+2. Por que a otimização da pressão de um estágio intermediário ($p_2$ ou $p_3$) exibe um mínimo interior para a RGO total (e máximo para $q_{\bar{o}}$), tanto para pressões muito próximas do estágio anterior quanto muito próximas do tanque?
+3. Compare fisicamente as previsões da equação empírica de Wilson com as da EOS de Peng–Robinson a $65\text{ bar}$ no 1º separador, explicando qual componente da mistura ternária ($\text{C}_1, \text{C}_3, \text{C}_{10}$) é mais sensível.
+4. Discuta o acoplamento integrado entre a escolha da pressão do 1º estágio ($p_1$), a curva de energia requerida na Análise Nodal dos poços (Aula 04), o diâmetro do separador HP (Aula 07) e a potência do sistema de compressão de gás.
+5. Por que reduzir excessivamente a temperatura de um separador trifásico pode prejudicar o tratamento de óleo e água mesmo quando favorece a condensação termodinâmica de hidrocarbonetos leves?
+6. Se a alimentação do *manifold* mudar de um óleo leve para um gás condensado rico, o que muda na proporção entre as cargas de gás e líquido dos separadores e qual critério (Souders–Brown ou tempo de retenção) passa a dominar o dimensionamento?
+
+# Referências {#sec-referencias}
+
+1. Van Ness, H. C., Abbott, M. M.,_ Smith, J. M., Swihart, M. T. - Introdução a engenharia química termodinâmica, Ed McGran Hill, 9ª ed., 2022
+1. Sandler, S. I. Engenharia Bioquímica, Química e termodinâmica. Wiley, 5ª Ed, 2020
+1. [Manual do DWSIM](https://dwsim.inforside.com.br/docs/mobile/tech_manual.pdf)
+1. Guo, B.; Liu, X.; Tan, X. *Petroleum Production Engineering*. 2nd ed., Elsevier, 2017 (Cap. 10 — *Separation Systems*, pp. 262–293; Cap. 11 — *Transportation Systems: Pumps and Compressors*).
+1. Jansen, J.-D. *Nodal Analysis of Oil and Gas Production Systems*. SPE Textbook Series, Vol. 20, 2020 (Cap. 2 — Comportamento de fases; Cap. 8 — Desempenho integrado do sistema).
+1. Stanko, M. *Petroleum Production Systems — Compendium* (TPG4230 / TPG4245). NTNU, Trondheim, v. 1.7.3, 2022 (Cap. 4 — Propriedades de fluidos e variação com separação; Cap. 7 — Garantia de escoamento, espumas e emulsões; Apêndice G — Expressão da RGO de campo).
+
+# Material complementar e associações na disciplina {#sec-associacoes .unnumbered}
+
+Este manuscrito integra o ecossistema da disciplina **EPET-067 — Instalações de Produção Petrolíferas**. Utilize as associações cruzadas abaixo para transitar entre a apresentação de slides, a página-roteiro da aula, as listas de exercícios/projetos computacionais e as demais aulas conectadas:
+
+- **Apresentação da Aula 09**: [🎞️ Abrir Slides Interativos (RevealJS)](../../slides/09-exercise-phase-diagram-flash.html) · [⬇️ Baixar Slides em PDF](../../slides/pdf/09-exercise-phase-diagram-flash.pdf)
+- **Página da Aula 09 no Site**: [📋 Roteiro, Pré-visualização dos Slides e Resumo](../09-exercise-phase-diagram-flash.html)
+- **Índices Gerais**: [🏠 Página Inicial do Curso](../../index.html) · [📖 Índice de Lectures](../index.html) · [🎞️ Índice de Slides](../../slides/index.html) · [📝 Índice de Listas e Projetos](../../assignments/index.html)
+
+## Listas de exercícios e projetos associados {.unnumbered}
+
+- [📝 **Lista 04** — Separação flash, constantes de equilíbrio e trem de três estágios (AB2)](../../assignments/lista-04.html) ([📄 Enunciado PDF](../../assignments/pdf/hw4.pdf))
+- [📝 **Projeto Computacional 2** — Projeto final: trem de separação, fracionamento de GLP e ciclo Brayton (AB2)](../../assignments/projeto-02.html) ([📄 Enunciado PDF](../../assignments/pdf/EPET-067-projetos-computacionais-train-sep-glp-brayton-cycle.pdf))
+
+## Conexões temáticas com outras aulas {.unnumbered}
+
+- **Aula 04 — Análise Nodal do Sistema de Produção**: [📖 Manuscrito](../04-nodal-analysis/index.html) · [📋 Página da Aula](../04-nodal-analysis.html) · [🎞️ Slides](../../slides/04-nodal-analysis.html)
+- **Aula 06 — Comportamento de Fases e Cálculo Flash**: [📖 Manuscrito](../06-phase-diagram-flash-calcs/index.html) · [📋 Página da Aula](../06-phase-diagram-flash-calcs.html) · [🎞️ Slides](../../slides/06-phase-diagram-flash-calcs.html)
+- **Aula 07 — Projeto de Facilidades de Produção**: [📖 Manuscrito](../07-prod-syst-calc/index.html) · [📋 Página da Aula](../07-prod-syst-calc.html) · [🎞️ Slides](../../slides/07-prod-syst-calc.html)
+- **Aula 08 — DWSIM: Comportamento de Fases e ELV**: [📖 Manuscrito](../08-dwsim/index.html) · [📋 Página da Aula](../08-dwsim.html) · [🎞️ Slides](../../slides/08-dwsim.html)
+
+::: {.callout-note appearance="simple"}
+⬅️ **Aula Anterior (08)**: [📖 DWSIM: Comportamento de Fases e ELV](../08-dwsim/index.html) ([📋 Aula](../08-dwsim.html) · [🎞️ Slides](../../slides/08-dwsim.html))
+:::

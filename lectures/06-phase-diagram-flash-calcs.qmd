@@ -1,0 +1,62 @@
+---
+title: "06 · Comportamento de Fases e Cálculo Flash"
+subtitle: "Envelopes de fases, equações de estado cúbicas (SRK/PR), fugacidade e algoritmo flash ELV"
+lang: pt-BR
+---
+
+::: {.callout-note appearance="simple"}
+**Acesso rápido do módulo 06:** [📖 **Notas de Aula (Manuscript)**](06-phase-diagram-flash-calcs/index.html) · [🎞️ **Slides (RevealJS)**](../slides/06-phase-diagram-flash-calcs.qmd) · [⬇️ **Slides (PDF)**](../slides/pdf/06-phase-diagram-flash-calcs.pdf){target="_blank"} · [📝 Lista 04](../assignments/lista-04.qmd) · [📝 Projeto Computacional 2](../assignments/projeto-02.qmd) · [📄 Lista de Revisão A](../assignments/revisao-a.qmd)
+:::
+
+## Resumo da aula
+
+Estas notas desenvolvem os fundamentos termodinâmicos do comportamento de fases de misturas de hidrocarbonetos e a formulação completa do cálculo *flash* isotérmico ($p, T$) ao longo da trajetória reservatório–poço–separador. Abordam-se a classificação dos cinco tipos de fluidos de reservatório via envelopes $p$–$T$, a geração de tabelas *Black-Oil* a partir de testes PVT de separador, o fator de compressibilidade $Z$ (equação do virial, estados correspondentes e correção ácida de Wichert–Aziz), as equações de estado cúbicas de van der Waals, Soave–Redlich–Kwong (SRK) e Peng–Robinson (PR), o equilíbrio líquido–vapor via igualdade de fugacidades (abordagens $\gamma$–$\phi$, $\phi$–$\phi$ e cartas empíricas GPSA), a equação de Rachford–Rice e a implementação computacional passo a passo do algoritmo *flash* composicional em Julia e Python (Jansen, 2020, Cap. 2 e Apêndice B; Stanko, 2022, Cap. 4 e Apêndices F–G; Guo, Liu & Tan, 2017, Cap. 2 e §10.2.3).
+
+## Material didático integrado
+
+- 📖 [**Ler Notas de Aula Expandidas (Manuscript)**](06-phase-diagram-flash-calcs/index.html) — texto completo com observações de engenharia, formulações detalhadas, tabelas de síntese e perguntas de revisão.
+- 🎞️ [**Abrir Apresentação Interativa em Tela Cheia (Slides RevealJS)**](../slides/06-phase-diagram-flash-calcs.qmd)
+- ⬇️ [**Baixar Apresentação Original em PDF**](../slides/pdf/06-phase-diagram-flash-calcs.pdf){target="_blank"}
+
+### Pré-visualização dos slides (RevealJS)
+
+```{=html}
+<div class="slide-deck-container">
+  <iframe src="../slides/06-phase-diagram-flash-calcs.html" title="Slides 06 — Comportamento de Fases e Cálculo Flash" loading="lazy" allowfullscreen></iframe>
+</div>
+```
+
+## Estrutura das Notas de Aula (*Manuscript*)
+
+Acesse diretamente cada seção do [manuscrito expandido da Aula 06](06-phase-diagram-flash-calcs/index.html):
+
+1. [**Motivação: envelopes de fases e trajetória termodinâmica na produção**](06-phase-diagram-flash-calcs/index.html#sec-1) — Entre o poro do reservatório (alta pressão e alta temperatura) e o tanque de estocagem (pressão atmosférica e temperatura ambiente), a corrente produzida percorre uma trajetória $p$–$T$ que cruza fronteiras de saturação, liberando gás dissolvido ou condensando líquidos.
+2. [**Gases reais, fator $Z$ e equações de estado cúbicas (vdW, SRK, PR)**](06-phase-diagram-flash-calcs/index.html#sec-2) — Nas pressões típicas de reservatórios e separadores primários ($20\text{--}700\text{ bar}$), forças atrativas de dispersão e repulsivas de volume excluído invalidam a lei dos gases ideais.
+3. [**Equilíbrio termodinâmico de fases e fugacidade**](06-phase-diagram-flash-calcs/index.html#sec-3) — A segunda lei da termodinâmica impõe que o equilíbrio entre fases coexistentes ocorra sob igualdade de temperatura, pressão e potencial químico — traduzida operacionalmente na engenharia química e de petróleo pela igualdade de **fugacidades** ($f_i^L = f_i^V$) de cada componente da mistura.
+4. [**Equilíbrio líquido–vapor (ELV) de misturas multicomponentes**](06-phase-diagram-flash-calcs/index.html#sec-4) — Em misturas multicomponentes de hidrocarbonetos com contaminantes ($\text{N}_2, \text{CO}_2, \text{H}_2\text{S}$), as razões de equilíbrio $K_i = y_i/x_i$ dependem não apenas de $p$ e $T$, mas também da própria composição das fases através dos parâmetros de interação binária $k_{ij}$ e regras de mistura.
+5. [**Formulação matemática do cálculo *flash* isotérmico (Rachford–Rice)**](06-phase-diagram-flash-calcs/index.html#sec-5) — Conhecidos $p$, $T$ e a composição molar global $z_i$ que alimenta um nó da tubulação ou um vaso separador, o cálculo *flash* determina a partição molar entre vapor ($V$) e líquido ($L = 1 - V$) e as composições de equilíbrio $y_i$ e $x_i$.
+6. [**Implementação computacional completa do *flash* $\phi$–$\phi$ em Julia e Python**](06-phase-diagram-flash-calcs/index.html#sec-6) — Construção modular e auditável dos seis blocos do algoritmo *flash* com a equação de estado de Peng–Robinson em Julia e em Python, servindo de referência analítica/numérica para validação cruzada com o simulador DWSIM na [Aula 08](08-dwsim/index.html) e aplicação no [Projeto Computacional 2](../assignments/projeto-02.html).
+7. [**Síntese de Engenharia e Integração Sistêmica**](06-phase-diagram-flash-calcs/index.html#sec-sintese) — Quadros comparativos, critérios de validade e visão integrada do sistema.
+8. [**Perguntas de Revisão & Referências**](06-phase-diagram-flash-calcs/index.html#sec-revisao) — 7 questões conceituais/aplicadas e bibliografia comentada.
+
+
+## Listas de exercícios e projetos associados (*Homework*)
+
+::: {.callout-important}
+## Atividades práticas relacionadas à Aula 06
+- [📝 **Lista 04** — Separação flash, constantes de equilíbrio e trem de três estágios (AB2)](../assignments/lista-04.qmd) ([📄 PDF](../assignments/pdf/hw4.pdf){target="_blank"})
+- [📝 **Projeto Computacional 2** — Projeto final: trem de separação, fracionamento de GLP e ciclo Brayton (AB2)](../assignments/projeto-02.qmd) ([📄 PDF](../assignments/pdf/EPET-067-projetos-computacionais-train-sep-glp-brayton-cycle.pdf){target="_blank"})
+- [📄 **Lista de Revisão A** — Propriedades físicas dos fluidos de petróleo e gás natural (com soluções)](../assignments/revisao-a.qmd) ([📄 PDF com soluções](../assignments/pdf/revisao-A.pdf){target="_blank"})
+:::
+
+## Conexões na disciplina
+
+- **Aula 00a — Revisão de Ferramentas Computacionais**: [📋 Página da Aula](00a-review-comp-tools.qmd) · [📖 Manuscrito](00a-review-comp-tools/index.html) · [🎞️ Slides](../slides/00a-review-comp-tools.qmd)
+- **Aula 07 — Projeto de Facilidades de Produção**: [📋 Página da Aula](07-prod-syst-calc.qmd) · [📖 Manuscrito](07-prod-syst-calc/index.html) · [🎞️ Slides](../slides/07-prod-syst-calc.qmd)
+- **Aula 08 — DWSIM: Comportamento de Fases e ELV**: [📋 Página da Aula](08-dwsim.qmd) · [📖 Manuscrito](08-dwsim/index.html) · [🎞️ Slides](../slides/08-dwsim.qmd)
+- **Aula 09 — Exercício: Diagrama de Fases e Flash**: [📋 Página da Aula](09-exercise-phase-diagram-flash.qmd) · [📖 Manuscrito](09-exercise-phase-diagram-flash/index.html) · [🎞️ Slides](../slides/09-exercise-phase-diagram-flash.qmd)
+
+::: {.callout-tip appearance="simple"}
+⬅️ **Aula Anterior (05)**: [Fluxogramas de Processo](05-flow-diagram-system.qmd) ([📖 Manuscrito](05-flow-diagram-system/index.html) · [🎞️ Slides](../slides/05-flow-diagram-system.qmd))  
+➡️ **Aula Próxima (07)**: [Projeto de Facilidades de Produção](07-prod-syst-calc.qmd) ([📖 Manuscrito](07-prod-syst-calc/index.html) · [🎞️ Slides](../slides/07-prod-syst-calc.qmd))
+:::

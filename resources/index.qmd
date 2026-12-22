@@ -1,0 +1,19 @@
+---
+title: "Resources & External Links"
+lang: en
+---
+
+## Computational Environment
+
+- **[Python (Miniforge / Conda)](https://github.com/conda-forge/miniforge)** — `numpy`, `scipy`, `matplotlib`, `jupyter`.
+- **[Julia Language](https://julialang.org/downloads/)** — `Plots.jl`, `DifferentialEquations.jl`.
+- **[DWSIM](https://dwsim.org/)** — open-source process simulator used in the course.
+- **[Quarto CLI](https://quarto.org/docs/get-started/)** — for rendering this site.
+- **[VS Code](https://code.visualstudio.com/)** — with Python, Julia and Quarto extensions.
+
+## Institutional & Academic Portals
+
+- [UFAL Official Portal](https://ufal.br/)
+- [CTEC — Petroleum Engineering Program](https://ctec.ufal.br/graduacao/engenharia-do-petroleo)
+- [CAPES Periodicals Portal](https://www.periodicos.capes.gov.br/)
+- [Prof. Jonathan Teixeira — Academic Homepage](https://johnteixeira-ctec-ufal.github.io)

@@ -1,0 +1,25 @@
+---
+title: "Lista 04"
+subtitle: "Separação flash, constantes de equilíbrio e trem de três estágios (AB2)"
+lang: pt-BR
+---
+
+**Bloco / Etapa:** `AB2`
+
+Cálculo flash isotérmico com constantes de equilíbrio K_i, determinação da composição de líquido e vapor e análise de desempenho de separação multiestágio.
+
+[📄 Baixar enunciado (PDF)](pdf/hw4.pdf){.btn .btn-primary target="_blank"}
+
+## Aulas, Manuscritos e Slides Relacionados
+
+Utilize os recursos abaixo para consultar a teoria, as notas de engenharia expandidas e os exemplos resolvidos necessários para esta atividade:
+
+| Aula | Tópico | Página da Aula | Notas de Aula (*Manuscript*) | Slides (RevealJS & PDF) |
+|:----:|:-------|:--------------:|:----------------------------:|:-----------------------:|
+| **06** | Comportamento de Fases e Cálculo Flash | [📋 Página da Aula 06](../lectures/06-phase-diagram-flash-calcs.qmd) | [📖 Manuscrito 06](../lectures/06-phase-diagram-flash-calcs/index.html) | [🎞️ Slides 06](../slides/06-phase-diagram-flash-calcs.qmd) · [⬇️ PDF](../slides/pdf/06-phase-diagram-flash-calcs.pdf){target="_blank"} |
+| **07** | Projeto de Facilidades de Produção | [📋 Página da Aula 07](../lectures/07-prod-syst-calc.qmd) | [📖 Manuscrito 07](../lectures/07-prod-syst-calc/index.html) | [🎞️ Slides 07](../slides/07-prod-syst-calc.qmd) · [⬇️ PDF](../slides/pdf/07-prod-syst-calc.pdf){target="_blank"} |
+| **09** | Exercício: Diagrama de Fases e Flash | [📋 Página da Aula 09](../lectures/09-exercise-phase-diagram-flash.qmd) | [📖 Manuscrito 09](../lectures/09-exercise-phase-diagram-flash/index.html) | [🎞️ Slides 09](../slides/09-exercise-phase-diagram-flash.qmd) · [⬇️ PDF](../slides/pdf/09-exercise-phase-diagram-flash.pdf){target="_blank"} |
+
+::: {.callout-note appearance="simple"}
+**Navegação rápida:** [📝 Todas as Listas e Projetos](index.qmd) · [📖 Índice de Aulas](../lectures/index.qmd) · [🎞️ Índice de Slides](../slides/index.qmd) · [🏠 Início do Curso](../index.qmd)
+:::

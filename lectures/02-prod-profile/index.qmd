@@ -1,0 +1,364 @@
+---
+title: "Perfil de Produção"
+subtitle: "EPET-067 Instalações de Produção Petrolíferas — Notas de Aula 02"
+author:
+  - name: Jonathan da Cunha Teixeira
+    affiliation: Universidade Federal de Alagoas (UFAL), Centro de Tecnologia (CTEC), Curso de Engenharia de Petróleo
+    email: jonathan.teixeira@ctec.ufal.br
+abstract: |
+  Estas notas estudam o planejamento e o comportamento físico-econômico do perfil de produção (*production scheduling*) de poços e campos de óleo e gás: fases de *ramp-up*, *plateau* (Modo A — vazão controlada via *choke*) e declínio (Modo B — operação no potencial do sistema com *choke* aberto), otimização da altura e duração do *plateau* via Valor Presente Líquido (VPL), impacto dos fluidos associados (água, gás livre e condensado) e fenômenos sensíveis à vazão (*coning*), além do diagnóstico físico dos gargalos de subsuperfície e superfície que determinam o fim do *plateau* (Stanko, 2022, Cap. 1 e §5.2.3; Guo, Liu & Tan, 2017, Cap. 7, 8 e 12; Jansen, 2020, §8.3).
+keywords: [perfil de produção, plateau, declínio de produção, Arps, VPL, cone de água e gás, capacidade de processamento, gargalos]
+lang: pt-BR
+other-links:
+  - text: "Página da Aula 02"
+    href: "../02-prod-profile.html"
+    icon: "journal-text"
+  - text: "Slides RevealJS (02)"
+    href: "../../slides/02-prod-profile.html"
+    icon: "easel"
+  - text: "Slides em PDF (02)"
+    href: "../../slides/pdf/02-prod-profile.pdf"
+    icon: "file-earmark-pdf"
+  - text: "Lista 02 (AB1)"
+    href: "../../assignments/lista-02.html"
+    icon: "pencil-square"
+  - text: "Projeto Computacional 1 (AB1)"
+    href: "../../assignments/projeto-01.html"
+    icon: "pencil-square"
+  - text: "Índice de Aulas (Lectures)"
+    href: "../index.html"
+    icon: "collection"
+  - text: "Início do Curso"
+    href: "../../index.html"
+    icon: "house"
+---
+
+::: {.callout-note appearance="simple"}
+**Navegação na disciplina:** [🏠 Início do Curso](../../index.html) · [📖 Índice de Aulas](../index.html) · [📋 Página da Aula 02](../02-prod-profile.html) · [🎞️ Slides (RevealJS)](../../slides/02-prod-profile.html) · [⬇️ Slides (PDF)](../../slides/pdf/02-prod-profile.pdf) · [📝 Lista 01](../../assignments/lista-01.html) · [📝 Projeto Computacional 1](../../assignments/projeto-01.html)
+:::
+
+::: {.callout-tip title="Como estudar com estas notas expandidas"}
+Este manuscrito reorganiza integralmente os slides da **Aula 02** em texto corrido e os aprofunda com blocos adicionais de engenharia (**Fundamentação teórica**, **Nota de engenharia**, **Observação** e **Atenção / Armadilha**), além de uma **Síntese de Engenharia e Integração Sistêmica** baseada nos livros-texto de **Guo, Liu & Tan (2017)**, **Stanko (2022)** e **Jansen (2020)**. Utilize os links acima (ou na barra lateral direita) para alternar entre o manuscrito, os slides interativos RevealJS, a página da aula e as listas/projetos associados.
+:::
+
+# Cronograma e modos de operação do perfil de produção {#sec-1}
+
+O perfil de produção $q(t)$ é a espinha dorsal técnico-econômica de um ativo de E&P: ele traduz a interação dinâmica entre a depleção do reservatório, a hidráulica dos poços e os limites das instalações de superfície ao longo de décadas de operação, determinando tanto o dimensionamento dos equipamentos (CAPEX) quanto o fluxo de caixa descontado (VPL) do projeto (Stanko, 2022, §1.5 e §5.2.3).
+
+## Sistema de produção (um poço)
+
+![Sistema de produção (Guo, Liu & Tan, 2017)](img/prod-sys.png){fig-align="center" width="70%"}
+
+## Perfil de produção: Intro
+
+Definido após a decisão do programa de produção (*production scheduling*)
+
+* Decisão/Predição de quantos barris/m³ o campo irá produzir e por quanto tempo.
+* Depende de restrições físicas do sistema de produção (capacidade das facilidades, tempo de concessão, preço do HC, etc.).
+* Parâmetros sob grande incerteza
+
+![Adaptado do livro texto Jahn, Cook & Graham (2008)](img/prod-phases.png){fig-align="center" width="70%"}\
+Adaptado do livro texto Jahn, Cook & Graham (2008)
+
+::: {.callout-note title="Fundamentação teórica: As quatro etapas do perfil de vida de um campo e o limite econômico"}
+Conforme **Stanko (2022, §1.5)** e **Jansen (2020, §8.3)**, o histórico completo de produção de um campo convencional exibe quatro estágios distintos:
+
+1. **Construção / *Ramp-up* (*build-up*)**: entrada escalonada de novos poços conforme o cronograma da sonda de perfuração e interligação submarina (*tie-in*), até atingir a capacidade nominal da planta;
+2. **Patamar constante (*Plateau* — Modo A)**: a capacidade potencial de entrega dos poços excede a meta $q_{pl}$; o excesso de energia é dissipado de forma controlada nos *chokes* (ou gerenciado pela abertura gradual de novos poços);
+3. **Declínio (*Decline* — Modo B)**: os *chokes* atingem 100% de abertura (ou os sistemas de elevação artificial/compressão atingem potência máxima) e a vazão passa a seguir a queda natural do potencial de produção $q_{pp}(t)$;
+4. **Abandono no limite econômico ($q_{econ}$)**: a produção é encerrada não quando o reservatório seca fisicamente, mas quando a receita líquida iguala o custo operacional ($q_{econ}\cdot P_{HC}\cdot(1 - \text{royalties}) \approx \mathrm{OPEX}_{fixo+var}$), como exemplificado pelo critério de corte de $7{,}5\times 10^5\text{ Sm}^3/\text{d}$ no [Projeto Computacional 1](../../assignments/projeto-01.html).
+:::
+
+## Modos de operação da produção (perfis)
+
+![Modos de operação da produção (perfis)](img/modos_producao.png){fig-align="center" width="70%"}
+
+## Modo "A" de operação da produção: Modo plateau
+
+Usado em:
+
+* Exige a necessidade de construção de uma infraestrutura ao longo da produção (pré-sal)
+* Campos de dimensões médias a grandes
+* Desenvolvimento de novos campos
+* Desenvolvimento de uma único campo (sem adição de campos periféricos! a menos que o projeto das facilidades comporte tal adição-capacidade poupada de projeto)
+* Tipicamente usado para campos de óleo & gás sob contrato (concessão)
+
+![Modo "A" de operação da produção: Modo plateau](img/plateau_mode.png){fig-align="center" width="70%"}
+
+* Operado a taxa constante (fase controlada)
+* Operado através do ajuste do **choke** para manter a taxa constante.
+* Conforme a pressão estática do reservatório diminui, o choke deve ser ajustado (aberto gradualmente) para manter a **taxa de produção constante**
+
+## Modo "B" de operação da produção: Modo de declínio
+
+Usado em:
+
+* Campos de dimensões pequenas/não-convencional
+* Produzir o máximo possível, no menor tempo possível (curto espaço de tempo)
+* Desenvolvimento de campos satélites, adicionados em linhas de produção pré-existentes de infraestrutura de facilidades (adição na capacidade poupada de projeto)
+
+![Modo "B" de operação da produção: Modo de declínio](img/prod_decline.png){fig-align="center" width="70%"}
+
+* Operado com o choke totalmente aberto, na capacidade (potencial) do sistema (fase "descontrolada")
+* O **choke** está totalmente aberto.
+* Conforme a pressão estática do reservatório diminui enquanto o choke está 100% aberto a taxa de produção mantém o declínio
+
+$$q \propto ({\color{red}p_R} - {\color{blue}p_{sep}})$$
+
+(proporcionalidade aproximada, válida para IPR e TPR lineares; no caso geral $q$ resulta de IPR + TPR, e para gás em termos de $p^2$)
+
+* $p_R$ e $q$ estão $\downarrow$ quando $t\rightarrow\infty$ para $p_{sep}$ cte
+
+![Modo "B" de operação da produção: Modo de declínio](img/decline_prod_mode.png){fig-align="center" width="70%"}
+
+::: {.callout-tip title="Fundamentação teórica: Família de curvas de declínio de Arps na fase pós-*plateau*"}
+Quando o campo entra no Modo B (operação em capacidade plena sob pressão de separação/fundo aproximadamente constante), a evolução temporal da vazão é classicamente descrita pelas **equações empíricas/semi-analíticas de Arps (1945)**, detalhadas em **Guo, Liu & Tan (2017, Cap. 8, Eqs. 8.1–8.25)**:
+
+$$q(t) = \frac{q_i}{\left[1 + b\,D_i\,(t - t_i)\right]^{1/b}}$$
+
+em que $q_i$ é a vazão no início do declínio ($t_i = t_{pl}$), $D_i = -\left.\frac{1}{q}\frac{dq}{dt}\right|_{t_i}$ é a taxa nominal inicial de declínio [$\text{ano}^{-1}$ ou $\text{d}^{-1}$] e $b$ é o expoente hiperbólico ($0 \le b \le 1$):
+
+- **Declínio exponencial ($b = 0$)**: $q(t) = q_i e^{-D_i(t - t_i)}$, característico de reservatórios subsaturados ou de gás seco cujo potencial decresce linearmente com a acumulada ([Aula 03](../03-prod-profile-calcs/index.html));
+- **Declínio hiperbólico ($0 < b < 1$)**: típico de gás em solução (*solution-gas drive*), reservatórios estratificados sem fluxo cruzado e poços com suporte parcial;
+- **Declínio harmônico ($b = 1$)**: $q(t) = q_i / [1 + D_i(t - t_i)]$, associado a segregação gravitacional ou forte influxo de água.
+
+*Atenção*: ajustar curvas de Arps durante a fase de *plateau* (onde a vazão é artificialmente restrita pelo *choke*) é um erro conceitual grave — a análise de declínio (DCA) só é fisicamente válida quando o poço opera no seu limite de capacidade.
+:::
+
+# *Plateau*: dimensionamento técnico-econômico, altura, duração e fluidos associados {#sec-2}
+
+Definir a taxa de *plateau* $q_{pl}$ exige equilibrar objetivos conflitantes: taxas elevadas antecipam receitas no cálculo do VPL, mas encarecem poços e plantas, encurtam o período de utilização plena da UEP e podem deflagrar irrupção precoce de água ou gás no reservatório.
+
+## Como definir o perfil de produção?
+
+Tipicamente avaliado com simulador de reservatório para gerenciamento da produção sob restrição/controle:
+
+* taxa de produção restrita ($q_{target}$ de projeto)
+* BHP mínimo
+
+**Simulação controlando a taxa de produção projetada (ótima $\rightarrow$ VLP), caso contrário $BHP_{min}$**
+
+![Como definir o perfil de produção? (Fonte: OPM Gallery)](https://opm-project.org/wp-content/uploads/2015/10/OPM-Flow.png){fig-align="center" width="70%"}
+
+## Desenvolvimento da produção
+
+O *workflow* utilizado pelas companhias de O&G para computar o perfil de produção (A ou B) realista é a retro-alimentação entre:
+
+* Engenharia de reservatórios
+  * simular modelo 3D sob os controles de $q_{target}(t)\ ou\ p_{wf-mín}(t)\Rightarrow \bar{p}_R$
+
+* Engenharia de produção e facilidades
+  * simular a produção (sim. processo sob condição SS) para cada instante de tempo se $q_{FEED}(t)$ e $p_{wf}(t)$ são viáveis operacionalmente e :moneybag:
+  
+![IPM no desenvolvimento da produção](img/OilReservoir.png){fig-align="center" width="70%"}
+
+## Relação entre comprimento e altura do plateau
+
+![Relação entre comprimento e altura do plateau](img/relationship_qmx_tep.png){fig-align="center" width="70%"}
+
+![Relação entre comprimento e altura do plateau](https://thumbs.dreamstime.com/b/expenses-income-balance-pictured-as-scale-words-to-symbolize-desired-harmony-life-d-illustration-173694059.jpg){fig-align="center" width="70%"}
+
+::: {.callout-tip title="Nota de engenharia: Balanço de volumes do *plateau* e existência de um ótimo econômico de VPL"}
+Em primeira aproximação, o volume recuperado durante o *plateau* é $N_{p,pl} = q_{pl}\cdot t_{pl}\cdot \text{uptime}$. Se uma fração $f_{pl}$ das reservas recuperáveis totais $N_{rec}$ é produzida antes do início do declínio (tipicamente $f_{pl} \approx 0{,}35\text{--}0{,}55$ em óleo e $0{,}55\text{--}0{,}75$ em gás seco), então $t_{pl} = \dfrac{f_{pl}\,N_{rec}}{q_{pl}\cdot\text{uptime}}$. Dobrar $q_{pl}$ corta a duração do *plateau* pela metade.
+
+No estudo analítico de **Stanko (2022, §5.2.3 e Apêndice I)** para um campo *offshore*, demonstra-se por que o VPL apresenta um **máximo interior** em função da capacidade instalada $q_{pl}$ (e do número de poços $N_w$): para taxas muito baixas, o fator de desconto $(1+d)^{-t}$ corroi o valor presente dos barris produzidos décadas no futuro; para taxas excessivamente altas, o salto de CAPEX da planta e de DRILLEX de poços adicionais — que ficarão ociosos logo após um *plateau* curtíssimo — destrói o VPL do projeto.
+:::
+
+## Comprimento X altura do plateau
+
+* Altura do plateau depende de cenários de risco e avaliação econômica, baseados no $N_{PU}$ (*Ultimate cumulative oil production* $\rightarrow$ estimativa de reservas)
+
+$$VPL = \sum_{i=0}^N\frac{CF_i}{(1+d)^i}$$
+
+sendo: $VPL$ Valor Presente Líquido, $CF_i$, fluxo de caixa no i-ésimo ano da produção, $d$ taxa de desconto $[0.05, 0.15]$ (EUA, Noruega, EAU) ou $[0.12, 0.23]$ (Brasil, Venezuela, RU, ...)
+
+![Comprimento X altura do plateau (Adaptado de Jahn, Cook & Graham (2008))](img/prod-phases.png){fig-align="center" width="70%"}\
+Adaptado do livro texto Jahn, Cook & Graham (2008)
+
+$$VPL = Despesas\ + \frac{\Delta Q_p|^6 P_{oil}|^6}{(1+0.08)^6}+ \frac{\Delta Q_p|^7 P_{oil}|^7}{(1+0.08)^7}+ \dots$$
+
+sendo as $Despesas$ normalmente durarem 5-8 anos, $\Delta Q_p|^i$ produção de HC (petróleo/gás) no i-ésimo ano, e $P_{oil}|^i$ preço do HC no i-ésimo ano.
+
+![Relação perfil de produção - comprimento X altura do plateau ](img/relationship_qmx_tep.png){fig-align="center" width="70%"}
+
+* Plateau alto:
+  * Elevado CAPEX (infraestrutura [on|off]shore, facilidades de produção e pipelines)
+  * Elevado DRILLEX
+  * Retorno imediato (needed)
+* Plateau baixo:
+  * baixo CAPEX, DRILLEX
+  * Retorno a longo prazo
+
+![Relação comprimento X altura do plateau](img/relationship_qmx_tep.png){fig-align="center" width="70%"}
+
+## Estimativa da altura e duração do plateau
+
+* Para óleo: 
+  * Altura: 8-12% do $N_{PU}$ por ano
+  * Duração: 3-12 anos
+* Para gás:
+  * Altura: 2-5% do $G_{PU}$ por ano
+  * Duração: 10-30 anos
+
+::: {.callout-note title="Observação: Escolha da taxa de *plateau*: contratos de gás vs. otimização em óleo"}
+Em campos de gás não associado, $q_{pl}$ e a cláusula de flexibilidade sazonal (*swing factor*) são amarrados a contratos de venda de longo prazo (15–30 anos, $2\text{--}5\%$ de $G_{rec}/\text{ano}$) com penalidades severas caso o campo falhe em entregar a vazão contratada (como estudado no [Projeto Computacional 1](../../assignments/projeto-01.html)). Em campos de óleo ($8\text{--}12\%$ de $N_{rec}/\text{ano}$), a meta resulta de otimização de VPL sob restrição técnica da **Taxa Máxima Eficiente (MER — *Maximum Efficient Rate*)** do reservatório.
+:::
+
+## Estimativa da altura|taxa do plateau: Exemplo
+
+Considerando uma reserva de óleo com uma estimativa de 180 MMSTB de reservas recuperáveis (TRR-*Total Recoverable Reserves*, i.e. $N_{PU}=180\times 10^6$ STB) e, admitindo tempo de operação de 90% ao longo do ano, a taxa de produção no plateau será:
+
+$$q_p = \frac{f\cdot N_{PU}}{uptime}$$
+
+sendo: $f$ a fração da $N_{PU}$ estimado por ano, $uptime$ o tempo de atividades/operações no ano $\approx 0.9\cdot 365$. Assim, a taxa de produção no periodo do plateau:
+
+$$q_p = \frac{0.1\cdot (180\times 10^6)}{0.9\cdot 365}\approx 54800\ STB/d$$
+
+
+![Estimativa da altura|taxa do plateau: Exemplo](img/oil-field-prod-profile.png){fig-align="center" width="70%"}
+
+## Altura do plateau e os fluidos associados
+
+* Importante levar em consideração a produção dos fluidos associados à produção de Óleo
+  * Campos de petróleo
+    * gás
+    * água
+
+![Altura do plateau e os fluidos associados](img/gas-field-profile.png){fig-align="center" width="70%"}
+
+* Importante levar em consideração a produção dos fluidos associados à produção de Gás
+  * Campos de gás
+    * condensados
+    * água
+
+![Altura do plateau e os fluidos associados (10.2118/14210-MS)](img/cone-gas-water.jpeg){fig-align="center" width="70%"}
+
+::: {.callout-warning title="Fundamentação teórica: Cone de água e gás (*water/gas coning*) e evolução de RGO e BSW"}
+Em reservatórios com aquífero de fundo (*bottom water*) ou capa de gás (*gas cap*), o *drawdown* $\Delta p = p_R - p_{wf}$ aplicado nos canhoneados deforma localmente os contatos água-óleo (WOC) e gás-óleo (GOC) (**Stanko, 2022, §2.1.6; Guo et al., 2017, §12.3–12.4**). Existe uma **vazão crítica de cone** ($q_{crit} \propto \Delta\rho\, g\, k_h h^2 / (\mu_o B_o)$), resultante do equilíbrio entre forças gravitacionais restauradoras ($\Delta\rho\, g$) e forças viscosas de arraste. Acima de $q_{crit}$, ocorre irrupção (*breakthrough*) rápida de água ou gás livre no poço:
+
+- **Aumento do corte de água (*Water Cut* / BSW)**: eleva a densidade da mistura na coluna ($\rho_m \uparrow$), aumentando drasticamente a perda de carga gravitacional no *tubing* e podendo "matar" o poço por falta de energia de elevação;
+- **Aumento abrupto da RGO**: a princípio reduz o peso hidrostático da coluna, mas logo eleva a perda por atrito em alta velocidade, esgota a energia compressiva do reservatório e satura o sistema de compressão de gás na superfície.
+:::
+
+## Efeitos da taxa do plateau
+
+Taxa elevada de produção:
+
+* Água e o gás produzidos surgirem muito cedo durante a produção ou surgir/serem produzidos muito rapidamente (grandes quantidades) $\rightarrow$ processamento das facilidades poderá não ter capacidade suficiente de processar estas correntes ocorrendo o colapso do sistema de produção .
+
+::: {.callout-warning title="Atenção / Armadilha: Danos mecânicos por *drawdown* excessivo: produção de areia e compactação"}
+Além da irrupção precoce de fluidos indesejados, operar poços com vazões e *drawdowns* acima do limite geomecânico da rocha reservatório (**Guo et al., 2017, Cap. 12 e Cap. 16**) provoca desagregação de formações pouco consolidadas (**produção de areia**, causando erosão severa em telas, *tubing* e *chokes*, conforme [Aula 04](../04-nodal-analysis/index.html)), migração de finos com entupimento de poros (*skin* crescente) e fechamento de fraturas naturais ou canais de alta permeabilidade.
+:::
+
+# Mecanismos físicos do fim do *plateau*, perdas de energia e gargalos {#sec-3}
+
+O *plateau* encerra-se no exato instante em que o potencial máximo entregável pelo sistema integrado cai abaixo da vazão alvo $q_{pl}$ — quer por exaustão da folga de pressão disponível no *choke* frente à depleção do reservatório, quer pela saturação física de alguma unidade de processamento na superfície (água, gás ou líquido total).
+
+## Por que ocorre o fim do plateau?
+
+* ***Capacidade de processamento da facilidade não suporta a taxa de alimentação*** - $q_{\bar{o}}^{max},\ q_{\bar{g}}^{max},q_{\bar{w}}^{max}, q_{l}^{max}$, presença de emulsão e espumas na linha de fluxo, GOR e WC altos precipitadamente $\rightarrow$ altas taxas de produção)
+
+![Por que ocorre o fim do plateau? (Stanko, 2022)](img/bottleneck-plateau.png){fig-align="center" width="70%"}
+
+## Capacidade de processamento da facilidade
+
+$q_{\bar{g}}$ e $q_L$ são $f(A_{sep},p_{sep}, T_{sep},\rho_g,\rho_o,\rho_w,{\color{red}t_{res}})$
+
+![Capacidade de processamento da facilidade](img/bottleneck-sep.png){fig-align="center" width="70%"}![Capacidade de processamento da facilidade](img/process-diagram-og-vals.png){fig-align="center" width="70%"}
+
+* $p_{sep}$ deve ser, **quase sempre exceto em momentos drásticos e com extrema cautela**, mantido constante ao longo da vida de produção, pois $q_{\bar{g}}$ depende da densidade do gás ($p_{sep}$, $T_{sep}$, $Z$) e da capacidade do separador!
+* Consequentemente todos os equipamentos *downstream* devem ter $p$ cte, para funcionamento e rendimento adequados ao dimensionamento das facilidades (*separator train*, desumidificação, adoçamento, decantadores, etc...).
+
+![Capacidade de processamento da facilidade](img/bottleneck-sep.png){fig-align="center" width="70%"}
+
+::: {.callout-important title="Nota de engenharia: Gargalos de superfície e por que $p_{sep}$ é mantida constante"}
+Toda planta de processamento primário possui **quatro tetos operacionais simultâneos**: capacidade máxima de óleo ($q_{\bar{o},\max}$), de líquido total ($q_{L,\max} = q_{\bar{o}} + q_{\bar{w}}$), de tratamento/descarte/reinjeção de água produzida ($q_{\bar{w},\max}$) e de separação/compressão de gás ($q_{\bar{g},\max}$). Em campos maduros de óleo com $\text{BSW} = 80\%$, para produzir $1\,000\text{ Sm}^3/\text{d}$ de óleo é preciso processar $4\,000\text{ Sm}^3/\text{d}$ de água ($5\,000\text{ Sm}^3/\text{d}$ de líquido total): quando $q_{\bar{w}}$ atinge $q_{\bar{w},\max}$, o operador é forçado a fechar poços de alto BSW ou estrangular *chokes*, encerrando o *plateau* de óleo mesmo com pressão abundante no reservatório!
+
+Adicionalmente, reduzir $p_{sep}$ para tentar estender o *plateau* hidráulico exige extrema cautela (**Guo et al., 2017, Cap. 10–11**): uma pressão menor no separador reduz $\rho_g$, aumentando a velocidade superficial do gás dentro do vaso (risco de arraste de gotículas de óleo — *liquid carryover*) e reduzindo a pressão de sucção do compressor de 1º estágio, o que eleva a razão de compressão $r_p = p_{desc}/p_{suc}$ e a potência requerida!
+:::
+
+## Por que ocorre o fim do plateau?
+
+* O sistema de produção não tem **energia** suficiente ou torna-se inviável economicamente o escoamento do reservatório até as facilidades de produção
+
+$$q \propto (P_R - P_{sep}) = \Delta p_{draw} + \Delta p_{tubo} + \Delta p_{pipeline} + \Delta p_{choke}$$
+
+![Sistema de produção de um poço (Guo, Liu & Tan, 2017)](img/prod-sys.png){fig-align="center" width="70%"}
+
+## Perdas de energia ao longo do sistema de produção
+
+$$q \propto ({\color{red}p_R} - {\color{blue}p_{sep}}) = \Delta p_{draw} + \Delta p_{tubo} + \Delta p_{pipeline} + \Delta p_{choke}$$
+
+$$p_R \ e\ \ q \downarrow \ quando\ t\rightarrow\infty \ e\ p_{sep}\ cte$$
+
+![Perdas de energia ao longo do sistema de produção](img/prod_syst_mech.png){fig-align="center" width="70%"}
+
+::: {.callout-tip title="Observação: Balanço de pressões entre reservatório e separador (ponte para as Aulas 03 e 04)"}
+A diferença total de pressão motriz $p_R(t) - p_{sep}$ precisa vencer, em série: (1) o meio poroso e a completação ($\Delta p_{draw}$ — IPR), (2) a elevação hidrostática e o atrito no *tubing* ($\Delta p_{tubo}$ — TPR), (3) a perda controlada na válvula *choke* ($\Delta p_{choke}$) e (4) a linha de fluxo/*riser* até o separador ($\Delta p_{pipeline}$ — FPR). Durante o *plateau*, conforme $p_R(t)$ cai, abre-se o *choke* reduzindo $\Delta p_{choke}$ para manter $q = q_{pl}$ constante. O fim hidráulico do *plateau* ocorre exatamente quando $\Delta p_{choke} \to 0$ (*choke* 100% aberto), tema formalizado quantitativamente nas [Aulas 03](../03-prod-profile-calcs/index.html) e [04](../04-nodal-analysis/index.html).
+:::
+
+## Por que ocorre o fim do plateau?
+
+* Gargalos do sistema de produção:
+  * Aumento de $q_{\bar{o}},q_{\bar{w}},q_{\bar{g}}$;
+  * Problema dos equipamentos rotativos/hidráulicos (compressores, bombas, trocadores de calor, etc.);
+  * Descarte da água/gás de produção (injeção $\rightarrow$ scale|dano|hidratos|etc.);
+  * Produção excessiva de areia;
+  * Problemas em garantir o fluxo nas tubulações;
+  * Aumento do tempo de residência para separação dos fluidos (presença de espumas e emulsões)
+
+![scale em dutos e colunas](img/scale-deposition.png){fig-align="center" width="70%"}
+
+# Síntese de Engenharia e Integração Sistêmica {#sec-sintese}
+Para diagnosticar em campo por que um ativo perdeu (ou está prestes a perder) o *plateau*, o engenheiro de produção deve distinguir claramente entre **limitação hidráulica de entrega** e **limitação de capacidade das facilidades de superfície** (**Stanko, 2022, Cap. 1 e Cap. 7; Guo et al., 2017, Cap. 10–12**):
+
+| Categoria da Causa | Sintoma Operacional Observado | Variável Crítica Atingida | Medidas Típicas de Mitigação / Extensão de *Plateau* |
+|:---|:---|:---|:---|
+| **Depleção natural de energia do reservatório** | *Chokes* a 100% de abertura, $p_{wh}$ mínima, capacidade ociosa na planta | $\Delta p_{choke} \to 0$ ($p_R$ insuficiente para vencer TPR + FPR em $q_{pl}$) | Perfuração adicional (*infill drilling*), injeção de água/gás (manutenção de pressão), elevação artificial (BCS/ESP, *gas-lift*) ou compressão de baixa pressão (*boosting*) |
+| **Degradação do poço / garantia de escoamento** | Queda acelerada de $p_{wh}$ ou vazão em poços específicos sem queda equivalente de $\bar{p}_R$ | Aumento de *skin* ($S \uparrow$) ou redução de diâmetro efetivo ($d_{ef} \downarrow$) | Acidificação/fraturamento (remoção de dano), *pigging* de remoção de parafina, dissolução/inibição de incrustações (*scale*), descarregamento de líquido (*deliquification*) |
+| **Limite de tratamento de água / líquido na superfície** | Poços ainda estrangulados no *choke* ($\Delta p_{choke} > 0$), mas vasos e hidrociclones no limite | $q_{\bar{w}} = q_{\bar{w},\max}$ ou $q_L = q_{L,\max}$ (alto BSW, emulsões estáveis) | Isolamento mecânico de zonas de água (*water shut-off* / válvulas inteligentes ICV), injeção de desemulsificante, *debottlenecking* do trem de tratamento/reinjeção de água |
+| **Limite de manuseio / compressão de gás** | Restrição de produção de óleo imposta por teto de gás ou limite de queima (*flaring*) | $q_{\bar{g}} = q_{\bar{g},\max}$ ou potência/vazão máxima dos compressores | Fechamento seletivo de poços/zonas de alta RGO (*gas coning*), revamping de impelidores de compressão ou ampliação de reinjeção/exportação |
+
+# Perguntas de revisão {#sec-revisao}
+
+1. Diferencie fisicamente e operacionalmente o Modo A (*plateau*) e o Modo B (declínio), explicando qual equipamento regula a transição entre ambos.
+2. Por que o Valor Presente Líquido (VPL) de um campo apresenta um valor ótimo intermediário para a taxa de *plateau* $q_{pl}$, em vez de crescer indefinidamente com o aumento da taxa inicial?
+3. Escreva a equação geral de declínio de Arps e relacione os casos $b=0$, $0<b<1$ e $b=1$ aos mecanismos físicos do reservatório. Por que ela não deve ser ajustada a dados do período de *plateau*?
+4. Explique o mecanismo físico de formação de cone de água (*water coning*) e descreva seus efeitos simultâneos sobre a coluna de produção (TPR) e sobre o separador de superfície.
+5. Por que a pressão do separador primário ($p_{sep}$) é normalmente mantida constante durante a vida do campo, e quais problemas surgem nos separadores e compressores se $p_{sep}$ for reduzida abruptamente?
+6. Como distinguir, a partir de dados operacionais de abertura de *choke*, $p_{wh}$ e níveis/vazões na planta, se o fim do *plateau* foi causado pelo reservatório/poços ou por gargalo nas facilidades?
+
+# Referências {#sec-referencias}
+
+1. Dake, L. P., The Practice of Reservoir Engineering, Develop. in Petr. Science, vol. 36, 2001.
+1. Jahn, Cook, Graham, Introdução à exploração e produção de Hidrocarbonetos, Editora Elsevier, 2ª ed., 2012.
+1. Golan, M, Whitson, C.H. Well Performance, 2nd Ed., Prentice Hall, 1991.
+1. Guo, B., Liu, X., Tan, X. Petroleum Production Engineering. United Kingdom: Elsevier Science. 2017.
+1. Guo, B., Ghalambor, A., Lyons, W. C. Petroleum Production Engineering, A Computer-Assisted Approach. Netherlands: Elsevier Science. 2011.
+1. Jansen, J.-D. *Nodal Analysis of Oil and Gas Production Systems*. SPE Textbook Series, Vol. 20, 2020 (§8.3 — *Field Development Planning and Field Management*, pp. 251–255).
+1. Stanko, M. *Petroleum Production Systems — Compendium* (TPG4230 / TPG4245). NTNU, Trondheim, v. 1.7.3, 2022 (Cap. 1 — *Field Performance*, §1.4–1.7; Cap. 5, §5.2.3 — *Field production profile and economic value*; Apêndice I — VPL analítico).
+
+# Material complementar e associações na disciplina {#sec-associacoes .unnumbered}
+
+Este manuscrito integra o ecossistema da disciplina **EPET-067 — Instalações de Produção Petrolíferas**. Utilize as associações cruzadas abaixo para transitar entre a apresentação de slides, a página-roteiro da aula, as listas de exercícios/projetos computacionais e as demais aulas conectadas:
+
+- **Apresentação da Aula 02**: [🎞️ Abrir Slides Interativos (RevealJS)](../../slides/02-prod-profile.html) · [⬇️ Baixar Slides em PDF](../../slides/pdf/02-prod-profile.pdf)
+- **Página da Aula 02 no Site**: [📋 Roteiro, Pré-visualização dos Slides e Resumo](../02-prod-profile.html)
+- **Índices Gerais**: [🏠 Página Inicial do Curso](../../index.html) · [📖 Índice de Lectures](../index.html) · [🎞️ Índice de Slides](../../slides/index.html) · [📝 Índice de Listas e Projetos](../../assignments/index.html)
+
+## Listas de exercícios e projetos associados {.unnumbered}
+
+- [📝 **Lista 02** — IPR, perda de carga, chokes, linhas de fluxo e perfil de produção (AB1)](../../assignments/lista-02.html) ([📄 Enunciado PDF](../../assignments/pdf/hw2.pdf))
+- [📝 **Projeto Computacional 1** — Previsão do perfil de produção e extensão de platô de campos de gás offshore (AB1)](../../assignments/projeto-01.html) ([📄 Enunciado PDF](../../assignments/pdf/projeto-01.pdf))
+
+## Conexões temáticas com outras aulas {.unnumbered}
+
+- **Aula 00b — Cadeia de Valor da Indústria de Petróleo e Gás**: [📖 Manuscrito](../00b-value-chain/index.html) · [📋 Página da Aula](../00b-value-chain.html) · [🎞️ Slides](../../slides/00b-value-chain.html)
+- **Aula 01 — Layout e Componentes do Sistema de Produção**: [📖 Manuscrito](../01-prod-syst-layout/index.html) · [📋 Página da Aula](../01-prod-syst-layout.html) · [🎞️ Slides](../../slides/01-prod-syst-layout.html)
+- **Aula 03 — Perfil de Produção: Cálculos**: [📖 Manuscrito](../03-prod-profile-calcs/index.html) · [📋 Página da Aula](../03-prod-profile-calcs.html) · [🎞️ Slides](../../slides/03-prod-profile-calcs.html)
+- **Aula 04 — Análise Nodal do Sistema de Produção**: [📖 Manuscrito](../04-nodal-analysis/index.html) · [📋 Página da Aula](../04-nodal-analysis.html) · [🎞️ Slides](../../slides/04-nodal-analysis.html)
+
+::: {.callout-note appearance="simple"}
+⬅️ **Aula Anterior (01)**: [📖 Layout e Componentes do Sistema de Produção](../01-prod-syst-layout/index.html) ([📋 Aula](../01-prod-syst-layout.html) · [🎞️ Slides](../../slides/01-prod-syst-layout.html))  
+➡️ **Aula Próxima (03)**: [📖 Perfil de Produção: Cálculos](../03-prod-profile-calcs/index.html) ([📋 Aula](../03-prod-profile-calcs.html) · [🎞️ Slides](../../slides/03-prod-profile-calcs.html))
+:::

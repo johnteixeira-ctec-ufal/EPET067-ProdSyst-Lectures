@@ -1,0 +1,328 @@
+---
+title: "Análise Nodal do Sistema de Produção"
+subtitle: "EPET-067 · Instalações de Produção Petrolíferas — IPR, TPR/VLP e ponto de operação"
+author: "Prof. Jonathan da Cunha Teixeira"
+institute: "Engenharia de Petróleo · CTEC · UFAL"
+lang: pt-BR
+format:
+  revealjs:
+    theme: [simple, ../assets/css/slides.scss]
+    slide-level: 2
+    navigation-mode: linear
+    slide-number: c/t
+    scrollable: true
+    smaller: true
+    toc: false
+    html-math-method: katex
+    code-copy: true
+    chalkboard: true
+    footer: "EPET-067 · Aula 04 — Análise Nodal do Sistema de Produção &nbsp;|&nbsp; [📋 Página da Aula](../lectures/04-nodal-analysis.html) · [📖 Manuscrito](../lectures/04-nodal-analysis/index.html) · [🎞️ Slides](index.html) · [🏠 Curso](../index.html)"
+    width: 1280
+    height: 720
+---
+
+## Introdução às Instalações Petrolíferas
+
+### Análise nodal de sistema de produção
+
+**Objetivo**: Analisar e projetar sistema de produção de petróleo e gás partindo da energia requerida e disponível
+
+## Análise nodal
+
+![](../images/production-system.png){height="400px" fig-align="center"}
+
+Encontrar o estado onde as taxas de produção, pressões e temperaturas do sistema são produto de um equilíbrio entre a capacidade de produção do *upstream* e as perdas/adições de energia no *downstream*.
+
+## Energias no sistema de produção
+
+$$q \propto (P_R - P_{sep}) = \Delta p_{draw} + \Delta p_{tubo} + \Delta p_{choke} + \Delta p_{pipeline}$$
+
+![](../images/prod-sys.png){width="550px" fig-align="center"}
+
+## Energia disponível
+
+
+$$q \propto ({\color{red}p_R} - {\color{blue}p_{wh}}) = \Delta p_{draw} + \Delta p_{tubo}$$
+
+![](../images/avalia-nodal-analysis.png){height="500px" fig-align="center"}
+
+## Energia requerida
+
+$$q \propto ({\color{red}p_{wh}} - {\color{blue}p_{sep}}) = \Delta p_{pipeline}$$
+
+![](../images/req-nodal-analysis.png){height="500px" fig-align="center"}
+
+## Queda de pressão ao longo do sistema de produção
+
+| | Eq. |
+| --- | -------- |
+| MBAL | $p_R = \frac{p_i}{Z_i}Z_R\left(1 - \frac{G_p}{G}\right)$ |
+| IPR | ${\color{red}q_{\bar{g}w}} = C_R\cdot(p_R^2 - {\color{red}p_{wf}}^2)^n$ |
+| TPR | $q_{\bar{g}w} = C_T\cdot(\frac{p_{wf}^2}{e^S} - {\color{red}p_{wh}}^2)^{0.5}$ |
+| FPR | $q_{\bar{g}w} = C_{FL}\cdot(p_{wh}^2 - p_{sep}^2)^{0.5}$ |
+
+Se a choke está 100% aberta, e termos $n_w$ poços, todos identicos, então:
+
+$$q_{\bar{g}field} = n_w\cdot q_{\bar{g}w}$$
+
+utilizando as identidades e isolando $p_{wh}$ e $p_{wf}$ a partir de TPR e IPR, obtemos a equação acoplada (**em geral implícita**):
+$$q_{\bar{g}field} = n_w\, C_{FL} \left\{ \frac{1}{e^S}\left[ p_R^2 - \left(\frac{q_{\bar{g}field}}{n_w\, C_R}\right)^{1/n} \right] - \left(\frac{q_{\bar{g}field}}{n_w\, C_T}\right)^2 - p_{sep}^2 \right\}^{0{,}5}$$
+
+ou
+
+$$ \left(\frac{q_{\bar{g}field}}{n_w\, C_{FL}}\right)^2 + p_{sep}^2 = \frac{1}{e^S}\left[ p_R^2 - \left(\frac{q_{\bar{g}field}}{n_w\, C_R}\right)^{1/n} \right] - \left(\frac{q_{\bar{g}field}}{n_w\, C_T}\right)^2$$
+
+## Queda de pressão ao longo do sistema de produção
+
+![](../images/nodal-analysis.png){width="850px" fig-align="center"}
+
+
+## Queda de pressão ao longo da produção (análise nodal)
+
+![](../images/prod_syst_mech-flux-wut-choke.png){height="380px" fig-align="center"}
+
+1. Mantém fixada a vazão ($q_{\bar{g}}^*$).
+1. Calcula $p_{wh}$ a partir de IPR e TPR.
+1. Verifica se: $p_{wh}|_{IPR}=p_{wh}|_{TPR}$, taxa viável $\rightarrow$ pto. equilíbrio, senão: taxa inviável mudar $q_{\bar{g}}^*$ ir para passo 2
+
+## Análise nodal ao longo do tempo
+
+![](../images/nodal-analysis-decline.png){height="450px" fig-align="center"}
+
+Qual modo de produção estamos nesta situação?
+
+## Análise nodal ao longo do tempo: Plateau - taxa cte.
+
+![](../images/nodal-analysis-plateau.png){height="450px" fig-align="center"}
+
+## Análise nodal ao longo do tempo: Plateau - taxa cte.
+
+1. Mantém fixada a vazão ($q_{plateau}$).
+1. Calcula $p_{wh}$ a partir de IPR e TPR.
+1. Perda de pressão na choke:
+
+$$\Delta p_{choke} = p_{wh}-p_{dc}$$
+
+sendo $p_{dc}$ pressão no *downstream* da choke
+
+**Obs#1:** Se a energia disponível for menor que a requerida, precisamos adicionar energia no sistema (bomba-líquido, compressor-gás)
+
+**Obs#2:** Em offshore existe: template, PLEM/PLET, *flowline* ($p_{plem}\rightarrow p_{sep}$)
+
+![](../images/prod_syst_mech-flux.png){height="300px" fig-align="center"}
+
+
+## Equipamentos subsea.
+
+![Aker Solutions](https://www.akersolutions.com/globalassets/products_1920x1080/subsea_production_system_mohonord_01_1920x1080.jpg){width="380px"}\ 
+Aker Solutions subsea system
+
+![10.1007/s40430-021-02851-7](../images/2-Figure2-1.png){width="400px"}\
+10.1007/s40430-021-02851-7
+
+## Válvula Choke
+
+![](../images/choke-valve.png){width="800px" fig-align="center"}
+
+## Choke no sistema de produção
+
+* ${\color{red}\Delta p_{choke}}$ é a principal perda de carga que podemos controlar no sistema, por isso, é a parte do sistema de produção que controla a produção.
+
+* Chokes podem ser fixos (*bean choke*, comuns onshore) ou ajustáveis (*needle choke*, comuns offshore/submarino)
+
+![](https://webnordeste.com.br/images/produtos_onshore/onshore_choke_1.jpg){height="420px" fig-align="center"}
+
+
+## Bean e needle Chokes (onshore e offshore)
+
+![](../images/choke-types.png){width="900px" fig-align="center"}
+
+## Chokes (offshore)
+
+![](../images/needle-choke.png){height="550px" fig-align="center"}
+
+## Choke: modelo matemático
+
+![](../images/choke.png){width="350px" fig-align="center"}
+
+Partindo da equação de Bernoulli
+
+$$\frac{dp}{\rho_f}+v\cdot dv = 0$$
+
+sendo: $v$ velocidade do fluxo. Integrando e aplicando as propriedades dos fluidos chegamos a:
+
+## Choke: modelo matemático para óleo subsaturado
+
+$$q_{\bar{o}} = \frac{A_2 C_d}{B_{o,2}}\cdot\sqrt{\frac{2\cdot(p_1-p_2)}{\rho_{o,2}(1-\beta^4)}}$$
+
+sendo: $\varphi_{o,2}$ propriedades calculadas em $p_2$ e $T_2$, $C_d=f(Re, material, D_1, D_2)$ coeficiente de fluxo do tubo estrangulador (depende do material e fabricante do tubo), $p_1$ e $p_2$ pressão no upstream e downstream. $\beta=\frac{D_2}{D_1}$
+
+
+## Choke: modelo matemático para gás seco
+
+$$q_{\bar{g}} = \frac{p_1 T_{SC} A_2 C_d}{p_{SC}}\cdot\sqrt{2\cdot\frac{R k}{Z_1 T_1 MW_g (k-1)}\cdot\left(y^{2/k}-y^{\frac{k+1}{k}}\right)}$$
+
+sendo: $k=\frac{C_p}{C_v}$ (termodinâmica), $y=\frac{p_2}{p_1}$, $A_2$ área da garganta, $C_d$ coeficiente de descarga, $T_{SC}$ e $p_{SC}$ condições-padrão; válido para fluxo subcrítico ($y>y_c$). Escoamento adiabático ($p\rho^{-k}=\text{const.}$, $k=c_p/c_v$), $\rho_1=\frac{p_1 M_w}{Z_1 R T_1}$, com $Z_1$ e $T_1$ a montante, $M_w$ massa molar e $R$ constante universal dos gases (Stanko, Apêndice B).
+
+### Fluxo bifásico
+
+$$p_1 = \frac{b\cdot q_L\cdot GLR^c}{d^a}$$
+
+sendo: $q_L$ vazão de líq. [STB/d], GLR razão gás-líquido [scf/STB], $d$ diâmetro da choke [in] ($p_1$ em psig; válido para fluxo crítico), e a,b, e c parâmetros que variam de modelo; **a correlação de Ros só é válida para fluxo crítico** ($p_2/p_1\lesssim 0.5$) (e.g. modelo de Ros, 1972, a=2, b=$4.25\times 10^{-3}$, e c=0.5)
+
+
+## Mapa de fluxo de chokes
+
+![](../images/choke-chart.png){height="380px" fig-align="center"}
+
+Fluxo através da choke pode ser sub-crítico (subsônico) ou crítico. Se a vazão for crítica, as alterações de pressão a jusante (*downstream*) da choke não terá efeitos nem na vazão através da choke ou na pressão a montante (*upstream*). Uma vez que um dos principais propósitos de um choke é controlar a vazão, ele normalmente será dimensionado para que haja fluxo crítico. Uma regra prática para distinguir entre fluxo crítico e subcrítico é que, se a razão entre a pressão a jusante (*downstream*) e a montante (*upstream*) $\le 0.5-0.7$, então o fluxo será crítico.
+
+
+## Mapa de fluxo de chokes
+
+![](../images/choke-chart.png){height="380px" fig-align="center"}
+
+Para a carta de um dada choke (dimensões fixas) os pontos 2 e 3 são **viáveis**, pois ficam no centro do envelope de operação do estrangulador (garganta de fluxo). O ponto 2 estará operando na faixa crítica enquanto o ponto 3 estará operando na faixa subcrítica. O ponto 4 fica fora do envelope do estrangulamento, o que indica que é necessário um **estrangulamento maior** para a aplicação em particular (i.e. a choke para esta condição é maior). O ponto 1 cai na região de aberturas de **estrangulamento muito pequenas**, portanto, pode ser difícil atingir com precisão essas condições.
+
+Um estrangulamento menor deve ser considerado para esta aplicação (i.e. a choke aplicável deve ser menor).
+
+## Danos aa choke: elevadas taxas de produção
+
+![](../images/choke-erosion-wear.png){height="550px" fig-align="center"}
+
+## Análise nodal em todo sistema de produção
+
+| Eq. |  | # variáveis (acumulado) | # Equações (acumulado) | Graus de liberdade |
+| --- | -------- | ------------ | ------------ | ---- |
+| IPR | ${\color{red}q_{\bar{g}w}} = C_R\cdot({\color{blue}p_R}^2 - {\color{red}p_{wf}}^2)^n$ |  2 | 1 | 1 |
+| TPR | $q_{\bar{g}w} = C_T\cdot(\frac{p_{wf}^2}{e^S} - {\color{red}p_{wh}}^2)^{0.5}$ |  3 | 2 | 1 |
+| PPR | $q_{\bar{g}w} = C_{PL}\cdot({\color{red}p_{dc}}^2 - {\color{blue}p_{sep}}^2)^{0.5}$ |  4 | 3 | 1 |
+| Choke | $q_{\bar{g}w} = f(p_{wh},p_{dc},{\color{blue}\%\ abertura})$ |  4 | 4 | 0 |
+
+($p_R$, $p_{sep}$ e a abertura da choke são dados; o sistema fecha com 0 graus de liberdade.)
+
+![](../images/prod_syst_mech-flux.png){width="300px" fig-align="center"}
+
+## Análise nodal - Exercício computacional (classe)
+
+Uma reserva de gás, apresenta uma reserva estimada de $2.7\times 10^{11}$ Sm³. O ambiente deposicional apresenta uma temperatura de 197.6 °F (92°C) e pressão na formação de aproximadamente 276 barsa. Após testes de produtividade e análises determinou-se que o IPR é 900 $Sm³/barsa^{2n}$ e constante exponencial igual 0.85. O fluido produzido apresenta uma densidade de 0.72. O campo apresenta 9 poços (simétricos e idênticos), com uma taxa de produção do plateau de $20\times 10^{6}$ Sm³/d e o separador de alta pressão dimensionado para 50 barsa. O Gerente do campo determinou que a duração do plateau fosse de 20 anos, é possivel cumprir tal prazo? caso negativo que opções poderíamos sugerir para alcançar o prazo alvo?. Considere: tempo de produtividade anual de 347 dias (*uptime*); a depletação ocorre a baixas variações de pressão, desta forma, o coeficiente do tubing e de elevação estimados são de 40288.19 $Sm³/barsa$ e 0.155, respectivamente; coeficiente da linha de fluxo de 2.83e4 $Sm³/barsa$.
+
+![](../images/prod_syst_mech-flux.png){height="300px" fig-align="center"}
+
+## Solução exercício computacional (classe) - 1/4
+
+Procedimento em cada intervalo de tempo i[**ano**|mês]:
+
+1. Com a produção do plateau estimada cálcular o taxa de produção de cada poço:
+
+$$q_{well} = \frac{q_{plateau}}{N_{wells}}$$
+
+2. Calculamos o incremento da produção acumulada "a priore" no presente intervalo de tempo (no tempo 0 anos é ZERO):
+
+$$\Delta G_p^i = q_{plateau}\cdot\left(t^i - t^{i-1}\right)\cdot uptime$$
+
+3. Calculamos a produção acumulada no presente intervalo de tempo (no tempo 0 anos é ZERO):
+
+$$G_p^{i} = G_p^{i-1} + \Delta G_p^{i-1}$$
+
+## Solução exercício computacional (classe) - 2/4
+
+4. Calcular a pressão do reservatório ($p_R^i$) e fator de compressibilidade ($z_R^i$) no passo de tempo corrente: $Z_{R}^i, p_R^i =$ cálc. pressão estática res.(aulas anteriores)
+
+5. Calcular a pressão de fundo do poço ($p_{wf}$):
+
+$$p_{wf} = \sqrt{p_R^2 - \left(\frac{q_{wells}}{C}\right)^{1/n}}$$
+
+6. Calcula a pressão na cabeça do poço disponível ($p_{wh}^{disp.}$):
+
+$$p_{wh} = \sqrt{\frac{p_{wf}^2}{e^S} - \left(\frac{q_{wells}}{C_T}\right)^2}$$
+
+## Solução exercício computacional (classe) - 3/4
+
+7. Calcular a pressão do *downstream* da choke ($p_{dc}$) com relação a pressão do separador:
+
+$$p_{dc} = \sqrt{p_{sep}^2 + \left(\frac{q_{well}}{C_{FL}}\right)^2}$$
+
+8. Cálcula a queda de pressão aplicada pela choke ($p_{wh}-p_{dc}$)
+
+9. O plateau termina quando a choke estiver 100% aberto $p_{wh}-p_{dc}=0.0$
+
+## Solução exercício computacional (classe) - 4/4
+
+![](../images/nodal-analysis-exerc.png){height="450px" fig-align="center"}
+
+## Como prolongar o tempo de plateau
+
+* $\uparrow C$: Aumentar o potêncial de produção do poço (fraturamento, acidificação, estimulação, etc) 
+* $\uparrow C_T$: Aumentar o diâmetro da tubulação (tubing) :moneybag: limitado pelo tamanho *hanger* (suspensor, base da cabeça do poço)
+* $\uparrow C_{FL}$: Remover depósitos, processo de pigging (*scales, wax*, depósitos parafínicos/alfaltênicos, etc.)
+* Reduzir a pressão do separador (se possível!!)
+* Aumentar número de poços :moneybag: :moneybag: :moneybag: 
+* Aumento da energia (adição no sistema, e.g. compressor, bomba, ESP, BCP, etc.) :moneybag: :moneybag: :moneybag: 
+
+## Sistema de rede de produção
+
+![](../images/production-system.png){height="400px" fig-align="center"}
+
+Sistema de linha de fluxo (*flowlines*) que coletam/juntam a produção vinda de poços [satélites], e templates e conduzem para as facilidades de produção.
+
+## Sistema de rede de produção: Arábia Saudita
+
+![](../images/network-prod.png){height="500px" fig-align="center"}
+
+## Sistema de rede de produção: Brasil
+
+![](../images/network-urucu.png){height="500px" fig-align="center"}
+
+## Sistema de rede de produção: Noruega
+
+![](../images/network-gullfalks.png){height="500px" fig-align="center"}
+
+## Sistema de rede de produção: Brasil (pré-sal)
+
+![](../images/network-presalt.png){height="500px" fig-align="center"}
+
+## Sistema de rede de produção
+
+![](../images/network-flow-equilibrio.png){height="380px" fig-align="center"}
+
+
+Procedimento quando fornecido a pressão na junção:
+1. Assume uma pressão em $p_j^*$
+2. Ler para a pressão disponível e requerida (e.g. $q_1^*,q_2^*,q_3^*,\ e\ q_4^*$
+3. Verifica se $q_1^*+q_2^*+q_3^*=q_4^*$. Se sim, encontramos o ponto de operação na pressão da junção $p_j^*$, caso contrário, voltamos para 1.
+
+## Sistema de rede de produção
+
+![](../images/network-flow-equilibrio2.png){height="380px" fig-align="center"}
+
+
+Procedimento quando fixadas as taxas de interesse ($q_1^*,q_2^*$):
+
+1. Usando as curvas IPR obtem $p_{wf1}^*,p_{wf2}^*$
+2. Através da equação TPF,  $q_1^*,q_2^*,p_{wf1}^*,p_{wf2}^*$ obtemos $p_{wh1}^*,p_{wh2}^*$
+3. Utilizamos a equação do *pipeline*, $p_{sep}$, e $q_{total}^*=q_2^*+q_1^*$, para encontramos a pressão da junção $p_j^*$.
+4. Utilizando a equação da linha de fluxo de cada poço e: $p_{j}^*$, e $q_{1}^*,q_2^*$, para encontramos as pressões $p_{dc1}^*$ e $p_{dc2}^*$, para verificar se  $p_{whi}^*> p_{dci}^*$ :white_check_mark:
+
+## Referências
+
+1. Jahn, Cook, Graham, Introdução à exploração e produção de Hidrocarbonetos, Editora Elsevier, 2ª ed., 2012.
+1. Bai, Y.; Bai, Q., Sistemas Marítimos de Produção de Petróleo, Editora Elsevier, 2012.
+1. Golan, M, Whitson, C.H. Well Performance, 2nd Ed., Prentice Hall, 1991.
+1. Beggs, H.D., 2003. Production Optimization Using Nodal Analysis. OGCI and Petroskills Publications, Tulsa, Oklahoma.
+1. Hall, K.R., Yarborough, L., 1973. A new equation of state for Z-factor calculations. Oil Gas J. 71, 82-92.
+
+## Material complementar {.unnumbered}
+
+::: {.small}
+
+- 📖 [**Notas de Aula Expandidas (Manuscript)**](../lectures/04-nodal-analysis/index.html)
+- 📋 [**Página da Aula 04 no Portal do Curso**](../lectures/04-nodal-analysis.qmd)
+- ⬇️ [**Baixar Apresentação em PDF**](pdf/04-nodal-analysis.pdf){target="_blank"}
+- 📝 [**Lista 02** — IPR, perda de carga, chokes, linhas de fluxo e perfil de produção (AB1)](../assignments/lista-02.qmd)
+- 📝 [**Projeto Computacional 1** — Previsão do perfil de produção e extensão de platô de campos de gás offshore (AB1)](../assignments/projeto-01.qmd)
+- 📄 [**Lista de Revisão B** — Relações de desempenho IPR, TPR, CPR, FPR e PPR (com soluções)](../assignments/revisao-b.qmd)
+
+⬅️ **Anterior**: [03 · Perfil de Produção: Cálculos](03-prod-profile-calcs.qmd) ([📖 Manuscrito](../lectures/03-prod-profile-calcs/index.html)) · ➡️ **Próxima**: [05 · Fluxogramas de Processo](05-flow-diagram-system.qmd) ([📖 Manuscrito](../lectures/05-flow-diagram-system/index.html))
+
+:::

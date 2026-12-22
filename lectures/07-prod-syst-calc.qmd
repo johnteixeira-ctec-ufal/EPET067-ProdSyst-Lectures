@@ -1,0 +1,57 @@
+---
+title: "07 · Projeto de Facilidades de Produção"
+subtitle: "Separação multiestágio, razão de pressões, dimensionamento (Souders–Brown e retenção) e cartas GPSA"
+lang: pt-BR
+---
+
+::: {.callout-note appearance="simple"}
+**Acesso rápido do módulo 07:** [📖 **Notas de Aula (Manuscript)**](07-prod-syst-calc/index.html) · [🎞️ **Slides (RevealJS)**](../slides/07-prod-syst-calc.qmd) · [⬇️ **Slides (PDF)**](../slides/pdf/07-prod-syst-calc.pdf){target="_blank"} · [📝 Lista 04](../assignments/lista-04.qmd) · [📝 Projeto Computacional 2](../assignments/projeto-02.qmd)
+:::
+
+## Resumo da aula
+
+Estas notas abordam o projeto termodinâmico e o pré-dimensionamento mecânico de sistemas de separação multiestágio em facilidades de produção primária: mecanismo físico de aumento da recuperação de óleo estabilizado pela despressurização em estágios, seleção do número ótimo de estágios e estimativa inicial de pressões pela regra de razão constante de Campbell, critérios de dimensionamento de vasos separadores pela capacidade de gás (equação de Souders–Brown) e pela capacidade de líquido (tempo de residência), execução manual/computacional de *flash* com cartas de pressão de convergência GPSA e estruturação profissional de memoriais de cálculo (Guo, Liu & Tan, 2017, Cap. 10; Stanko, 2022, §4.3 e Apêndice E).
+
+## Material didático integrado
+
+- 📖 [**Ler Notas de Aula Expandidas (Manuscript)**](07-prod-syst-calc/index.html) — texto completo com observações de engenharia, formulações detalhadas, tabelas de síntese e perguntas de revisão.
+- 🎞️ [**Abrir Apresentação Interativa em Tela Cheia (Slides RevealJS)**](../slides/07-prod-syst-calc.qmd)
+- ⬇️ [**Baixar Apresentação Original em PDF**](../slides/pdf/07-prod-syst-calc.pdf){target="_blank"}
+
+### Pré-visualização dos slides (RevealJS)
+
+```{=html}
+<div class="slide-deck-container">
+  <iframe src="../slides/07-prod-syst-calc.html" title="Slides 07 — Projeto de Facilidades de Produção" loading="lazy" allowfullscreen></iframe>
+</div>
+```
+
+## Estrutura das Notas de Aula (*Manuscript*)
+
+Acesse diretamente cada seção do [manuscrito expandido da Aula 07](07-prod-syst-calc/index.html):
+
+1. [**Fundamentos e dimensionamento da separação multiestágio**](07-prod-syst-calc/index.html#sec-1) — Na chegada à facilidade de superfície, a corrente multifásica produzida a alta pressão precisa ser despressurizada até a condição atmosférica do tanque de estocagem (ou condição de exportação) maximizando o volume e o °API do líquido estabilizado e minimizando perdas de componentes intermediários valiosos ($\text{C}_3\text{--}\text{C}_6$) para o gás (Guo, Liu & Tan, 2017, §10.2.3).
+2. [**Determinação das pressões e temperaturas operacionais dos estágios**](07-prod-syst-calc/index.html#sec-2) — Fixada a pressão de chegada da linha de fluxo no separador de 1º estágio (HP) e a pressão do tanque de estoque, a regra clássica de razão geométrica constante fornece a estimativa inicial das pressões intermediárias, que é posteriormente refinada por otimização composicional ([Aula 09](09-exercise-phase-diagram-flash/index.html) e [Projeto Computacional 2](../assignments/projeto-02.html)).
+3. [**Cálculo *flash* via cartas GPSA, propriedades das fases e memória de cálculo**](07-prod-syst-calc/index.html#sec-3) — As cartas de constantes de equilíbrio $K_i$ da GPSA (*Gas Processors Suppliers Association*) permitem estimar rapidamente a partição líquido–vapor, massas específicas e RGO de cada vaso, servindo tanto para engenharia conceitual rápida quanto para checagem de ordem de grandeza (*sanity check*) de simuladores comerciais.
+4. [**Síntese de Engenharia e Integração Sistêmica**](07-prod-syst-calc/index.html#sec-sintese) — Quadros comparativos, critérios de validade e visão integrada do sistema.
+5. [**Perguntas de Revisão & Referências**](07-prod-syst-calc/index.html#sec-revisao) — 6 questões conceituais/aplicadas e bibliografia comentada.
+
+## Listas de exercícios e projetos associados (*Homework*)
+
+::: {.callout-important}
+## Atividades práticas relacionadas à Aula 07
+- [📝 **Lista 04** — Separação flash, constantes de equilíbrio e trem de três estágios (AB2)](../assignments/lista-04.qmd) ([📄 PDF](../assignments/pdf/hw4.pdf){target="_blank"})
+- [📝 **Projeto Computacional 2** — Projeto final: trem de separação, fracionamento de GLP e ciclo Brayton (AB2)](../assignments/projeto-02.qmd) ([📄 PDF](../assignments/pdf/EPET-067-projetos-computacionais-train-sep-glp-brayton-cycle.pdf){target="_blank"})
+:::
+
+## Conexões na disciplina
+
+- **Aula 05 — Fluxogramas de Processo**: [📋 Página da Aula](05-flow-diagram-system.qmd) · [📖 Manuscrito](05-flow-diagram-system/index.html) · [🎞️ Slides](../slides/05-flow-diagram-system.qmd)
+- **Aula 06 — Comportamento de Fases e Cálculo Flash**: [📋 Página da Aula](06-phase-diagram-flash-calcs.qmd) · [📖 Manuscrito](06-phase-diagram-flash-calcs/index.html) · [🎞️ Slides](../slides/06-phase-diagram-flash-calcs.qmd)
+- **Aula 08 — DWSIM: Comportamento de Fases e ELV**: [📋 Página da Aula](08-dwsim.qmd) · [📖 Manuscrito](08-dwsim/index.html) · [🎞️ Slides](../slides/08-dwsim.qmd)
+- **Aula 09 — Exercício: Diagrama de Fases e Flash**: [📋 Página da Aula](09-exercise-phase-diagram-flash.qmd) · [📖 Manuscrito](09-exercise-phase-diagram-flash/index.html) · [🎞️ Slides](../slides/09-exercise-phase-diagram-flash.qmd)
+
+::: {.callout-tip appearance="simple"}
+⬅️ **Aula Anterior (06)**: [Comportamento de Fases e Cálculo Flash](06-phase-diagram-flash-calcs.qmd) ([📖 Manuscrito](06-phase-diagram-flash-calcs/index.html) · [🎞️ Slides](../slides/06-phase-diagram-flash-calcs.qmd))  
+➡️ **Aula Próxima (08)**: [DWSIM: Comportamento de Fases e ELV](08-dwsim.qmd) ([📖 Manuscrito](08-dwsim/index.html) · [🎞️ Slides](../slides/08-dwsim.qmd))
+:::

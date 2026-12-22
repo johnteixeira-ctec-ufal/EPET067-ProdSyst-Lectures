@@ -1,0 +1,627 @@
+---
+title: "Revisão de Ferramentas Computacionais"
+subtitle: "EPET-067 · Instalações de Produção Petrolíferas — Python, Julia, planilhas e notebooks (Deepnote/Colab) para a disciplina"
+author: "Prof. Jonathan da Cunha Teixeira"
+institute: "Engenharia de Petróleo · CTEC · UFAL"
+lang: pt-BR
+format:
+  revealjs:
+    theme: [simple, ../assets/css/slides.scss]
+    slide-level: 2
+    navigation-mode: linear
+    slide-number: c/t
+    scrollable: true
+    smaller: true
+    toc: false
+    html-math-method: katex
+    code-copy: true
+    chalkboard: true
+    footer: "EPET-067 · Aula 00a — Revisão de Ferramentas Computacionais &nbsp;|&nbsp; [📋 Página da Aula](../lectures/00a-review-comp-tools.html) · [📖 Manuscrito](../lectures/00a-review-comp-tools/index.html) · [🎞️ Slides](index.html) · [🏠 Curso](../index.html)"
+    width: 1280
+    height: 720
+---
+
+## Revisando ferramentas computacionais
+
+**Objetivo**: Revisar e apresentar algumas funções e bibliotecas computacionais úteis que serão necessárias ao longo do curso.
+
+![](../images/deepnote-icon.png){height="420px" fig-align="center"}
+
+## O quê é o deepnote?
+
+O [Deepnote](https://deepnote.com/) é um [bloco de anotações Jupyter hospedado](https://datasciencenotebook.org/jupyter-notebook-online) com uma série de recursos para tornar os notebooks melhores para colaboração e mais fáceis de usar para usuários menos técnicos.
+
+Ao ter [colaboração](https://datasciencenotebook.org/jupyter-realtime-collaboration), [versionamento](https://datasciencenotebook.org/jupyter-version-control) e [comentários](https://datasciencenotebook.org/jupyter-comments) em tempo real, é uma ótima plataforma para equipes que precisam colaborar no mesmo notebook. Além disso, as equipes podem organizar seus notebook em uma estrutura wiki-like para que tudo seja fácil de encontrar.
+
+![](../images/deepnote-icon.png){height="420px" fig-align="center"}
+
+## O quê é o deepnote?
+
+Nele adiciona uma série de recursos para facilitar o trabalho em notebooks. Por exemplo, permite que você se conecte diretamente a fontes de dados externas (**ex.** Snowflake, Postgres, etc...) e tem um builder gráfico para visualização.
+
+Deepnote tem um nível gratuito e oferece ainda mais vantagens gratuitas para [usuários educacionais](https://deepnote.com/education).
+
+## Caracteristicas
+
+* Compatível com [jupyter notebook](https://jupyter.org/);
+* Linguagem de programação aceitas:
+  * Python
+  * Julia
+  * R
+  * Scala
+  * Ruby
+  * etc.
+* Possibilidade de conexão com:
+  * data warehouses (AWS, GCP, etc.)
+  * bancos de dados (Postgres, MongoDB, etc.)
+  
+## Caracteristicas (cont.)
+
+* O agendamento de notebooks (runs) é integrado
+* Execução de notebooks em contêineres (*DockerFile*)
+* Edição colaborativa, possibilidade de vários editores ao mesmo tempo!
+* Totalmente configuráveis, assim podemos realizar qualquer configuração e gerenciar bibliotecas
+* **acesso a GPU’s e TPU's**, este último apenas no plano pago
+* Não depende de maquina local.
+
+## Python
+
+Linguagem de programação que apresenta como pontos fortes:
+
+* **Alto nível**;
+* **Interpretada** de scripts;
+* Tipagem dinâmica e forte;
+* **Multiplataforma**;
+* Interativa;
+* Interoperabilidade com bibliotecas externas escritas em C, Fortran;
+* Python pode se tornar mais rápido por meio de **bibliotecas externas**, compiladores JIT (`numba`) e otimizações com ferramentas como o `cython`;
+
+## "Duck" Tipagem
+
+A tipagem dinâmica (*duck typing*), embora prática, torna a linguagem Python mais lenta, pois:
+
+> "Se anda como um pato e grasna como um pato, então é um pato"
+
+Para realizar qualquer operação em uma variável, o python realiza muitas operações e lê muitos metadados.
+
+## Atalhos importantes
+
+* Ctrl + Espaço - Lista de Funções, variáveis, opções, etc.
+* Ctrl + S - Salva o status atual do notebook
+* Ctrl + F9 - Roda todo o notebook
+* Ctrl + F8 - Roda a célula anterior
+* Ctrl + F10 - Roda a próxima célula
+* Ctrl + / - Comenta a linha ou linhas selecionadas
+* Shift + Alt + Seta - Seleciona em bloco
+
+## Principais tipos de variáveis
+
+1. Lista| array
+1. Dicionário
+1. Dados tabelados (*data frames*)
+
+## Lista | array (<span style="color:blue;">Python</span>)
+
+Basicamente são "**vetores**" que armazenam qualquer tipo de variáveis (int, float, string, etc...)
+
+```python
+# Define a lista
+param = ["Porosidade", "Permeabilidade", "Vazão de óleo", "Vazão de gás", "Influxo"]
+
+# imprime, depois que rodar a célula, apenas o primeiro elemento da lista
+param[0]
+```
+
+```python
+# Define a lista
+vals = [0.3, 1000, 1.58e6, 8.65e6, 1.06e5]
+
+# imprime, depois que rodar a célula, a lista criada
+vals
+```
+
+> **Atenção:** Indexação de vetores no Python inicia em 0 (zero)
+
+
+## Dicionários (<span style="color:blue;">Python</span>)
+
+São vetores com identificação indexada, podem armazenar qualquer tipo de variáveis (int, float, string, etc...)
+
+```python
+# Define dicts
+rocha = {"Porosidade": [0.2, 0.5, 0.9], "Permeabilidade": [1000., 506, 100.]}
+
+historico = {"Vazão de óleo": [1.58e6, 2.63e6, 5.8e6], "Vazão de gás": [9.85e6, 1.03e7, 1.038e7]}
+
+# compõe 2 ou mais dict em um outro dict
+campo = {"propriedades": rocha, "dados": historico}
+
+# imprime, depois que rodar a célula, o dicionário criado
+campo
+```
+
+## Acessando dados dos Dicionários
+
+O acesso aos dados de um dicionário é feito através da identificação indexada
+
+```python
+# acessar os dados de permeabilidade do campo
+print("Permeabilidade: ", campo["propriedades"]["Permeabilidade"])
+
+# acessar os a Vazão de óleo do histórico do campo
+print("Qo [STB]: ", campo["dados"]["Vazão de óleo"])
+```
+
+* O acesso é o mesmo para <span style="color:purple;">Julia</span> e <span style="color:blue;">Python</span>
+
+![](../images/df.png){height="420px" fig-align="center"}
+
+## Data frames
+
+É um conjunto de informações dispostos em tabelas, que podem ser analisados, processados, filtrados e adicionar outros dados (também tabelados), similar a uma banco de dados. Pode ser criados a partir de valores separados por vírgula (arquivos .csv), ou a partir de um dicionário. **É necessário** importar a biblioteca `pandas` (para <span style="color:blue;">Python</span>) e `DataFrames` (para <span style="color:purple;">Julia</span>).
+
+![](../images/deepnote-4.png){height="420px" fig-align="center"}
+
+## Criando Data frame a partir de arquivos csv
+
+Primeiro precisamos subir o arquivo csv para o [deepnote](https://deepnote.com/) artravés de `+`, abrindo uma caixa de diálogo para seleção de um arquivo qualquer.
+
+
+![](../images/adf.png){height="420px" fig-align="center"}
+
+## Criando Data frame a partir de arquivos csv II (<span style="color:blue;">Python</span>)
+
+Quando o arquivo estiver no diretório de arquivos temporários, basta criar o data frame, através de:
+
+```python
+# importa a biblioteca pandas
+import pandas as pd
+
+# Cria o data frame
+df = pd.read_csv("/root/work/data.csv")
+
+# Mostra o data frame ao final do processo
+df
+```
+
+## Criando Data frame a partir de dicionário (<span style="color:blue;">Python</span>)
+
+```python
+# importa a biblioteca pandas (caso não tenha importado antes)
+import pandas as pd
+
+# importanto numpy
+import numpy as np
+
+# gerador de números aleatórios (semente fixa para reprodutibilidade)
+rng = np.random.default_rng(42)
+
+# criando aleatoriamente 10 dados entre 100 e 200
+x = 100 + 100*rng.random(10)
+# criando aleatoriamente 10 dados entre 60 e 80
+y = 60 + 20*rng.random(10) 
+
+# Cria o data frame
+df = pd.DataFrame.from_dict({'x': x, 'y': y})
+
+# Mostra o data frame ao final do processo
+df
+```
+
+## Acessando dados do Data frame
+
+* Modo 1 (funciona para <span style="color:blue;">Python</span>)
+
+```python
+df['x']
+```
+
+* Modo 2 (funciona para <span style="color:blue;">Python</span> e <span style="color:purple;">Julia</span>)
+
+```python
+df.x
+```
+
+## Analisando dados do Data frame (<span style="color:blue;">Python</span>)
+
+* Descrição geral dos dados
+
+```python
+df.describe(include='all')
+```
+
+* Mostrando apenas os primeiros valores
+
+```python
+df.head()
+```
+
+* Mostrando apenas os últimos valores
+
+```python
+df.tail()
+```
+
+* Mostrando aleatoriamente 5 valores
+
+```python
+df.sample(5)
+```
+
+## Modificando dados do Data frame (<span style="color:blue;">Python</span>)
+
+* Alterando os nomes das colunas
+
+```python
+df.columns = ['aleatorio1', 'aleatorio2']
+df
+```
+
+* Alterando valores
+
+```python
+df['aleatorio1'] = 0.778 * df['aleatorio1'] + 2.0
+df
+```
+
+* Criando novos valores
+
+```python
+df['aleatorio1_original'] = df['aleatorio1'] / 0.778 - 2.0
+df['aleatorio1xaleatorio2'] = df['aleatorio1'] * df['aleatorio2']
+df
+```
+
+## Modificando dados do Data frame (<span style="color:blue;">Python</span>)
+
+* Removendo valores
+
+```python
+# Para remover definitivamente a coluna, utilizar o inplace=True
+df.drop('aleatorio1', axis='columns', inplace=True)
+df
+```
+
+* Criando novos valores nulos
+
+```python
+df['zeros'] = 0.0
+df
+```
+
+## Plotagem de dados (<span style="color:blue;">Python</span>)
+
+A biblioteca `matplotlib` é uma coletânea de comandos e funções, muito parecidas com o `MATLAB`, por simplificação usamos os comandos/funções `inline` usando a macro `%matplotlib inline`, da seguinte forma:
+
+```python
+# importanto biblioteca...
+import matplotlib.pyplot as plt
+%matplotlib inline
+```
+
+## Gráfico 1D (<span style="color:blue;">Python</span>)
+
+A plotagem segue a seguinte sintaxe:
+
+> plt.plot(x, y, linha_marcador_config, label="legenda")
+> plt.xlabel("nome-do-eixo-x")
+> plt.ylabel("nome-do-eixo-y")
+> plt.legend()
+
+```python
+# importanto biblioteca...
+import matplotlib.pyplot as plt
+%matplotlib inline
+
+# criando aleatoriamente 10 dados entre 100 e 200
+rng = np.random.default_rng(42)
+x = 100 + 100*rng.random(10)
+
+plt.plot(x, 5.8 * x + 1 + rng.normal(0, 3, x.shape),'o', label="dados aleatórios")
+plt.xlabel("x"); plt.ylabel("y")
+plt.legend()
+```
+
+## Multiplos gráficos 1D (<span style="color:blue;">Python</span>)
+
+```python
+# importanto biblioteca...
+import matplotlib.pyplot as plt
+%matplotlib inline
+
+# usando funções e arrays do numpy
+t = np.arange(0,5,.2)
+# adicionar gráfico por gráfico
+plt.plot(t,t,'b');
+plt.plot(t,t**2, '-.r');
+plt.plot(t,t**3, 'g');
+plt.plot(t,t**4, '-ok');
+# ou inline tudo em uma única chamada
+#plt.plot(t,t,'b', t, t**2, 'r', t, t**3, 'g');
+plt.legend(['linear', 'quadrática','cúbica', 'quarta']);
+plt.ylim([0,50]);
+```
+
+## Gráfico 2D (<span style="color:blue;">Python</span>)
+
+A plotagem segue a seguinte sintaxe:
+
+> plt.contour(x, y, valures, color='cor-da-linha', levels=valores-para-os-contornos)
+> plt.contourf(x, y, valures)
+> plt.colorbar()
+
+```python
+import numpy as np
+
+x,y = np.meshgrid(np.arange(-2, 2, .2), np.arange(-2, 2, .25))
+z = x*np.exp(-x**2 - y**2)
+plt.contourf( x, y, z)
+plt.colorbar()
+plt.contour(x, y, z, colors = 'k', linewidths=3.0)
+```
+
+## Gráfico 2D II (<span style="color:blue;">Python</span>)
+
+Melhorando o plot
+
+```python
+# importanto biblioteca...
+import matplotlib.pyplot as plt
+%matplotlib inline
+import numpy as np
+
+x,y = np.meshgrid(np.arange(-2, 2, .2), np.arange(-2, 2, .25))
+z = x*np.exp(-x**2 - y**2)
+plt.contourf( x, y, z)
+plt.colorbar()
+cv = plt.contour(x, y, z, colors = 'k', linewidths=3.0, levels=np.linspace(-2,2, 40))
+# Adiciona os valores dos contornos, fig.levels[::x] controla a frequencia dos valores, menos x mais contornos
+plt.clabel(cv, cv.levels[::2], inline=1, fontsize=10)
+```
+
+## Outros Matplotlib exemplos (<span style="color:blue;">Python</span>)
+
+Mais Informações:
+
+* [PyPlot Tutorial](http://matplotlib.org/users/pyplot_tutorial.html)
+* [`plot()` function reference](http://matplotlib.org/api/pyplot_api.html#matplotlib.pyplot.plot)
+* [Samples gallery](http://matplotlib.org/gallery.html)
+
+![](https://www.fullstackpython.com/img/logos/scipy.png){height="100%" fig-align="center"}
+
+## Biblioteca Scipy
+
+A biblioteca utilizada para a realização de ajustes é o `scipy`. Ele apresenta módulos ou um kit de ferramentas ciêntífico (*Scientific Toolkit*) em python, de onde existem uma série de funções de algebra linear, otimização, zero de funções, "resolvedores" numéricos (*solvers*). Todos estes separado em subpacotes que cobrem diferentes áreas da computação ciêntífica.
+
+### Módulos do Scipy
+
+::: {.small}
+
+* Funções especiais (`scipy.special`)
+* Otimização (`scipy.optimize`)
+* Integrações (`scipy.integrate`)
+* Interpolações (`scipy.interpolate`)
+* Algebra linear (`scipy.linalg`)
+* Estatistica (`scipy.stats`)
+* Processamento de imagem (`scipy.ndimage`)
+* Funções de entrada/saida de arquivos (`scipy.io`)
+* E muito mais...
+
+:::
+
+## Zero de funções não-lineares (<span style="color:blue;">Python</span>)
+
+Há varios métodos de encontrar o zero (raiz) usando o `scipy` ou até mesmo o `numpy`. Dentre os métodos que podemos listar são:
+
+* Secante
+* Bissecção
+* Newton
+
+`fsolve` e `root` (módulo `optimize`) usam métodos híbridos do tipo Newton/Powell; secante, bissecção e Newton também estão disponíveis em `scipy.optimize` (`secant`/`newton`, `bisect`, `brentq`) 
+
+![10.4043/8776-MS](../images/Fig-2-V-L-E-of-the-Five-Reservoir-Fluids.png){height="240px" fig-align="center"}
+
+## Equação de estado (EOS)
+
+
+Uma equação de estado é uma **equação termodinâmica** que descreve o estado da matéria sob um dado conjunto de condições físicas (PVT). É uma equação constitutiva que provê uma relação matemática entre duas ou mais funções de estado associadas com a matéria, tais como sua temperatura, pressão, volume, energia interna ou entropia. Equações de estado são úteis para a descrição das propriedades de fluidos e de misturas de fluidos (Propriedades dos HC).
+
+### EOS de Peng-Robinson
+
+::: {.small}
+
+Na engenharia de reservatórios precisamos entender o comportamento dos fluidos (água, gás e óleo), nas diferentes condições de reservatórios e de superfície.
+
+A equação de estado mais utilizada é a EOS de Peng-Robinson (1976), que nada mais é que uma modificação da equação de Van der Waals:
+
+$$p = \frac{RT}{\hat{v}-b_{PR}} - \frac{a_{PR}}{\hat{v}(\hat{v}+b_{PR}) + b_{PR}(\hat{v}-b_{PR})}$$
+
+onde: $a_{PR}=\sum_{i,j=1}^{n_c}y_iy_ja_{ij}$ e $b_{PR}=\sum_{i=1}^{n_c}y_ib_{i}$
+
+com, $a_{ii} = 0.45724\left(\frac{R^2T_{ci}^2}{p_{ci}}\right)\alpha_i,\ a_{ij} = a_{ji} = \sqrt{a_{ii}a_{jj}}(1-k_{ij}), \quad \alpha_i=[1+m_i(1-\sqrt{T_{ri}})]^2$
+
+:::
+
+## EOS de Peng-Robinson solução
+
+::: {.small}
+
+A EOS de Peng-Robinson é uma variação apropriada para moléculas que são assimétricas, típica de mistura de HC e é uma variação importante para a simulação do equilíbrio vapor-líquido e o diagrama de fases. 
+
+Quando a temperatura e a pressão de uma mistura gasosa e os parâmetros $a_{PR}$ e $b_{PR}$ são dados, então para encontrar o volume específico você teria que resolver o EOS cúbica para o volume específico, $\hat{v}$. Isso representa uma equação algébrica em uma incógnita, o volume específico. A EOS Peng–Robinson resulta em:
+
+$$p \hat{v}^3 + (b_{PR}p-RT)\hat{v}^2 + (a_{PR}-3pb_{PR}^2-2RTb_{PR})\hat{v} + (pb_{PR}^3+RTb_{PR}^2 - a_{PR}b_{PR}) = 0$$
+
+Com a resolução desta equação cúbica, podemos determinar quaisquer propriedades do fluido ou mistura.
+
+:::
+
+![](../images/Van_der_Waals_CO2.svg.png){height="420px" fig-align="center"}
+
+## EOS de Peng-Robinson algoritmo
+
+**Passo#1**: Primeiro, você precisa preparar uma função que calculará um $f(x)$, neste caso $f(\hat{v})$, para uma dada temperatura, pressão e propriedades termodinâmicas, irá calcular o $b_{PR}$ e $a_{PR}$ e retornar a EOS cúbica. Poderás chama-la de "volume_espec".
+
+**Passo#2**: Teste! a função "volume_espec", para emitir um resultado. **SEMPRE É BOM FAZER TESTES NO DECORRER DA IMPLEMENTAÇÂO!!!**, pois é para isso que serve o notebook.
+
+**Passo#3**: Quando você usa “fzero”, a função "volume_espec" será avaliada para uma variedade de $\hat{v}$, cujo o valor retornado é o volume específico da mistura de HC nas condições avaliadas.
+
+```python
+from scipy.optimize import fsolve
+v = fsolve(volume_espec, 2.0)
+```
+
+```julia
+v = nlsolve(volume_espec!, [2.0])
+```
+
+Com isso, você poderá plotar $p$ x $Z$ para a mistura de HC.
+
+## Ajuste de curvas
+
+Dado um conjunto de dados composto por um grupo de pontos (ex.: um histórico de produção), queremos encontrar o melhor ajuste que represente este conjunto de dados.
+
+Muitas vezes temos um conjunto de dados composto por dados seguindo uma tendência ou uma expressão não-linear conhecida, mas cada dado tem um desvio padrão que os torna dispersos pela linha de melhor ajuste. Podemos obter uma única linha usando a função `curve-fit()`, usando `SciPy`.
+
+## Ajustando curvas (linear e não-linear)
+
+Para esta aplicação, precisamos de dados de teste para implementar o ajuste de curva e podemos definir um simples x, como input, e y, como output, de dados. Você pode aplicar o mesmo método para seus dados de resposta.
+
+Em seguida, definiremos várias funções para usar na função 'curve_fit` e verificaremos suas diferenças no ajuste. Você também pode adicionar ou alterar as equações para obter os melhores parâmetros de ajuste para seus dados.
+
+Usamos as equações abaixo como as funções de ajuste:
+
+$$y = ax^2 + bx + c,\qquad y = ax^3 + bx + c,\qquad y = ax^3 + bx^2 + c,\qquad y = ae^{bx}+c$$
+
+Com as equações definidas, escrevemos em python a seguir.
+
+## Ajustando curvas (código 1/2) (<span style="color:blue;">Python</span>)
+
+```python
+from scipy.optimize import curve_fit
+
+# dados
+y = np.array([12,11,13,15,16,16,15,14,15,12,11,12,8,10,9,7,6])
+x = np.array(range(len(y)))
+
+
+# funções de ajuste
+def func1(x, a, b, c):
+    return a*x**2+b*x+c
+
+def func2(x, a, b, c):
+    return a*x**3+b*x+c
+
+def func3(x, a, b, c):
+    return a*x**3+b*x**2+c
+
+def func4(x, a, b, c):
+    return a*np.exp(b*x)+c 
+```
+
+## Ajustando curvas (código 2/2) (<span style="color:blue;">Python</span>)
+
+```python
+# Ajuste
+params, _ = curve_fit(func1, x, y)
+a, b, c = params[0], params[1], params[2]
+yfit1 = a*x**2+b*x+c
+
+params, _  = curve_fit(func2, x, y)
+a, b, c = params[0], params[1], params[2]
+yfit2 = a*x**3+b*x+c
+
+params, _  = curve_fit(func3, x, y)
+a, b, c = params[0], params[1], params[2]
+yfit3 = a*x**3+b*x**2+c
+
+params, _  = curve_fit(func4, x, y)
+a, b, c = params[0], params[1], params[2]
+yfit4 = a*np.exp(x*b)+c
+
+# visualizando os resultados...
+plt.plot(x, y, 'bo', label="dados")
+plt.plot(x, yfit1, label="y=a*x^2+b*x+c")
+plt.plot(x, yfit2, label="y=a*x^3+b*x+c")
+plt.plot(x, yfit3, label="y=a*x^3+b*x^2+c")
+plt.plot(x, yfit4, label="y=a*exp(b*x)+c")
+plt.xlabel('x')
+plt.ylabel('y')
+plt.legend(loc='best', fancybox=True, shadow=True)
+plt.grid(True)
+plt.show() 
+```
+
+## Interpolação de funções
+
+A **interpolação** consiste em determinar, a partir de um conjunto de **dados discretos**, uma **função** ou um conjunto de **funções** analíticas que possam servir para a determinação de qualquer valor no domínio de definição. Pode-se ver a interpolação como um processo numérico que mapeia uma função discreta para uma função contínua onde não sabemos a expressão!.
+
+![](../images/scipy_interp.png){height="280px" fig-align="center"}
+
+### Interpolação de funções (código) (<span style="color:blue;">Python</span>)
+
+```python
+import numpy as np
+x = np.arange(-1,11)
+y = np.exp(-x/3.)
+f = lambda xn: np.interp(xn, x, y)  # interpolação linear
+
+xnew = np.arange(0, 9, 0.1)
+ynew = f(xnew)   # usamos a função de interpolação definida com `np.interp` (`interp1d` é legado no SciPy)
+plt.plot(x, y, 'o', xnew, ynew, '+');
+```
+
+## Funções Especiais
+
+Como o próprio nome diz... neste módulo encontraremos diversas funções especiais e amplamente utilizadas nas soluções analíticas de problemas de fluxo em meio porosos:
+
+* Função exponencial integral ($E_1$)
+* Função de erro ($\mathtt{erf}$)
+
+### Função exponencial integral
+
+Esta é uma função especial, que é definida por:
+
+$$E_1(x) = \int_x^\infty\frac{e^{-\xi}}{\xi}d\xi$$
+
+e apresenta a seguinte forma:
+
+![](https://mathworld.wolfram.com/images/eps-svg/ExponentialIntegral.svg){height="200px" fig-align="center"}
+
+## Função de erro ($\mathtt{erf}$)
+
+Outra função especial, que apresenta a seguinte definição:
+
+$$\mathtt{erf}(x) = \frac{2}{\sqrt{\pi}}\int_0^x e^{-t^2}\,dt$$
+
+Com o seguinte comportamento:
+
+![](https://mathworld.wolfram.com/images/eps-svg/Erf.svg){height="200px" fig-align="center"}
+
+## Funções Especiais (código) (<span style="color:blue;">Python</span>)
+
+```python
+import scipy.special as sc
+x = np.linspace(0.05, 3)  # E1(x) definida para x > 0
+
+sc.exp1(x)
+
+plt.plot(x, sc.exp1(x))
+plt.xlabel('$x$');
+plt.ylabel('$E_1(x)$');
+plt.grid();
+plt.show();
+```
+
+## Material complementar {.unnumbered}
+
+::: {.small}
+
+- 📖 [**Notas de Aula Expandidas (Manuscript)**](../lectures/00a-review-comp-tools/index.html)
+- 📋 [**Página da Aula 00a no Portal do Curso**](../lectures/00a-review-comp-tools.qmd)
+- ⬇️ [**Baixar Apresentação em PDF**](pdf/00a-review-comp-tools.pdf){target="_blank"}
+- 📄 [**Lista de Revisão A** — Propriedades físicas dos fluidos de petróleo e gás natural (com soluções)](../assignments/revisao-a.qmd)
+
+➡️ **Próxima**: [00b · Cadeia de Valor da Indústria de Petróleo e Gás](00b-value-chain.qmd) ([📖 Manuscrito](../lectures/00b-value-chain/index.html))
+
+:::

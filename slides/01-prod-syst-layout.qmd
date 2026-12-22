@@ -1,0 +1,293 @@
+---
+title: "Layout e Componentes do Sistema de Produção"
+subtitle: "EPET-067 · Instalações de Produção Petrolíferas — Funções, elementos e arranjos onshore/offshore do sistema de produção"
+author: "Prof. Jonathan da Cunha Teixeira"
+institute: "Engenharia de Petróleo · CTEC · UFAL"
+lang: pt-BR
+format:
+  revealjs:
+    theme: [simple, ../assets/css/slides.scss]
+    slide-level: 2
+    navigation-mode: linear
+    slide-number: c/t
+    scrollable: true
+    smaller: true
+    toc: false
+    html-math-method: katex
+    code-copy: true
+    chalkboard: true
+    footer: "EPET-067 · Aula 01 — Layout e Componentes do Sistema de Produção &nbsp;|&nbsp; [📋 Página da Aula](../lectures/01-prod-syst-layout.html) · [📖 Manuscrito](../lectures/01-prod-syst-layout/index.html) · [🎞️ Slides](index.html) · [🏠 Curso](../index.html)"
+    width: 1280
+    height: 720
+---
+
+## Introdução às Instalações Petrolíferas
+
+### Layout e componentes do sistema de produção
+
+**Objetivo**: Compreender o layout e quais funções dos componentes do sistema de produção de petróleo e gás.
+
+## O que é o sistema de produção?
+
+![](../images/production-scheme.png){height="450px" fig-align="center"}
+
+## Funções do sistema de produção
+
+* *Fornecer* um *canal* para o fluxo de fluidos do *reservatório* para a *superfície*, e às vezes também da superfície para a *subsuperfície*,
+* *Separar* os fluidos do reservatório produzidos uns dos outros,
+* *Minimizar* a produção ou os efeitos negativos de *subprodutos*,
+* *Armazenar* os fluidos produzidos se eles não puderem ser exportados imediatamente
+* *Medir* as quantidades de fluidos produzidos e *controlar* o processo de produção
+* *Fornecer* uma parte da *energia* necessária para transportar fluidos pelo sistema.
+
+## Elementos do sistema de produção
+
+* Área *próxima ao poço* (*near-wellbore*) do reservatório, ou seja, a zona de vários metros na direção radial *ao redor dos poços* na profundidade do reservatório,
+* Poços do reservatório até a *cabeça do poço* na superfície,
+* *Linhas de fluxo* das cabeças dos poços para as *instalações de superfície*,
+* Instalações de superfície, são compostas por *separadores*, *bombas*, *compressores* e outros equipamentos para *tratamento* e *medição*,
+* *Tanques de armazenamento* e *tubulações* até o consumidor final ou pontos de vendas, que podem, por exemplo, ser uma válvula na entrada de um gasoduto de transporte de gás ou no ponto de descarga de um *terminal de petróleo* que abastece navios-tanque.
+
+### Tarefas do engenheiro de produção (petróleo)
+
+* Entender a **subsuperfície**, mecanismos de produção, e produtividade dos poços
+  * Qual a qualidade do reservatório?
+  * Quanto e por quanto tempo o reservatório irá produzir?
+
+## Tarefas do engenheiro de produção (petróleo)
+
+* Entender a subsuperfície, **mecanismos de produção**, e produtividade dos poços
+  * Quanto de *energia* ainda resta no reservatório?
+  * Necessário mais poços para produzir os fluidos?
+  * Vazão máxima, requerida e mínima de fluidos?
+
+## Tarefas do engenheiro de produção (petróleo)
+
+* Entender a subsuperfície, mecanismos de produção, e **produtividade dos poços**
+  * Quanto é (será) a Vazão máxima, requerida e mínima de fluidos no(s) poço(s)|sistema?
+  * Quais os fluidos produzidos (sistema de coleta/*gathering*)?
+
+## Tarefas do engenheiro de produção (petróleo)
+
+* Entender a subsuperfície, mecanismos de produção, e produtividade dos poços
+* Monetizar o desenvolvimento do campo
+  * Produzir a maior quantidade de fluidos da reserva.
+  * Tempo da fase de desenvolvimento, platô (plateau) e de declínio.
+  * Medir quantidade de ganho (inicío do retorno - *cashflow*).
+
+## Tarefas do engenheiro de produção (petróleo)
+
+* Entender a subsuperfície, mecanismos de produção, e produtividade dos poços
+* Monetizar o desenvolvimento do campo
+* Otimizar o desenvolvimento do campo
+  * Maximizar o retorno
+  * Reduzir os custos de produção, operação, tratamento e intervenção.
+  * Reduzir falhas
+  * Garantir o fluxo contínuo do **dinheiro**
+
+## Tópicos $\in$ ao sistema de produção
+
+![](../images/prod-topics.png){height="550px" fig-align="center"}
+
+## Sistema de produção petrolífera
+
+* onshore (terra)
+* offshore (mar)
+
+![](../images/process-diagram-og.png){height="400px" fig-align="center"}
+
+## Sistema de produção petrolífera
+
+![](../images/process-diagrama-og-2.png){height="550px" fig-align="center"}
+
+## Sistema de produção e injeção submarino
+
+![Impression of the Statoil subsea factory. Illustration: Equinor](../images/subsea-system.png){height="550px" fig-align="center"}
+
+## Componentes do sistema de produção e injeção submarino
+
+* Cabeça do poço
+* Arvore de natal molhada (*template* ou *satellite*: wet x-mas tree)
+* Template de produção
+* Manifold
+* Dispositivos de separação e separadores (tri)bifásicos
+* Bombas, compressores e unidades de geração de energia
+* Controladores e monitores de produção (*sand prod.*, medidores de vazão, etc.)
+* Umbilicais
+* Linhas de fluxo (*flowlines*) e risers
+
+## Layout/Arranjo do sistema submarino
+
+Os poços no sistema de produção offshore, são arranjados de 2 maneiras:
+
+1. Template
+1. Satélites [link](https://www.youtube.com/watch?v=sFgFENOVAWk)
+
+![Template](../images/template.png){height="250px"} ![satellite well](../images/Subsea-production-system-overview-2.jpeg){height="250px"}
+
+## Template wells
+
+Templates que agrupam 2/4/6/8 poços em um mesmo módulo e mesma central de comando (umbilical único para os "slots" dos poços), geralmente, ancorados por estacas de sucção.
+
+![](../images/template.png){height="250px"}\
+Template do campo Vega subsea no mar do norte. Ilustração: Equinor
+![Templates](../images/offshore-cartoon.png){height="250px"}
+
+## Template wells
+
+![](../images/template-4slot.jpg){height="280px"}\
+Instalação template Campo de Åsgard
+![](../images/template-8slots.png){height="280px"}\
+Instalação template em Ormen Lange
+
+## Template wells
+
+![Impression of the Statoil subsea factory. Illustration: Equinor](../images/subsea-system.png){height="580px" fig-align="center"}
+
+## Satellite wells
+
+Poços satélites são poços que não estão agrupados em um template. Estes poços são conectados ao Manifold submarino, através de dutos rígidos, chamados de *jumpers*. Utilizados quando há a necessidade de um sistema complexo de injeção e produção em diferentes áreas e em diferentes campos.
+
+![10.1007/s40430-021-02851-7](../images/Subsea-production-system-overview-2.jpeg){height="380px"}
+
+## Satellite wells
+
+![Desenvolvimento de campo de gás condensado. Ilustração: Equinor](../images/spread-struct-res.png){height="550px"}
+
+## Jumpers
+
+Dutos rígidos cuja a função é conectar hidraulicamente os poços ao manifold submarino. Podem ser verticais (ideal para água {ultra}profundas, facilmente instalável devido a gravidade, peso, e efeitos da correnteza) ou horizontais (ideal para águas rasas)
+
+![](../images/jumper-V.png){height="250px"}\
+Aker Solution | Aker Solutions ASA
+![](../images/jumper-connection.png){height="250px"}\
+retirado de: https://dwinirestu.wordpress.com/2015/02/05/subsea-pipeline-tie-in/ [link](https://www.youtube.com/watch?v=7zLv756i_F4)
+
+## Template vs Satellite wells - aspectos similares à dry/wet x-mas
+
+| Poços em template | poços satélites |
+| ----------------- | --------------- |
+| Usado para poços direcionais com grandes desvios | Poços verticais e curtos  |
+| poços perfurados em um único local, sem necessidade de mobilização da sonda/Plataforma  | A plataforma de perfuração deve ser mobilizada com frequência |
+| Menor quantidade de equipamentos submarinos  | Mais linhas de fluxo, pipelines. Manifolds são necessários  |
+
+## Módulo manifold de produção (injeção)
+
+![](../images/manifold-subsea.jpg){height="280px"}\ 
+Aker Solutions
+![](../images/subsea-production-manifold-system-combo.jpg){height="280px"}\
+Módulo manifold
+
+## Manifold de produção (injeção)
+
+* Manifolds submarinos têm sido usados para simplificar o sistema submarino, para **minimizar o uso de dutos e risers submarinos e para otimizar o fluxo de fluido de produção no sistema**.
+
+* O manifold é um **arranjo de tubulações e válvulas que reúne (produção) ou distribui (injeção de água ou gás) o fluxo de vários poços para uma ou mais linhas de fluxo/risers**, permitindo controlar e monitorar o fluxo.
+
+![Manifold](../images/BPSkarvIdunManifold-1-750x430.jpg){height="350px" fig-align="center"}
+
+## Manifold de produção + template
+
+![Fonte: Malachite](../images/manifold-template.png){height="450px" fig-align="center"}
+
+## Manifold de produção + template
+
+![HIPPS manifold do campo submarino de petróleo/gás de Kristin (Bak et al., 2006)](../images/scketch-manifold.png){height="500px" fig-align="center"}
+
+## Manifold e teste de poços (medições)
+
+![](../images/anp-test.png){height="100px" fig-align="center"}![](../images/anp-test-1.png){height="350px" fig-align="center"}![](../images/anp-test-2.png){height="100px" fig-align="center"}
+
+## Manifold e teste de poços (medições)
+
+![](../images/scketch-manifold-test.png){height="250px"}![](../images/scketch-manifold-test-2.png){height="250px"}
+
+Usando um medidor multifásico (vazão de líquido: O+W) [Esquerda]
+Usando separador teste [Direita].
+
+## PLEM (*PipeLine End Manifold*) [:movie_camera:](https://www.youtube.com/watch?v=JkdYs_-PLKw&list=PLJBPGA24dsn_qlANRXdUS8tP3iCNRFDJK&index=2)
+
+Estrutura instalada na extremidade de um duto, com tubulações e válvulas que interligam 2 ou mais dutos/linhas de fluxo (ex.: ao riser), reduzindo a necessidade de risers adicionais
+
+### PLET (*PipeLine End Termination*)
+
+Terminação na extremidade de um duto, com um único conector (*hub*) para o *jumper* que o liga ao manifold, à árvore de natal ou à base do riser
+
+![](../images/plem.jpg){height="260px"}![10.1007/s40430-021-02851-7](../images/2-Figure2-1.png){height="260px"}
+
+## Sistema de produção em terra (*onshore*)
+
+* Standalone|Satelites
+* Network
+
+![](../images/alagoas_tabuleiro.jpg){height="260px"}\ 
+Petrosynergy
+![](../images/urucu-ruc-luc.png){height="260px"}\
+Campo Urucu
+
+## Manifold de produção *onshore*
+
+![](../images/manifold.jpg){height="280px"}\ 
+picture-alliance/dpa/Wintershall
+![](../images/Flowline-2.jpg){height="280px"}\
+Heavy Engineering Industries & Shipbuilding Co. do Kuwait
+
+## Manifold e teste de poços (*onshore*)
+
+![](../images/onshore-PD%26I.png){height="500px" fig-align="center"}
+
+## Manifold e teste de poços (*onshore*)
+
+![](../images/onshore-test.png){height="280px"}\
+Tester da FMC Technologies
+![](../images/onshore-test-truck.png){height="280px"}\
+Separator skids da Majestic
+
+## Produção onshore vs offshore
+
+![Stanko Compendium](../images/onshore-offshore-Surface-and-subsurface-facilities.jpg){height="500px" fig-align="center"}
+
+## Perfis de produção onshore e offshore
+
+| Onshore | Offshore |
+| --------- | ------------ |
+| fase de desenvolvimento longa (avaliação de subsuperfísice detalhada) | fase de desenvolvimento curta (avaliação limitada) |
+| Produção utilizando poucos poços | produzir maior quantidade o  mais rápido possível (retorno do investimento ) |
+| Produção transportada para instalações de produção vizinhas (+ próximas) | Necessário projetar, construir e instalar as facilidades antes de produção (*standalone*)  |
+| Maiores e melhores info. do reservatório $\rightarrow$ produzir melhor gerenciamento/plan. | Durante a fase de avaliação as info. coletadas são limitadas a dados estáticos ($\phi, K, z, A,$ tipo de *trap*, IP)|
+| Planejar injeção de água/gas em último estágio | Planejar injeção de água/gas desde o início (retorno ) |
+|  | Tomar grandes decisões com info. limitadas |
+
+![](../images/cashflow-onshore-offshore.png){width="500px" fig-align="center"}
+
+## Desenvolvimento de campos de petróleo vs gás
+
+| Petróleo | Gás |
+| --------- | ------------ |
+| Fácil de transportar (pipelines) | Necessita de uma grande infraestrutura |
+| Fácil venda no mercado internacional | Comprador/consumidor local (p/ ter retorno do investimento ) |
+| Armazenamento em tanques | Dependendo da reserva usar GNL (Planta, transportador, e unidade de captação)  |
+| Preço do óleo válido internacionalmente | Preço do gás depende da região |
+| Problemas de garantia de escoamento | Problemas de garantia de escoamento e corrosão |
+| Duração do plateau 3-12 anos | Duração do plateau 10-30 anos|
+
+## Referências
+
+1. Guo, B., Liu, X., Tan, X. Petroleum Production Engineering. United Kingdom: Elsevier Science. 2017.
+1. Guo, B., Ghalambor, A., Lyons, W. C. Petroleum Production Engineering, A Computer-Assisted Approach. Netherlands: Elsevier Science. 2011.
+1. Jahn, Cook, Graham, Introdução à exploração e produção de Hidrocarbonetos, Editora Elsevier, 2ª ed., 2012.
+1. Bai, Y.; Bai, Q., Sistemas Marítimos de Produção de Petróleo, Editora Elsevier, 2012.
+1. ANP, https://atosoficiais.com.br/anp/resolucao-conjunta-n-1-2013-
+
+## Material complementar {.unnumbered}
+
+::: {.small}
+
+- 📖 [**Notas de Aula Expandidas (Manuscript)**](../lectures/01-prod-syst-layout/index.html)
+- 📋 [**Página da Aula 01 no Portal do Curso**](../lectures/01-prod-syst-layout.qmd)
+- ⬇️ [**Baixar Apresentação em PDF**](pdf/01-prod-syst-layout.pdf){target="_blank"}
+- 📝 [**Lista 01** — Fases de desenvolvimento, funções e componentes dos sistemas de produção (AB1)](../assignments/lista-01.qmd)
+
+⬅️ **Anterior**: [00b · Cadeia de Valor da Indústria de Petróleo e Gás](00b-value-chain.qmd) ([📖 Manuscrito](../lectures/00b-value-chain/index.html)) · ➡️ **Próxima**: [02 · Perfil de Produção](02-prod-profile.qmd) ([📖 Manuscrito](../lectures/02-prod-profile/index.html))
+
+:::

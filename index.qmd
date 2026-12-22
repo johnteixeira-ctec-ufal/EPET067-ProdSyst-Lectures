@@ -1,0 +1,48 @@
+---
+title: "EPET-067 — Instalações de Produção Petrolíferas"
+subtitle: "Engenharia de Petróleo · CTEC · UFAL"
+lang: pt-BR
+---
+
+Portal integrado da disciplina **EPET-067 — Instalações de Produção Petrolíferas (Sistemas de Produção)** do curso de Engenharia de Petróleo da UFAL: ementa, apresentações interativas em **Slides (RevealJS)**, **Páginas de Aula** com roteiro, **Notas de Aula Expandidas (*Manuscript*)** fundamentadas na literatura clássica de engenharia de produção e **Listas de Exercícios / Projetos Computacionais** (*Homework*).
+
+```{=html}
+<div class="course-meta-grid">
+  <div class="course-meta-card">
+    <strong>📋 Programa</strong>
+    <a href="syllabus/index.html">Ementa, critérios de avaliação e bibliografia</a>
+  </div>
+  <div class="course-meta-card">
+    <strong>🎞️ Apresentações</strong>
+    <a href="slides/index.html">Slides RevealJS + PDF das 9 aulas e da revisão (00a, 00b)</a>
+  </div>
+  <div class="course-meta-card">
+    <strong>📖 Notas de Aula</strong>
+    <a href="lectures/index.html">9 aulas e 2 módulos introdutórios, com Manuscripts</a>
+  </div>
+  <div class="course-meta-card">
+    <strong>📝 Atividades</strong>
+    <a href="assignments/index.html">Listas AB1/AB2, Projetos e Listas de Revisão</a>
+  </div>
+</div>
+```
+
+## Matriz Integrada: Aulas, Slides, Manuscritos e Listas
+
+Cada tópico abaixo possui associação cruzada direta entre sua apresentação **RevealJS**, a **Página da Aula**, o **Manuscrito expandido** (*Manuscript*) e as respectivas **Listas e Projetos**:
+
+| Aula | Tópico | Slides (RevealJS & PDF) | Lectures (Página & Manuscrito) | Listas & Projetos (*Homework*) |
+|:----:|:-------|:-----------------------:|:------------------------------:|:------------------------------:|
+| **00a** | Revisão de Ferramentas Computacionais | [🎞️ Slides](slides/00a-review-comp-tools.qmd) · [⬇️ PDF](slides/pdf/00a-review-comp-tools.pdf){target="_blank"} | [📋 Página](lectures/00a-review-comp-tools.qmd) · [📖 Manuscrito](lectures/00a-review-comp-tools/index.html) | [📄 Lista de Revisão A](assignments/revisao-a.qmd) |
+| **00b** | Cadeia de Valor da Indústria de Petróleo e Gás | [🎞️ Slides](slides/00b-value-chain.qmd) · [⬇️ PDF](slides/pdf/00b-value-chain.pdf){target="_blank"} | [📋 Página](lectures/00b-value-chain.qmd) · [📖 Manuscrito](lectures/00b-value-chain/index.html) | — |
+| **01** | Layout e Componentes do Sistema de Produção | [🎞️ Slides](slides/01-prod-syst-layout.qmd) · [⬇️ PDF](slides/pdf/01-prod-syst-layout.pdf){target="_blank"} | [📋 Página](lectures/01-prod-syst-layout.qmd) · [📖 Manuscrito](lectures/01-prod-syst-layout/index.html) | [📝 Lista 01](assignments/lista-01.qmd) |
+| **02** | Perfil de Produção | [🎞️ Slides](slides/02-prod-profile.qmd) · [⬇️ PDF](slides/pdf/02-prod-profile.pdf){target="_blank"} | [📋 Página](lectures/02-prod-profile.qmd) · [📖 Manuscrito](lectures/02-prod-profile/index.html) | [📝 Lista 02](assignments/lista-02.qmd) · [📝 Projeto Computacional 1](assignments/projeto-01.qmd) |
+| **03** | Perfil de Produção: Cálculos | [🎞️ Slides](slides/03-prod-profile-calcs.qmd) · [⬇️ PDF](slides/pdf/03-prod-profile-calcs.pdf){target="_blank"} | [📋 Página](lectures/03-prod-profile-calcs.qmd) · [📖 Manuscrito](lectures/03-prod-profile-calcs/index.html) | [📝 Lista 02](assignments/lista-02.qmd) · [📝 Projeto Computacional 1](assignments/projeto-01.qmd) · [📄 Lista de Revisão A](assignments/revisao-a.qmd) · [📄 Lista de Revisão B](assignments/revisao-b.qmd) |
+| **04** | Análise Nodal do Sistema de Produção | [🎞️ Slides](slides/04-nodal-analysis.qmd) · [⬇️ PDF](slides/pdf/04-nodal-analysis.pdf){target="_blank"} | [📋 Página](lectures/04-nodal-analysis.qmd) · [📖 Manuscrito](lectures/04-nodal-analysis/index.html) | [📝 Lista 02](assignments/lista-02.qmd) · [📝 Projeto Computacional 1](assignments/projeto-01.qmd) · [📄 Lista de Revisão B](assignments/revisao-b.qmd) |
+| **05** | Fluxogramas de Processo | [🎞️ Slides](slides/05-flow-diagram-system.qmd) · [⬇️ PDF](slides/pdf/05-flow-diagram-system.pdf){target="_blank"} | [📋 Página](lectures/05-flow-diagram-system.qmd) · [📖 Manuscrito](lectures/05-flow-diagram-system/index.html) | [📝 Lista 03](assignments/lista-03.qmd) |
+| **06** | Comportamento de Fases e Cálculo Flash | [🎞️ Slides](slides/06-phase-diagram-flash-calcs.qmd) · [⬇️ PDF](slides/pdf/06-phase-diagram-flash-calcs.pdf){target="_blank"} | [📋 Página](lectures/06-phase-diagram-flash-calcs.qmd) · [📖 Manuscrito](lectures/06-phase-diagram-flash-calcs/index.html) | [📝 Lista 04](assignments/lista-04.qmd) · [📝 Projeto Computacional 2](assignments/projeto-02.qmd) · [📄 Lista de Revisão A](assignments/revisao-a.qmd) |
+| **07** | Projeto de Facilidades de Produção | [🎞️ Slides](slides/07-prod-syst-calc.qmd) · [⬇️ PDF](slides/pdf/07-prod-syst-calc.pdf){target="_blank"} | [📋 Página](lectures/07-prod-syst-calc.qmd) · [📖 Manuscrito](lectures/07-prod-syst-calc/index.html) | [📝 Lista 04](assignments/lista-04.qmd) · [📝 Projeto Computacional 2](assignments/projeto-02.qmd) |
+| **08** | DWSIM: Comportamento de Fases e ELV | [🎞️ Slides](slides/08-dwsim.qmd) · [⬇️ PDF](slides/pdf/08-dwsim.pdf){target="_blank"} | [📋 Página](lectures/08-dwsim.qmd) · [📖 Manuscrito](lectures/08-dwsim/index.html) | [📝 Projeto Computacional 2](assignments/projeto-02.qmd) |
+| **09** | Exercício: Diagrama de Fases e Flash | [🎞️ Slides](slides/09-exercise-phase-diagram-flash.qmd) · [⬇️ PDF](slides/pdf/09-exercise-phase-diagram-flash.pdf){target="_blank"} | [📋 Página](lectures/09-exercise-phase-diagram-flash.qmd) · [📖 Manuscrito](lectures/09-exercise-phase-diagram-flash/index.html) | [📝 Lista 04](assignments/lista-04.qmd) · [📝 Projeto Computacional 2](assignments/projeto-02.qmd) |
+
+Consulte também a [Ementa & Políticas da Disciplina](syllabus/index.qmd), o índice completo de [Slides](slides/index.qmd), o índice de [Lectures (Aulas e Manuscritos)](lectures/index.qmd), as [Listas de Exercícios & Projetos](assignments/index.qmd) e as [Ferramentas Computacionais & Recursos](resources/index.qmd).

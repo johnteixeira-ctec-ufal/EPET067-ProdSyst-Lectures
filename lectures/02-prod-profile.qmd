@@ -1,0 +1,58 @@
+---
+title: "02 · Perfil de Produção"
+subtitle: "Platô, declínio, avaliação técnico-econômica (VPL) e gargalos do sistema"
+lang: pt-BR
+---
+
+::: {.callout-note appearance="simple"}
+**Acesso rápido do módulo 02:** [📖 **Notas de Aula (Manuscript)**](02-prod-profile/index.html) · [🎞️ **Slides (RevealJS)**](../slides/02-prod-profile.qmd) · [⬇️ **Slides (PDF)**](../slides/pdf/02-prod-profile.pdf){target="_blank"} · [📝 Lista 02](../assignments/lista-02.qmd) · [📝 Projeto Computacional 1](../assignments/projeto-01.qmd)
+:::
+
+## Resumo da aula
+
+Estas notas estudam o planejamento e o comportamento físico-econômico do perfil de produção (*production scheduling*) de poços e campos de óleo e gás: fases de *ramp-up*, *plateau* (Modo A — vazão controlada via *choke*) e declínio (Modo B — operação no potencial do sistema com *choke* aberto), otimização da altura e duração do *plateau* via Valor Presente Líquido (VPL), impacto dos fluidos associados (água, gás livre e condensado) e fenômenos sensíveis à vazão (*coning*), além do diagnóstico físico dos gargalos de subsuperfície e superfície que determinam o fim do *plateau* (Stanko, 2022, Cap. 1 e §5.2.3; Guo, Liu & Tan, 2017, Cap. 7, 8 e 12; Jansen, 2020, §8.3).
+
+## Material didático integrado
+
+- 📖 [**Ler Notas de Aula Expandidas (Manuscript)**](02-prod-profile/index.html) — texto completo com observações de engenharia, formulações detalhadas, tabelas de síntese e perguntas de revisão.
+- 🎞️ [**Abrir Apresentação Interativa em Tela Cheia (Slides RevealJS)**](../slides/02-prod-profile.qmd)
+- ⬇️ [**Baixar Apresentação Original em PDF**](../slides/pdf/02-prod-profile.pdf){target="_blank"}
+
+### Pré-visualização dos slides (RevealJS)
+
+```{=html}
+<div class="slide-deck-container">
+  <iframe src="../slides/02-prod-profile.html" title="Slides 02 — Perfil de Produção" loading="lazy" allowfullscreen></iframe>
+</div>
+```
+
+## Estrutura das Notas de Aula (*Manuscript*)
+
+Acesse diretamente cada seção do [manuscrito expandido da Aula 02](02-prod-profile/index.html):
+
+1. [**Cronograma e modos de operação do perfil de produção**](02-prod-profile/index.html#sec-1) — O perfil de produção $q(t)$ é a espinha dorsal técnico-econômica de um ativo de E&P: ele traduz a interação dinâmica entre a depleção do reservatório, a hidráulica dos poços e os limites das instalações de superfície ao longo de décadas de operação, determinando tanto o dimensionamento dos equipamentos (CAPEX) quanto o fluxo de caixa descontado (VPL) do projeto (Stanko, 2022, §1.5 e §5.2.3).
+2. [***Plateau*: dimensionamento técnico-econômico, altura, duração e fluidos associados**](02-prod-profile/index.html#sec-2) — Definir a taxa de *plateau* $q_{pl}$ exige equilibrar objetivos conflitantes: taxas elevadas antecipam receitas no cálculo do VPL, mas encarecem poços e plantas, encurtam o período de utilização plena da UEP e podem deflagrar irrupção precoce de água ou gás no reservatório.
+3. [**Mecanismos físicos do fim do *plateau*, perdas de energia e gargalos**](02-prod-profile/index.html#sec-3) — O *plateau* encerra-se no exato instante em que o potencial máximo entregável pelo sistema integrado cai abaixo da vazão alvo $q_{pl}$ — quer por exaustão da folga de pressão disponível no *choke* frente à depleção do reservatório, quer pela saturação física de alguma unidade de processamento na superfície (água, gás ou líquido total).
+4. [**Síntese de Engenharia e Integração Sistêmica**](02-prod-profile/index.html#sec-sintese) — Quadros comparativos, critérios de validade e visão integrada do sistema.
+5. [**Perguntas de Revisão & Referências**](02-prod-profile/index.html#sec-revisao) — 6 questões conceituais/aplicadas e bibliografia comentada.
+
+
+## Listas de exercícios e projetos associados (*Homework*)
+
+::: {.callout-important}
+## Atividades práticas relacionadas à Aula 02
+- [📝 **Lista 02** — IPR, perda de carga, chokes, linhas de fluxo e perfil de produção (AB1)](../assignments/lista-02.qmd) ([📄 PDF](../assignments/pdf/hw2.pdf){target="_blank"})
+- [📝 **Projeto Computacional 1** — Previsão do perfil de produção e extensão de platô de campos de gás offshore (AB1)](../assignments/projeto-01.qmd) ([📄 PDF](../assignments/pdf/projeto-01.pdf){target="_blank"})
+:::
+
+## Conexões na disciplina
+
+- **Aula 00b — Cadeia de Valor da Indústria de Petróleo e Gás**: [📋 Página da Aula](00b-value-chain.qmd) · [📖 Manuscrito](00b-value-chain/index.html) · [🎞️ Slides](../slides/00b-value-chain.qmd)
+- **Aula 01 — Layout e Componentes do Sistema de Produção**: [📋 Página da Aula](01-prod-syst-layout.qmd) · [📖 Manuscrito](01-prod-syst-layout/index.html) · [🎞️ Slides](../slides/01-prod-syst-layout.qmd)
+- **Aula 03 — Perfil de Produção: Cálculos**: [📋 Página da Aula](03-prod-profile-calcs.qmd) · [📖 Manuscrito](03-prod-profile-calcs/index.html) · [🎞️ Slides](../slides/03-prod-profile-calcs.qmd)
+- **Aula 04 — Análise Nodal do Sistema de Produção**: [📋 Página da Aula](04-nodal-analysis.qmd) · [📖 Manuscrito](04-nodal-analysis/index.html) · [🎞️ Slides](../slides/04-nodal-analysis.qmd)
+
+::: {.callout-tip appearance="simple"}
+⬅️ **Aula Anterior (01)**: [Layout e Componentes do Sistema de Produção](01-prod-syst-layout.qmd) ([📖 Manuscrito](01-prod-syst-layout/index.html) · [🎞️ Slides](../slides/01-prod-syst-layout.qmd))  
+➡️ **Aula Próxima (03)**: [Perfil de Produção: Cálculos](03-prod-profile-calcs.qmd) ([📖 Manuscrito](03-prod-profile-calcs/index.html) · [🎞️ Slides](../slides/03-prod-profile-calcs.qmd))
+:::

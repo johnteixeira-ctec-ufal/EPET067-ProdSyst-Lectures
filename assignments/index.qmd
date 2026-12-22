@@ -1,0 +1,28 @@
+---
+title: "Listas de Exercícios, Projetos & Revisão"
+lang: pt-BR
+listing:
+  contents:
+    - "*.qmd"
+    - "!index.qmd"
+  type: table
+  sort: "filename"
+  fields: [title, subtitle]
+---
+
+Atividades práticas da disciplina organizadas por bloco avaliativo (**AB1**: Listas 01–02 e Projeto Computacional 1; **AB2**: Listas 03–04 e Projeto Computacional 2) e **Listas de Revisão Niveladora** (com soluções comentadas). Entregue memoriais de cálculo e códigos-fonte reprodutíveis conforme as diretrizes da [Ementa](../syllabus/index.qmd), via Moodle.
+
+## Matriz de Associação com Aulas, Manuscritos e Slides
+
+| Etapa | Atividade & Enunciado | Páginas das Aulas | Notas de Aula (*Manuscripts*) | Slides (RevealJS) |
+|:-----:|:----------------------|:-----------------:|:-----------------------------:|:-----------------:|
+| **AB1** | [Lista 01](lista-01.qmd) ([📄 PDF](pdf/hw1.pdf){target="_blank"}) | [📋 01](../lectures/01-prod-syst-layout.qmd) | [📖 01](../lectures/01-prod-syst-layout/index.html) | [🎞️ 01](../slides/01-prod-syst-layout.qmd) |
+| **AB1** | [Projeto Computacional 1](projeto-01.qmd) ([📄 PDF](pdf/projeto-01.pdf){target="_blank"}) | [📋 02](../lectures/02-prod-profile.qmd) · [📋 03](../lectures/03-prod-profile-calcs.qmd) · [📋 04](../lectures/04-nodal-analysis.qmd) | [📖 02](../lectures/02-prod-profile/index.html) · [📖 03](../lectures/03-prod-profile-calcs/index.html) · [📖 04](../lectures/04-nodal-analysis/index.html) | [🎞️ 02](../slides/02-prod-profile.qmd) · [🎞️ 03](../slides/03-prod-profile-calcs.qmd) · [🎞️ 04](../slides/04-nodal-analysis.qmd) |
+| **AB1** | [Lista 02](lista-02.qmd) ([📄 PDF](pdf/hw2.pdf){target="_blank"}) | [📋 02](../lectures/02-prod-profile.qmd) · [📋 03](../lectures/03-prod-profile-calcs.qmd) · [📋 04](../lectures/04-nodal-analysis.qmd) | [📖 02](../lectures/02-prod-profile/index.html) · [📖 03](../lectures/03-prod-profile-calcs/index.html) · [📖 04](../lectures/04-nodal-analysis/index.html) | [🎞️ 02](../slides/02-prod-profile.qmd) · [🎞️ 03](../slides/03-prod-profile-calcs.qmd) · [🎞️ 04](../slides/04-nodal-analysis.qmd) |
+| **AB2** | [Lista 03](lista-03.qmd) ([📄 PDF](pdf/hw3.pdf){target="_blank"}) | [📋 05](../lectures/05-flow-diagram-system.qmd) | [📖 05](../lectures/05-flow-diagram-system/index.html) | [🎞️ 05](../slides/05-flow-diagram-system.qmd) |
+| **AB2** | [Lista 04](lista-04.qmd) ([📄 PDF](pdf/hw4.pdf){target="_blank"}) | [📋 06](../lectures/06-phase-diagram-flash-calcs.qmd) · [📋 07](../lectures/07-prod-syst-calc.qmd) · [📋 09](../lectures/09-exercise-phase-diagram-flash.qmd) | [📖 06](../lectures/06-phase-diagram-flash-calcs/index.html) · [📖 07](../lectures/07-prod-syst-calc/index.html) · [📖 09](../lectures/09-exercise-phase-diagram-flash/index.html) | [🎞️ 06](../slides/06-phase-diagram-flash-calcs.qmd) · [🎞️ 07](../slides/07-prod-syst-calc.qmd) · [🎞️ 09](../slides/09-exercise-phase-diagram-flash.qmd) |
+| **AB2** | [Projeto Computacional 2](projeto-02.qmd) ([📄 PDF](pdf/EPET-067-projetos-computacionais-train-sep-glp-brayton-cycle.pdf){target="_blank"}) | [📋 06](../lectures/06-phase-diagram-flash-calcs.qmd) · [📋 07](../lectures/07-prod-syst-calc.qmd) · [📋 08](../lectures/08-dwsim.qmd) · [📋 09](../lectures/09-exercise-phase-diagram-flash.qmd) | [📖 06](../lectures/06-phase-diagram-flash-calcs/index.html) · [📖 07](../lectures/07-prod-syst-calc/index.html) · [📖 08](../lectures/08-dwsim/index.html) · [📖 09](../lectures/09-exercise-phase-diagram-flash/index.html) | [🎞️ 06](../slides/06-phase-diagram-flash-calcs.qmd) · [🎞️ 07](../slides/07-prod-syst-calc.qmd) · [🎞️ 08](../slides/08-dwsim.qmd) · [🎞️ 09](../slides/09-exercise-phase-diagram-flash.qmd) |
+| **Revisão** | [Lista de Revisão A](revisao-a.qmd) ([📄 PDF](pdf/revisao-A.pdf){target="_blank"}) | [📋 00a](../lectures/00a-review-comp-tools.qmd) · [📋 03](../lectures/03-prod-profile-calcs.qmd) · [📋 06](../lectures/06-phase-diagram-flash-calcs.qmd) | [📖 00a](../lectures/00a-review-comp-tools/index.html) · [📖 03](../lectures/03-prod-profile-calcs/index.html) · [📖 06](../lectures/06-phase-diagram-flash-calcs/index.html) | [🎞️ 00a](../slides/00a-review-comp-tools.qmd) · [🎞️ 03](../slides/03-prod-profile-calcs.qmd) · [🎞️ 06](../slides/06-phase-diagram-flash-calcs.qmd) |
+| **Revisão** | [Lista de Revisão B](revisao-b.qmd) ([📄 PDF](pdf/revisao-B.pdf){target="_blank"}) | [📋 03](../lectures/03-prod-profile-calcs.qmd) · [📋 04](../lectures/04-nodal-analysis.qmd) | [📖 03](../lectures/03-prod-profile-calcs/index.html) · [📖 04](../lectures/04-nodal-analysis/index.html) | [🎞️ 03](../slides/03-prod-profile-calcs.qmd) · [🎞️ 04](../slides/04-nodal-analysis.qmd) |
+
+## Catálogo de Listas e Projetos

@@ -1,0 +1,133 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "LICENSE.md"
+    - "syllabus/*.qmd"
+    - "slides/*.qmd"
+    - "lectures/*.qmd"
+    - "!lectures/*/index.qmd"
+    - "assignments/*.qmd"
+    - "resources/*.qmd"
+  resources:
+    - "images/**"
+    - "slides/pdf/**"
+    - "assignments/pdf/**"
+  post-render:
+    - tools/render-manuscripts.ts
+
+# Evita reexecutar códigos pesados (Python/Julia) no GitHub Actions se não mudaram
+execute:
+  freeze: auto
+
+website:
+  title: "EPET-067 · Instalações de Produção Petrolíferas"
+  site-url: https://johnteixeira-ctec-ufal.github.io/EPET067-ProdSystem-lectures
+  repo-url: https://github.com/johnteixeira-ctec-ufal/EPET067-ProdSystem-lectures
+  repo-actions: [issue]
+  description: "Site da disciplina — Ementa, slides (RevealJS), aulas e listas de exercícios"
+  page-navigation: true
+  bread-crumbs: true
+  back-to-top-navigation: true
+  reader-mode: true
+
+  # Barra superior (com retorno direto à Homepage do Professor)
+  navbar:
+    fixed: top
+    background: light
+    search: true
+    left:
+      - text: "Overview"
+        href: index.qmd
+      - text: "Syllabus"
+        href: syllabus/index.qmd
+      - text: "Slides"
+        href: slides/index.qmd
+      - text: "Lectures"
+        href: lectures/index.qmd
+      - text: "Assignments"
+        href: assignments/index.qmd
+      - text: "Resources"
+        href: resources/index.qmd
+    right:
+      - text: "← Prof. Jonathan"
+        href: https://johnteixeira-ctec-ufal.github.io/content/teaching.html
+      - icon: github
+        href: https://github.com/johnteixeira-ctec-ufal/EPET067-ProdSystem-lectures
+        aria-label: "Course GitHub Repository"
+
+  # Menu lateral estruturado por módulos da disciplina
+  sidebar:
+    style: "docked"
+    search: true
+    collapse-level: 2
+    contents:
+      - text: "🏠 Course Home"
+        href: index.qmd
+      - text: "📋 Syllabus & Policies"
+        href: syllabus/index.qmd
+      - section: "🎞️ Slides"
+        contents:
+          - slides/index.qmd
+          - slides/00a-review-comp-tools.qmd
+          - slides/00b-value-chain.qmd
+          - slides/01-prod-syst-layout.qmd
+          - slides/02-prod-profile.qmd
+          - slides/03-prod-profile-calcs.qmd
+          - slides/04-nodal-analysis.qmd
+          - slides/05-flow-diagram-system.qmd
+          - slides/06-phase-diagram-flash-calcs.qmd
+          - slides/07-prod-syst-calc.qmd
+          - slides/08-dwsim.qmd
+          - slides/09-exercise-phase-diagram-flash.qmd
+      - section: "📖 Lectures (Aulas)"
+        contents:
+          - lectures/index.qmd
+          - lectures/00a-review-comp-tools.qmd
+          - lectures/00b-value-chain.qmd
+          - lectures/01-prod-syst-layout.qmd
+          - lectures/02-prod-profile.qmd
+          - lectures/03-prod-profile-calcs.qmd
+          - lectures/04-nodal-analysis.qmd
+          - lectures/05-flow-diagram-system.qmd
+          - lectures/06-phase-diagram-flash-calcs.qmd
+          - lectures/07-prod-syst-calc.qmd
+          - lectures/08-dwsim.qmd
+          - lectures/09-exercise-phase-diagram-flash.qmd
+      - section: "📝 Assignments"
+        contents:
+          - assignments/index.qmd
+          - assignments/lista-01.qmd
+          - assignments/lista-02.qmd
+          - assignments/lista-03.qmd
+          - assignments/lista-04.qmd
+          - assignments/projeto-01.qmd
+          - assignments/projeto-02.qmd
+          - assignments/revisao-a.qmd
+          - assignments/revisao-b.qmd
+      - section: "🔗 External & Tools"
+        contents:
+          - resources/index.qmd
+
+  page-footer:
+    left: "© 2026 Prof. Jonathan C. Teixeira · Federal University of Alagoas (UFAL)"
+    right:
+      - text: "Academic Homepage"
+        href: https://johnteixeira-ctec-ufal.github.io
+      - icon: github
+        href: https://github.com/johnteixeira-ctec-ufal
+
+format:
+  html:
+    theme:
+      light: [spacelab, assets/css/course.scss]
+      dark: [darkly, assets/css/course.scss]
+    highlight-style: github
+    toc: true
+    toc-depth: 3
+    respect-user-color-scheme: true
+    code-fold: false
+    code-copy: true
+    smooth-scroll: true
+    html-math-method: katex

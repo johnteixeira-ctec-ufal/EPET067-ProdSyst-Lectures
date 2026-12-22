@@ -1,0 +1,26 @@
+---
+title: "Projeto Computacional 2"
+subtitle: "Projeto final: trem de separação, fracionamento de GLP e ciclo Brayton (AB2)"
+lang: pt-BR
+---
+
+**Bloco / Etapa:** `AB2`
+
+Projeto final em três partes: separação em 1 a 4 estágios com recuperação de GLP; fracionamento de GLP (desbutanizadora e splitter) com sensibilidade de refluxo e estágios e consumo energético; e ciclo de potência Brayton a gás natural (C1–C3) com estudo paramétrico e de sensibilidade.
+
+[📄 Baixar enunciado (PDF)](pdf/EPET-067-projetos-computacionais-train-sep-glp-brayton-cycle.pdf){.btn .btn-primary target="_blank"}
+
+## Aulas, Manuscritos e Slides Relacionados
+
+Utilize os recursos abaixo para consultar a teoria, as notas de engenharia expandidas e os exemplos resolvidos necessários para esta atividade:
+
+| Aula | Tópico | Página da Aula | Notas de Aula (*Manuscript*) | Slides (RevealJS & PDF) |
+|:----:|:-------|:--------------:|:----------------------------:|:-----------------------:|
+| **06** | Comportamento de Fases e Cálculo Flash | [📋 Página da Aula 06](../lectures/06-phase-diagram-flash-calcs.qmd) | [📖 Manuscrito 06](../lectures/06-phase-diagram-flash-calcs/index.html) | [🎞️ Slides 06](../slides/06-phase-diagram-flash-calcs.qmd) · [⬇️ PDF](../slides/pdf/06-phase-diagram-flash-calcs.pdf){target="_blank"} |
+| **07** | Projeto de Facilidades de Produção | [📋 Página da Aula 07](../lectures/07-prod-syst-calc.qmd) | [📖 Manuscrito 07](../lectures/07-prod-syst-calc/index.html) | [🎞️ Slides 07](../slides/07-prod-syst-calc.qmd) · [⬇️ PDF](../slides/pdf/07-prod-syst-calc.pdf){target="_blank"} |
+| **08** | DWSIM: Comportamento de Fases e ELV | [📋 Página da Aula 08](../lectures/08-dwsim.qmd) | [📖 Manuscrito 08](../lectures/08-dwsim/index.html) | [🎞️ Slides 08](../slides/08-dwsim.qmd) · [⬇️ PDF](../slides/pdf/08-dwsim.pdf){target="_blank"} |
+| **09** | Exercício: Diagrama de Fases e Flash | [📋 Página da Aula 09](../lectures/09-exercise-phase-diagram-flash.qmd) | [📖 Manuscrito 09](../lectures/09-exercise-phase-diagram-flash/index.html) | [🎞️ Slides 09](../slides/09-exercise-phase-diagram-flash.qmd) · [⬇️ PDF](../slides/pdf/09-exercise-phase-diagram-flash.pdf){target="_blank"} |
+
+::: {.callout-note appearance="simple"}
+**Navegação rápida:** [📝 Todas as Listas e Projetos](index.qmd) · [📖 Índice de Aulas](../lectures/index.qmd) · [🎞️ Índice de Slides](../slides/index.qmd) · [🏠 Início do Curso](../index.qmd)
+:::

@@ -1,0 +1,22 @@
+project:
+  type: manuscript
+  resources:
+    - "img/**"
+
+manuscript:
+  article: index.qmd
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    html-math-method: katex
+    code-copy: true
+    comments: false
+
+lang: pt-BR
+
+execute:
+  enabled: false

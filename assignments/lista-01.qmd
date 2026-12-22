@@ -1,0 +1,23 @@
+---
+title: "Lista 01"
+subtitle: "Fases de desenvolvimento, funções e componentes dos sistemas de produção (AB1)"
+lang: pt-BR
+---
+
+**Bloco / Etapa:** `AB1`
+
+Fases de desenvolvimento e produção de um campo, funções e elementos do sistema de produção onshore/offshore, portões de decisão, volumes P90/P50/P10, CAPEX/OPEX/ABEX, garantia de escoamento, perfil de produção e descomissionamento.
+
+[📄 Baixar enunciado (PDF)](pdf/hw1.pdf){.btn .btn-primary target="_blank"}
+
+## Aulas, Manuscritos e Slides Relacionados
+
+Utilize os recursos abaixo para consultar a teoria, as notas de engenharia expandidas e os exemplos resolvidos necessários para esta atividade:
+
+| Aula | Tópico | Página da Aula | Notas de Aula (*Manuscript*) | Slides (RevealJS & PDF) |
+|:----:|:-------|:--------------:|:----------------------------:|:-----------------------:|
+| **01** | Layout e Componentes do Sistema de Produção | [📋 Página da Aula 01](../lectures/01-prod-syst-layout.qmd) | [📖 Manuscrito 01](../lectures/01-prod-syst-layout/index.html) | [🎞️ Slides 01](../slides/01-prod-syst-layout.qmd) · [⬇️ PDF](../slides/pdf/01-prod-syst-layout.pdf){target="_blank"} |
+
+::: {.callout-note appearance="simple"}
+**Navegação rápida:** [📝 Todas as Listas e Projetos](index.qmd) · [📖 Índice de Aulas](../lectures/index.qmd) · [🎞️ Índice de Slides](../slides/index.qmd) · [🏠 Início do Curso](../index.qmd)
+:::

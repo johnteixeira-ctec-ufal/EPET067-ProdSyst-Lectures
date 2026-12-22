@@ -1,0 +1,287 @@
+---
+title: "Fluxogramas de Processo"
+subtitle: "EPET-067 · Instalações de Produção Petrolíferas — BFD, PFD e P&ID do processamento primário"
+author: "Prof. Jonathan da Cunha Teixeira"
+institute: "Engenharia de Petróleo · CTEC · UFAL"
+lang: pt-BR
+format:
+  revealjs:
+    theme: [simple, ../assets/css/slides.scss]
+    slide-level: 2
+    navigation-mode: linear
+    slide-number: c/t
+    scrollable: true
+    smaller: true
+    toc: false
+    html-math-method: katex
+    code-copy: true
+    chalkboard: true
+    footer: "EPET-067 · Aula 05 — Fluxogramas de Processo &nbsp;|&nbsp; [📋 Página da Aula](../lectures/05-flow-diagram-system.html) · [📖 Manuscrito](../lectures/05-flow-diagram-system/index.html) · [🎞️ Slides](index.html) · [🏠 Curso](../index.html)"
+    width: 1280
+    height: 720
+---
+
+## Introdução às Instalações Petrolíferas
+
+### Fluxogramas de processo
+
+**Objetivo**: Identificação e interpretação da Terminologia e Simbologia da *Instrumentação* empregada na Indústria e interpretar os significados da medição de: Pressão, Temperatura, Nível, Vazão, etc.
+
+## Fluxogramas de processo
+
+Os **fluxogramas** ou diagramas são **desenhos esquemáticos**, não projetivos, que mostram toda a rede de **tubulações, equipamentos e acessórios** de uma instalação industrial.
+
+Devido à complexidade de uma planta industrial típica, normalmente são subdivididos por sistemas ou fluidos de trabalho.
+
+Os fluxogramas têm a **finalidade de mostrar o funcionamento** de um determinado sistema, desconsiderando-se detalhes de fabricação, construção ou montagem. Do ponto de vista do processo, representam a classe de desenhos mais importante da instalação, devendo necessariamente o projeto básico contemplá-lo.
+
+## Fluxogramas de processo: Tipos
+
+* Fluxogramas de blocos (block flow diagrams – BFD)
+* Fluxograma de Processo (Process flow Diagram – PFD)
+* Diagrama de Processo e Instrumento (P&ID), sinônimo de Fluxograma Mecânico (Mechanical Flow Diagram – MFD)
+* Fluxograma de Utilidade (Utility Flow Diagram – UFD)
+* Fluxograma de Engenharia (Engineering Flow Diagram – EFD)
+* Fluxograma de Sistema (System Flow Diagram – SFD)
+
+## Fluxograma de blocos (BFD)
+
+**B**lock **F**low **D**iagrams – BFD
+
+* Fornecer uma visão geral de um processo complexo ou planta
+* Blocos que representam processos individuais ou de grupos de operações
+
+![](../images/BFD.png){height="360px" fig-align="center"}
+
+
+## Fluxograma de blocos (BFD)
+
+::: {.small}
+
+![](../images/Blk-flow-diagram-of-offshore-petroleum-production-process.jpg){height="460px" fig-align="center"}
+
+:::
+
+## Fluxogramas de processos (PFD)
+
+* Mostra balanços materiais e de energia
+* Mostra principais equipamentos da planta. Eles incluem todos os vasos, como reatores, e tambores, equipamentos de separadores, processamento especial, trocadores de calor, bombas e assim por diante.
+
+Diagramas PFD são normalmente divididos em 2 partes:
+
+1. Representação Gráfica dos Processos demonstrando, a priori,equipamentos, Linhas de fluxo e Aplicações Operacionais;
+1. Tabelas Técnicas com dados dos processos constando apenas dados operacionais atualizados dos processos.
+
+### Como se interpreta um PFD?
+
+* símbolos equipamentos
+* códigos de equipamentos
+* sinalizadores de fluxo
+* contêm os principais equipamentos
+
+## Exemplos de PFD (1/2)
+
+:::{.small}
+
+![10.1016/j.energy.2014.06.020](../images/Figure-A12-Process-flow-diagram-of-the-processing-plant-of-Platform-A-Gas-streams-are.png){height="450px" fig-align="center"}\
+retirado de 10.1016/j.energy.2014.06.020.
+
+:::
+
+## Exemplos de PFD (2/2)
+
+![](../images/PFD.png){height="500px" fig-align="center"}
+
+## Diagrama de Processo e Instrumentação (P&ID)
+
+* O diagrama de tubulação e instrumentação (P & ID) ou diagrama de
+fluxo mecânico (MFD, sinônimo de P&ID) fornecem as informações necessárias para
+engenheiros iniciar o planejamento para a construção da usina.
+
+* P&ID é a **última etapa do projeto** do processo e serve como um guia p/ aqueles que serão responsáveis pelo projeto final e construção.
+
+### Não inclui:
+  * Condições operacionais T, P
+  * Vazões
+  * Locais de equipamentos
+  * Roteamento de tubo (comprimentos de tubulação, acessórios para tubos)
+  * Suportes, estruturas e fundações
+
+### O que inclui
+
+* **Para Equipamento**: Mostra todas as peças (unidades de reposição, unidades paralelas, detalhes resumo de cada unidade),
+
+* **Para tubulação**: Inclui todas as linhas (drenos, conexões de amostras e especifica o tamanho (usa tamanhos padrão), materiais de construção, isolamento (espessura e tipo),
+
+* **Para Instrumentos**: Identifica indicadores, registradores,
+controladores...
+
+* **Para utilitários**: Identifica utilitários de entrada, saída, saída utilitários para instalações de tratamento de resíduos.
+
+## Exemplo P&ID (1/2)
+
+![](https://instrumentationtools.com/wp-content/uploads/2016/09/instrumentationtools.com_piping-and-instrumentation-diagram.jpg){height="500px" fig-align="center"}
+
+## Exemplo P&ID (2/2)
+
+![](https://4.bp.blogspot.com/-SlImUqg31-Y/VaiYeT_8o8I/AAAAAAAAAB8/9GVUozsp1xI/s640/pid%2Bexa%2B%25282%2529.jpg){height="500px" fig-align="center"}
+
+## Nomenclatura de equipamentos industriais
+
+![](https://kimray.com/sites/default/files/uploads/training-demos/5%20Tag%20Number%20Abbreviations.jpg){height="550px" fig-align="center"}
+
+## Simbologia instrumental básica: Válvulas
+
+![](https://kimray.com/sites/default/files/uploads/training-demos/10%20Control%20Valve%20Symbols.jpg){height="550px" fig-align="center"}
+
+## Simbologia instrumental básica: Válvulas de Ctrl
+
+![](https://kimray.com/sites/default/files/uploads/training-demos/8%20Control%20Valve%20Symbols.jpg){height="550px" fig-align="center"}
+
+## Simbologia instrumental básica: Bombas, tanques e torres.
+
+![](https://kimray.com/sites/default/files/uploads/training-demos/11%20Equipment%20Symbols.jpg){height="550px" fig-align="center"}
+
+## Simbologia instrumental básica: compressores, turbinas e fornos.
+
+![](https://kimray.com/sites/default/files/uploads/training-demos/12%20Equipment%20Symbols.jpg){height="550px" fig-align="center"}
+
+## Simbologia instrumental básica: Trocadores e separadores de calor
+
+![](https://kimray.com/sites/default/files/uploads/training-demos/13%20Equipment%20Symbols.jpg){height="550px" fig-align="center"}
+
+## Nomenclatura de Instrumentos: Regra básica.
+
+O nome de um instrumento é formado por: conjunto de letras que o identificam funcionalmente e número
+  * Primeira letra: identifica a variável medida pelo instrumento (**P**ressão, **T**emperatura, **F**luxo, etc.)
+  * Letras subsequentes: descrevem funcionalidades adicionais do instrumento (**I**ndicador, **R**egistrador, **C**ontrolador, Alívio (***R**elief*))
+  * Identifica o número do instrumento com uma malha de controle. Todos os instrumentos da mesma malha devem apresentar o mesmo número.
+
+![](../images/symbol.png){height="420px" fig-align="center"}
+
+## Simbologia dos Instrumentos
+
+::: {.small}
+
+Obs: Instrumento: Registrador controlador de temperatura : TRC – 2A
+
+1. As letras usadas na identificação estão codificadas na tabela logo abaixo.
+2. O que interessa na identificação é a função e não a construção do instrumento.
+3. Um registrador de pressão diferencial usado para registro de vazão é identificado como FR.
+4. Um indicador de pressão e um pressostato conectado à saída de um transmissor de nível são denominados: LI e LS.
+5. Malhas de controle: A primeira letra corresponde à variável controlada. Uma válvula de controle que varia uma vazão para controlar um nível é denominada LV.
+6. Quando as letra C e V são usadas em conjunto, C (Control) deve preceder V (Valve): Válvula de controle Manual: HCV
+7. As letras modificadoras devem ser colocadas logo após as letras que modificam.
+8. Para cada função de um instrumento deverá ser colocado junto ao desenho círculo concêntricos tangenciais
+
+:::
+
+![](../images/balls.png){height="380px" fig-align="center"}
+
+## Simbologia dos Instrumentos - Convenção ISA 5.1
+
+::: {.small}
+
+- **Sem linha** significa que o instrumento está instalado no campo próximo ao processo.
+- **Uma linha sólida** significa que o instrumento está em um local primário em uma sala de controle central (acessível ao operador).
+- **Uma linha tracejada** indica que o instrumento está em um local auxiliar em uma sala de controle central (não acessível ao operador).
+- **Uma linha sólida dupla** significa que está em uma sala de controle local ou em um painel de controle local
+- **Uma linha tracejada dupla** significa que está em um local auxiliar em uma sala de controle local ou painel de controle local.
+
+:::
+
+![](../images/balls-1.png){height="420px" fig-align="center"}
+
+## Simbologia dos Instrumentos - compartilhamento.
+
+::: {.small}
+
+- **Sem linha** significa que o instrumento está compartilhado com outro dispositivo e instalado no campo próximo ao processo.
+- **Uma linha sólida** significa que o instrumento está compartilhado com outro dispositivo e  em um local primário em uma sala de controle central (acessível ao operador).
+- **Uma linha tracejada** indica que o instrumento está compartilhado com outro dispositivo e  em um local auxiliar em uma sala de controle central (não acessível ao operador).
+- **Uma linha sólida dupla** significa que está compartilhado com outro dispositivo e em uma sala de controle local ou em um painel de controle local
+- **Uma linha tracejada dupla** significa que está compartilhado com outro dispositivo e em um local auxiliar em uma sala de controle local ou painel de controle local.
+
+:::
+
+## Exemplos
+
+* PI: Indicador de Pressão
+“P" é a variável medida (Pressão)
+“I“ é a função de informação ou passiva.
+Neste caso pode-se ter vários tipos de instrumentos. Desde um manômetro mecânico à instrumentos eletrônicos sofisticados. Note que ao indicar PI em um fluxograma a intenção é descrever que naquele determinado ponto deseja-se somente indicar a pressão.
+* TI: Indicador de Temperatura
+* LI: Indicador de Nível
+* SI: Indicador de  Velocidade
+* MI: Indicador de Umidade
+* AI: Indicador de Condutividade, ou pH, ou O₂ etc.
+* VI: Indicador de Viscosidade
+* PIC: Indicador Controlador de Pressão
+Neste caso a função final é o controle de uma malha, portanto, a letra "C" da coluna “função final". A letra "I” é somente uma função passiva mencionando que o instrumento também esta indicando de alguma forma a variável "P" pressão.
+* TIC: Indicador Controlador de Temperatura
+* LIC: Indicador Controlador de Nível
+* FIC: Indicador Controlador de Vazão
+* JIC: Indicador Controlador de Potência
+* LAH: Alarme de Nível Alto
+Neste exemplo a letra "A" define a função de informação, indicando que
+o instrumento está sendo utilizado para um alarme. A letra modificadora
+"H” complementa esta informação indicando o parâmetro do alarme, no
+caso nível alto.
+* TAH: Alarme de Temperatura Alta
+* SAL: Alarme de Baixa Velocidade
+* WAL: Alarme de Peso Baixo
+* HV: Válvula de controle manual
+A letra “V” indica a função final e a letra “H” indica a variável
+inicial.
+* LCV: Válvula de controle de nível auto-operada
+Neste exemplo a letra “C” pode estar indicando que a
+válvula é auto-operada.
+* LV = Válvula de nível
+Geralmente esta notação determina que se trata de
+uma válvula de controle proporcional.
+
+## Exercício
+
+Identifique os instrumentos e equipamentos representados no seguinte P&ID.
+
+![](../images/ex1.png){height="400px" fig-align="center"}
+
+## Exercício (cont.)
+
+1. No diagrama anterior inclua sinalização para nível baixo no tanque e nível alto no tanque, indicado no painel central da sala de operação.
+
+| Classe de equipamento | Tanque Reciclo | Tanque Alim. |
+| --------------------- | -------------- | ------------ |
+| Bombas | P133| P130 |
+| Válvulas de controle | |
+| Válvula solenoide | |
+| Transmissores de vazão | |
+| Transmissores de temperatura | |
+| Válvula manual | |
+| Transmissores de pressão | |
+| Transmissores de nível | |
+| Indicadores de temperatura| |
+| Controladores| |
+
+2. Quais são as medições efetuadas no Tanque aliment. ?
+3. Quais soa as medições efetuadas no Tanque reciclo ?
+
+## Referências
+
+1. [ISA](http://www.isa.org/) (Instrumentation, Systems, and Automation Society) Sociedade International para Automação – Ajuste padrão da Automação
+1. Mata, J.D; Filho, J.A.P.S. Noções de medição de fluidos. Apostila, Programa Alta Competência -, Petrobras, PUC-RJ, 2009.
+1. Aguirre, L. A. Fundamentos de Instrumentação, Pearson Education do Brasil, 2013.
+1. Stewart, M. Surface Production Operations: Facility Piping and Pipeline Systems, Volume III. Gulf Professional Publishing, 2016.
+
+## Material complementar {.unnumbered}
+
+::: {.small}
+
+- 📖 [**Notas de Aula Expandidas (Manuscript)**](../lectures/05-flow-diagram-system/index.html)
+- 📋 [**Página da Aula 05 no Portal do Curso**](../lectures/05-flow-diagram-system.qmd)
+- ⬇️ [**Baixar Apresentação em PDF**](pdf/05-flow-diagram-system.pdf){target="_blank"}
+- 📝 [**Lista 03** — Fluxogramas de processo: Tabuleiro do Martins, FPSO P-50, adoçamento e P&ID (AB2)](../assignments/lista-03.qmd)
+
+⬅️ **Anterior**: [04 · Análise Nodal do Sistema de Produção](04-nodal-analysis.qmd) ([📖 Manuscrito](../lectures/04-nodal-analysis/index.html)) · ➡️ **Próxima**: [06 · Comportamento de Fases e Cálculo Flash](06-phase-diagram-flash-calcs.qmd) ([📖 Manuscrito](../lectures/06-phase-diagram-flash-calcs/index.html))
+
+:::

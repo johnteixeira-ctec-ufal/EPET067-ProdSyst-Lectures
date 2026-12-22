@@ -1,0 +1,253 @@
+---
+title: "Cadeia de Valor da Indústria de Petróleo e Gás"
+subtitle: "EPET-067 · Instalações de Produção Petrolíferas — Upstream, midstream e downstream; onde se insere a produção"
+author: "Prof. Jonathan da Cunha Teixeira"
+institute: "Engenharia de Petróleo · CTEC · UFAL"
+lang: pt-BR
+format:
+  revealjs:
+    theme: [simple, ../assets/css/slides.scss]
+    slide-level: 2
+    navigation-mode: linear
+    slide-number: c/t
+    scrollable: true
+    smaller: true
+    toc: false
+    html-math-method: katex
+    code-copy: true
+    chalkboard: true
+    footer: "EPET-067 · Aula 00b — Cadeia de Valor da Indústria de Petróleo e Gás &nbsp;|&nbsp; [📋 Página da Aula](../lectures/00b-value-chain.html) · [📖 Manuscrito](../lectures/00b-value-chain/index.html) · [🎞️ Slides](index.html) · [🏠 Curso](../index.html)"
+    width: 1280
+    height: 720
+---
+
+## Introdução às Instalações Petrolíferas
+
+### Cadeia de produção da indústria de petróleo e gás
+
+**Objetivo**: Compreender a cadeia do sistema de produção de petróleo e gás.
+
+## Localização do curso
+
+![](../images/eptm.png){height="500px" fig-align="center"}
+
+## Cadeia produtiva de desenvolvimento e produção
+
+![adaptado de 10.1016/S0376-7361(07)00001-5](../images/prod-phases.png){height="550px" fig-align="center"}
+
+---
+
+![Stanko Compendium](../images/value-chain.png){height="420px" fig-align="center"}
+
+Durante o processo de desenvolvimento de campo, um modelo da cadeia de produção é feito com base nas áreas envolvidas e coleta de informações. Inicialmente existem muitas alternativas e pouca informação. À medida que o tempo avança e as decisões são tomadas, o modelo é expandido, há mais informações, mas menos flexibilidade.
+
+## Fases da cadeia produtiva do petróleo
+
+![](../images/value-chain-EP.png){height="550px" fig-align="center"}
+
+## Identificação do tipo de E&P
+
+O principal objetivo desta etapa é elucidar o potencial econômico da descoberta e quantificar e reduzir a incerteza na estimativa de reservas classificando-a como economicamente
+
+* comercial (viável técnica e economicamente)
+* sub-comercial (inviável hoje; pode se tornar viável com nova tecnologia ou melhores preços)
+* não-comercial (inviável)
+
+![](../images/value-chain-EP-phase1.png){height="420px" fig-align="center"}
+
+## Identificação do tipo de E&P
+
+* **Pré‐exploração – prospecção**: coleta de informações sobre áreas de interesse. Considerações técnicas, políticas, geológicas, geográficas, sociais e ambientais são levadas em consideração. Por exemplo. tamanho esperado das reservas, regime político, estabilidade do governo, desafios técnicos da área, regime tributário, segurança do pessoal, sensibilidade ambiental, experiência anterior na região, etc.
+
+![ANP terrestre](../images/sismicas.png){height="420px" fig-align="center"}
+
+## Identificação do tipo de E&P
+
+* **Obtendo acesso a dados de pré‐exploração**: A licença de exploração (geralmente não exclusiva). Nos pregões são cedidos apenas dados de poços, perfis sísmicos e geologia da área (rasos). Isso geralmente é feito por empresas especializadas que vendem dados para empresas de petróleo/governos.
+
+* Identificar perspectivas.
+
+![ANP](../images/anp.png){height="550px" fig-align="center"}
+
+---
+
+![](../images/sismica2D.png){height="550px" fig-align="center"}
+
+---
+
+![](../images/perfis.png){height="550px" fig-align="center"}
+
+
+## Identificação do tipo de E&P
+
+Candidata-se e obtém licença de produção exclusiva (prazos definidos no contrato de concessão da ANP). Nos pregões: Rodadas de Licenciamento (áreas fronteiriças) ou Prêmios em áreas pré-definidas (APA). Após isso, deve-se pagar taxas de concessão e envio de plano de exploração e prospecção ao governo.
+
+![](../images/value-chain-EP-phase1.png){height="420px" fig-align="center"}
+
+## Exploração
+
+Realiza-se estudos geológicos, levantamentos geofísicos, sísmicos, perfuração de poços de exploração (Testes de poços, testemunhos de paredes, amostras de cascalhos, amostras de fluidos, perfis wireline, teste de produtividade)...
+
+* <span style="color:red;">Descoberta!!!</span>
+
+![](../images/value-chain-EP-phase1.png){height="420px" fig-align="center"}
+
+## Exploração e avaliação
+
+Avaliação da descoberta e da incerteza associada por gerenciamento de riscos:
+
+* **Estimativa probabilística de reservas**. Identifique e avalie segmentos adicionais.
+* Realizar **avaliação econômica simplificada** dos recursos.
+* **Avaliação** de campo para reduzir a incerteza: mais poços de exploração e sísmica para determinar, por exemplo: falha de comunicação, extensão do reservatório, comportamento do aquífero, localização do contato água-óleo ou contato do gás-óleo.
+
+![](../images/value-chain-EP-phase1.png){height="420px" fig-align="center"}
+
+## Ponto de tomada de decisão #1
+
+Emitir um SOC ( *Statement of Commerciality* - Declaração de Comercialidade) e decidir/seguir com:
+
+1. Prosseguir com o desenvolvimento (estudos de viabilidade).
+1. Continuar a avaliação (mais poços/sísmica).
+1. Vender a descoberta.
+1. Não fazer nada (esperar).
+1. Entregue ao governo.
+
+
+## Estudos de viabilidade
+
+**OBJETIVO**: Justificar o desenvolvimento do projeto, encontrando um ou mais conceitos que sejam de cunho ***técnico, comercial e organizacionalmente viáveis***
+* Definir os objetivos do empreendimento em linha com a estratégia corporativa.
+* Estabelecer cenários de desenvolvimento viáveis.
+* Criar um cronograma de projeto e um plano de trabalho.
+
+![](../images/value-chain-EP-phase2.png){width="400px" fig-align="center"}
+
+## Estudos de viabilidade
+
+![](../images/drilling_seq.png){width="360px"}![](../images/drilling_seq-1.png){width="360px"}![](../images/drilling_seq-2.png){width="360px"}
+
+## Estudos de viabilidade
+
+* Identificar possíveis lacunas e gargalos tecnológicos.
+* Identificar as necessidades de novas tecnologias.
+* Identificar oportunidades para agregação de valores.
+* Avaliação de custo para todas as opções (nesta fase, os valores de custo são ± 40% incertos)
+
+### Ponto de tomada de decisão #2
+
+Selecionar as melhores opções levando em consideração aspectos técnico, comercial e organizacionalmente viáveis.
+
+![](../images/platforms.png){height="300px" fig-align="center"}
+
+## Concepção do Projeto
+
+**OBJETIVO**: Identificar conceitos de desenvolvimento, classificá-los e selecionar e documentar um conceito viável (Cenário de Caso Base).
+* Avaliar e comparar alternativas de desenvolvimento e selecionar opções viáveis :thinking:.
+* Elaborar um Plano de Execução do Projeto (PEP) que descreva o projeto e o sistema de gestão.
+* Definir os aspectos comerciais, legislação, contratos, licenciamento, financiamento, comercialização e fornecimento, impostos.
+
+![](../images/value-chain-EP-phase2.png){height="350px" fig-align="center"}
+
+## Concepção do Projeto
+
+* Criar e refinar um modelo estático e um dinâmico de reservatório. **Definir a estratégia de E&P**.
+* Definir um programa HSE/SMS (Saúde, Meio ambiente e Segurança).
+* **Avaliação de garantia de fluxo**. Identificação de desafios relacionados com propriedades de fluidos, escoamento multifásico e perdas de pressão ao longo da produção.
+* Perfuração e **planejamento de poços**
+* **Pré‐projeto de instalações** (facilidades de produção).
+* **Planejamento dos programas** de operações, start‐up e manutenção.
+* **Estimativas de custo** e mão de obra do melhor conceito/cenário viável.
+
+### Ponto de tomada de decisão #3
+
+Aprovar o conceito selecionado (Cenário de Caso Base) e autorizar a execução dos projetos de pré-engenharia.
+
+## Projetos de pré-engenharia
+
+**OBJETIVO**: Refinar ainda mais, definir e documentar a solução de desenvolvimento com base no cenário selecionado.
+* Seleção da solução técnica final. Decidir e definir todas as alternativas técnicas críticas restantes.
+* Executar Estudos de *Front End Engineering Design* (FEED): determinar requisitos técnicos (dispostos em pacotes) para o projeto com base na solução final escolhida. Estimar o custo de cada pacote.
+* Planejar e preparar a fase de execução.
+
+![](../images/value-chain-EP-phase2.png){height="200px" fig-align="center"}
+
+## Projetos de pré-engenharia (cont.)
+
+* Preparar a apresentação do pedido às autoridades.
+* Realizar a avaliação de impacto ambiental.
+* Estabelecer a base para a adjudicação/concessão de contratos.
+* Emitir (**ponto de tomada de decisão #4**: definir como será o PDO e o PIOT e a viabilidade ambiental, derivada do RIMA):
+  * Plano de desenvolvimento e operações (PDOs)
+  * Plano de instalação e operação de instalações para transporte e utilização de petróleo (PIOT)
+  * Relatório de Impacto Ambiental (RIMA)
+* Aguarde o governo estudar a proposta
+
+## Execução do Projeto
+
+**OBJETIVO**: Projeto detalhado, aquisição dos materiais de construção, construção, instalação e comissionamento das instalações acordadas.
+* Contratos individuais Engenharia de detalhamento Licitações, contratos Construção, fabricação, instalação, comissionamento (frio ou quente)
+* EPCM (contrato de engenharia, aquisição, construção e gerenciamento) com um empreiteiro principal.
+* Construção de poços.
+* Realizar transferência para ativos, operações
+* Preparar para start-up, operação e manutenção
+
+![](../images/value-chain-EP-phase3.png){height="180px" fig-align="center"}
+
+## Operação
+
+* Inicialização da produção, fase de construção, fase de platô, fase de declínio, produção final, desligamento do campo.
+* Manutenção.
+* Planejamento de métodos de recuperação de petróleo melhorados/aprimorados (EOR/IOR).
+* Alocação e medição.
+* Minimizar/Remover os gargalos operacionais.
+* Solução de problemas.
+
+![](../images/value-chain-EP-phase4.png){height="180px" fig-align="center"}
+
+## Descomissionamento e abandono
+
+* Coordenar com as autoridades ambientais e governamentais relevantes.
+* Engenharia "descer e limpar”: tanques de lavagem e limpeza, equipamentos de processamento, tubulações.
+* Tamponagem e abandono de poço (Plugging and Abandonment - P&A)
+* Corte e remoção do condutor e o revestimento do poço (até 15 ft de profundidade).
+* Remoção dos equipamentos superiores (wellhead, x-mass tree, etc.).
+* Remoção da estrutura offshore: operações de içamento e transporte
+* Remover ou enterrar tubulações submarinas
+* Marcar e registrar sobras de instalações em mapas marítimos
+* Monitoramento (leak of gas and oil)
+* Recuperação de material: Sucata (aço) e equipamentos de reciclagem (Turbinas a gás, separadores, trocadores de calor, bombas, equipamentos de processamento)
+* Eliminação de resíduos
+
+## Descomissionamento e abandono
+
+1. Descomissionamento do K10-Shell [link](https://www.youtube.com/watch?v=DQSA9Dt_ZtM)
+
+1. Descomissionamento do Halfweg-Petrogas [link](https://www.youtube.com/watch?v=OTKD4RzbFFI)
+
+1. Descomissionamento do Campo de Brent-Shell [link](https://www.youtube.com/watch?v=bhs_n6R7n5Q)
+
+1. Desmonte da plataforma Yme mobile offshore production unit (MOPU) [link](https://www.youtube.com/watch?v=SLO9uD5Ub_Y)
+
+1. Desmonte plataformas [link](https://www.youtube.com/watch?v=gmLV-oNZMuk)
+
+1. Içamento para Descomissionamento Offshore [link](https://www.youtube.com/watch?v=vlzbLcydg8I)
+
+## Referências
+
+1. Dake, L. P., The Practice of Reservoir Engineering, Develop. in Petr. Science, vol. 36, 2001.
+1. Jahn, Cook, Graham, Introdução à exploração e produção de Hidrocarbonetos, Editora Elsevier, 2ª ed., 2012.
+1. Bai, Y.; Bai, Q., Sistemas Marítimos de Produção de Petróleo, Editora Elsevier, 2012.
+1. Guo, B., Liu, X., Tan, X. Petroleum Production Engineering. United Kingdom: Elsevier Science. 2017.
+1. Guo, B., Ghalambor, A., Lyons, W. C. Petroleum Production Engineering, A Computer-Assisted Approach. Netherlands: Elsevier Science. 2011.
+
+## Material complementar {.unnumbered}
+
+::: {.small}
+
+- 📖 [**Notas de Aula Expandidas (Manuscript)**](../lectures/00b-value-chain/index.html)
+- 📋 [**Página da Aula 00b no Portal do Curso**](../lectures/00b-value-chain.qmd)
+- ⬇️ [**Baixar Apresentação em PDF**](pdf/00b-value-chain.pdf){target="_blank"}
+
+⬅️ **Anterior**: [00a · Revisão de Ferramentas Computacionais](00a-review-comp-tools.qmd) ([📖 Manuscrito](../lectures/00a-review-comp-tools/index.html)) · ➡️ **Próxima**: [01 · Layout e Componentes do Sistema de Produção](01-prod-syst-layout.qmd) ([📖 Manuscrito](../lectures/01-prod-syst-layout/index.html))
+
+:::

@@ -1,0 +1,43 @@
+/*-- scss:defaults --*/
+$presentation-heading-color: #001158;
+$link-color: #3377c6;
+$presentation-font-size-root: 28px;
+$code-block-font-size: 0.62em;
+
+/*-- scss:rules --*/
+.reveal h1 {
+  color: #001158;
+  font-weight: 700;
+}
+.reveal h2 {
+  color: #001158;
+  border-bottom: 2px solid rgba(51, 119, 198, 0.35);
+  padding-bottom: 0.18em;
+  margin-bottom: 0.55em;
+}
+.reveal .callout {
+  font-size: 0.88em;
+  margin: 0.6em 0;
+}
+.reveal table {
+  font-size: 0.72em;
+  margin: 0.6em auto;
+}
+.reveal img {
+  max-height: 460px;
+  display: block;
+  margin: 0.4em auto;
+}
+.reveal pre code {
+  max-height: 460px;
+}
+.reveal .slide-number {
+  font-size: 0.6em;
+}
+.reveal .footer {
+  font-size: 0.52em !important;
+  color: #556;
+}
+
+.reveal .small { font-size: 0.8em; }
+.reveal img { max-height: 520px; }

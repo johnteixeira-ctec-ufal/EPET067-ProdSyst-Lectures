@@ -1,0 +1,57 @@
+---
+title: "01 · Layout e Componentes do Sistema de Produção"
+subtitle: "Funções, elementos, barreiras de segurança e arranjos onshore/offshore"
+lang: pt-BR
+---
+
+::: {.callout-note appearance="simple"}
+**Acesso rápido do módulo 01:** [📖 **Notas de Aula (Manuscript)**](01-prod-syst-layout/index.html) · [🎞️ **Slides (RevealJS)**](../slides/01-prod-syst-layout.qmd) · [⬇️ **Slides (PDF)**](../slides/pdf/01-prod-syst-layout.pdf){target="_blank"} · [📝 Lista 01](../assignments/lista-01.qmd)
+:::
+
+## Resumo da aula
+
+Estas notas descrevem a arquitetura física e funcional dos sistemas de produção de petróleo e gás natural (*onshore* e *offshore*), cobrindo toda a cadeia desde a região próxima ao poço (*near-wellbore*), completação e barreiras de segurança de subsuperfície (DHSV/SCSSV, *packer*, árvore de natal seca vs. molhada), até arranjos submarinos (*templates*, poços satélites, *jumpers*, *manifolds*, PLEM/PLET, umbilicais, *flowlines* e *risers*), sistemas de medição/teste de poços e facilidades de superfície. Discutem-se os critérios técnicos e econômicos que distinguem desenvolvimentos terrestres e marítimos, bem como campos de óleo e de gás (Guo, Liu & Tan, 2017, Cap. 1 e Cap. 9; Stanko, 2022, Cap. 1 e Cap. 6; Jansen, 2020, §1.4).
+
+## Material didático integrado
+
+- 📖 [**Ler Notas de Aula Expandidas (Manuscript)**](01-prod-syst-layout/index.html) — texto completo com observações de engenharia, formulações detalhadas, tabelas de síntese e perguntas de revisão.
+- 🎞️ [**Abrir Apresentação Interativa em Tela Cheia (Slides RevealJS)**](../slides/01-prod-syst-layout.qmd)
+- ⬇️ [**Baixar Apresentação Original em PDF**](../slides/pdf/01-prod-syst-layout.pdf){target="_blank"}
+
+### Pré-visualização dos slides (RevealJS)
+
+```{=html}
+<div class="slide-deck-container">
+  <iframe src="../slides/01-prod-syst-layout.html" title="Slides 01 — Layout e Componentes do Sistema de Produção" loading="lazy" allowfullscreen></iframe>
+</div>
+```
+
+## Estrutura das Notas de Aula (*Manuscript*)
+
+Acesse diretamente cada seção do [manuscrito expandido da Aula 01](01-prod-syst-layout/index.html):
+
+1. [**O sistema de produção integrado, funções e elementos**](01-prod-syst-layout/index.html#sec-1) — O sistema de produção compreende todos os equipamentos interligados que transportam, controlam, separam, tratam, medem e exportam os fluidos desde a formação produtora até o ponto de transferência de custódia (Jansen, 2020, §1.4).
+2. [**Arquitetura submarina, completação e arranjos de poços**](01-prod-syst-layout/index.html#sec-2) — Em desenvolvimentos marítimos (*offshore*), especialmente em águas profundas e ultraprofundas como na margem brasileira e no Mar do Norte, as cabeças de poço e os equipamentos de coleta operam no leito marinho (*wet trees*) e conectam-se a unidades estacionárias de produção (FPSOs, semissubmersíveis, Spars ou TLPs) por meio de *flowlines*, *risers* e umbilicais eletro-hidráulicos (Stanko, 2022, Cap.
+3. [**Estruturas de coleta, *manifolds*, PLEM/PLET e teste de poços**](01-prod-syst-layout/index.html#sec-3) — *Manifolds*, PLEMs e PLETs racionalizam a malha submarina ao consolidar a produção (ou distribuir a injeção) de múltiplos poços em troncos coletores, reduzindo o número de *risers* na plataforma, viabilizando *pigging* e permitindo o teste periódico ou medição multifásica individual de cada poço para alocação de produção.
+4. [**Sistemas terrestres (*onshore*) e comparação estratégica de desenvolvimentos**](01-prod-syst-layout/index.html#sec-4) — Embora campos terrestres contenham exatamente os mesmos elementos funcionais (poço, cabeça, *choke*, linha de coleta, *manifold*, separador de teste e estação coletora), o acesso direto à cabeça do poço altera radicalmente o custo de perfuração e intervenção, o espaçamento de poços, a filosofia de elevação artificial e o perfil econômico do empreendimento.
+5. [**Síntese de Engenharia e Integração Sistêmica**](01-prod-syst-layout/index.html#sec-sintese) — Quadros comparativos, critérios de validade e visão integrada do sistema.
+6. [**Perguntas de Revisão & Referências**](01-prod-syst-layout/index.html#sec-revisao) — 6 questões conceituais/aplicadas e bibliografia comentada.
+
+## Listas de exercícios e projetos associados (*Homework*)
+
+::: {.callout-important}
+## Atividades práticas relacionadas à Aula 01
+- [📝 **Lista 01** — Fases de desenvolvimento, funções e componentes dos sistemas de produção (AB1)](../assignments/lista-01.qmd) ([📄 PDF](../assignments/pdf/hw1.pdf){target="_blank"})
+:::
+
+## Conexões na disciplina
+
+- **Aula 00b — Cadeia de Valor da Indústria de Petróleo e Gás**: [📋 Página da Aula](00b-value-chain.qmd) · [📖 Manuscrito](00b-value-chain/index.html) · [🎞️ Slides](../slides/00b-value-chain.qmd)
+- **Aula 02 — Perfil de Produção**: [📋 Página da Aula](02-prod-profile.qmd) · [📖 Manuscrito](02-prod-profile/index.html) · [🎞️ Slides](../slides/02-prod-profile.qmd)
+- **Aula 04 — Análise Nodal do Sistema de Produção**: [📋 Página da Aula](04-nodal-analysis.qmd) · [📖 Manuscrito](04-nodal-analysis/index.html) · [🎞️ Slides](../slides/04-nodal-analysis.qmd)
+- **Aula 05 — Fluxogramas de Processo**: [📋 Página da Aula](05-flow-diagram-system.qmd) · [📖 Manuscrito](05-flow-diagram-system/index.html) · [🎞️ Slides](../slides/05-flow-diagram-system.qmd)
+
+::: {.callout-tip appearance="simple"}
+⬅️ **Aula Anterior (00b)**: [Cadeia de Valor da Indústria de Petróleo e Gás](00b-value-chain.qmd) ([📖 Manuscrito](00b-value-chain/index.html) · [🎞️ Slides](../slides/00b-value-chain.qmd))  
+➡️ **Aula Próxima (02)**: [Perfil de Produção](02-prod-profile.qmd) ([📖 Manuscrito](02-prod-profile/index.html) · [🎞️ Slides](../slides/02-prod-profile.qmd))
+:::

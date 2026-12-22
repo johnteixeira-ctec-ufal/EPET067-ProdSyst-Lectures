@@ -1,0 +1,37 @@
+---
+title: "Slides (RevealJS)"
+lang: pt-BR
+listing:
+  contents:
+    - "0*.qmd"
+    - "1*.qmd"
+  type: table
+  sort: "filename"
+  fields: [title, subtitle]
+---
+
+Apresentações interativas em **RevealJS**, convertidas e aprimoradas a partir dos slides da disciplina, com links diretos no rodapé e no slide final de cada apresentação para a respectiva **Página da Aula**, **Notas de Aula (*Manuscript*)** e **Listas de Exercícios**.
+
+::: {.callout-tip}
+## Atalhos úteis durante a apresentação RevealJS
+- `F`: tela cheia · `O` ou `Esc`: visão panorâmica dos slides · `C`: quadro-negro (*chalkboard*) · `B`: caneta de anotações · `S`: modo apresentador
+- Adicione `?print-pdf` ao final da URL da apresentação e use `Ctrl+P` no navegador para impressão, ou baixe diretamente os PDFs na coluna abaixo.
+:::
+
+## Associação Cruzada: Slides, Manuscritos, Páginas de Aula e Listas
+
+| Aula | Apresentação (RevealJS & PDF) | Notas de Aula (*Manuscript*) | Página da Aula | Listas & Projetos (*Homework*) |
+|:----:|:------------------------------|:----------------------------:|:--------------:|:------------------------------:|
+| **00a** | [00a · Revisão de Ferramentas Computacionais](00a-review-comp-tools.qmd) ([⬇️ PDF](pdf/00a-review-comp-tools.pdf){target="_blank"}) | [📖 Manuscrito 00a](../lectures/00a-review-comp-tools/index.html) | [📋 Aula 00a](../lectures/00a-review-comp-tools.qmd) | [📄 Lista de Revisão A](../assignments/revisao-a.qmd) |
+| **00b** | [00b · Cadeia de Valor da Indústria de Petróleo e Gás](00b-value-chain.qmd) ([⬇️ PDF](pdf/00b-value-chain.pdf){target="_blank"}) | [📖 Manuscrito 00b](../lectures/00b-value-chain/index.html) | [📋 Aula 00b](../lectures/00b-value-chain.qmd) | — |
+| **01** | [01 · Layout e Componentes do Sistema de Produção](01-prod-syst-layout.qmd) ([⬇️ PDF](pdf/01-prod-syst-layout.pdf){target="_blank"}) | [📖 Manuscrito 01](../lectures/01-prod-syst-layout/index.html) | [📋 Aula 01](../lectures/01-prod-syst-layout.qmd) | [📝 Lista 01](../assignments/lista-01.qmd) |
+| **02** | [02 · Perfil de Produção](02-prod-profile.qmd) ([⬇️ PDF](pdf/02-prod-profile.pdf){target="_blank"}) | [📖 Manuscrito 02](../lectures/02-prod-profile/index.html) | [📋 Aula 02](../lectures/02-prod-profile.qmd) | [📝 Lista 02](../assignments/lista-02.qmd) · [📝 Projeto Computacional 1](../assignments/projeto-01.qmd) |
+| **03** | [03 · Perfil de Produção: Cálculos](03-prod-profile-calcs.qmd) ([⬇️ PDF](pdf/03-prod-profile-calcs.pdf){target="_blank"}) | [📖 Manuscrito 03](../lectures/03-prod-profile-calcs/index.html) | [📋 Aula 03](../lectures/03-prod-profile-calcs.qmd) | [📝 Lista 02](../assignments/lista-02.qmd) · [📝 Projeto Computacional 1](../assignments/projeto-01.qmd) · [📄 Lista de Revisão A](../assignments/revisao-a.qmd) · [📄 Lista de Revisão B](../assignments/revisao-b.qmd) |
+| **04** | [04 · Análise Nodal do Sistema de Produção](04-nodal-analysis.qmd) ([⬇️ PDF](pdf/04-nodal-analysis.pdf){target="_blank"}) | [📖 Manuscrito 04](../lectures/04-nodal-analysis/index.html) | [📋 Aula 04](../lectures/04-nodal-analysis.qmd) | [📝 Lista 02](../assignments/lista-02.qmd) · [📝 Projeto Computacional 1](../assignments/projeto-01.qmd) · [📄 Lista de Revisão B](../assignments/revisao-b.qmd) |
+| **05** | [05 · Fluxogramas de Processo](05-flow-diagram-system.qmd) ([⬇️ PDF](pdf/05-flow-diagram-system.pdf){target="_blank"}) | [📖 Manuscrito 05](../lectures/05-flow-diagram-system/index.html) | [📋 Aula 05](../lectures/05-flow-diagram-system.qmd) | [📝 Lista 03](../assignments/lista-03.qmd) |
+| **06** | [06 · Comportamento de Fases e Cálculo Flash](06-phase-diagram-flash-calcs.qmd) ([⬇️ PDF](pdf/06-phase-diagram-flash-calcs.pdf){target="_blank"}) | [📖 Manuscrito 06](../lectures/06-phase-diagram-flash-calcs/index.html) | [📋 Aula 06](../lectures/06-phase-diagram-flash-calcs.qmd) | [📝 Lista 04](../assignments/lista-04.qmd) · [📝 Projeto Computacional 2](../assignments/projeto-02.qmd) · [📄 Lista de Revisão A](../assignments/revisao-a.qmd) |
+| **07** | [07 · Projeto de Facilidades de Produção](07-prod-syst-calc.qmd) ([⬇️ PDF](pdf/07-prod-syst-calc.pdf){target="_blank"}) | [📖 Manuscrito 07](../lectures/07-prod-syst-calc/index.html) | [📋 Aula 07](../lectures/07-prod-syst-calc.qmd) | [📝 Lista 04](../assignments/lista-04.qmd) · [📝 Projeto Computacional 2](../assignments/projeto-02.qmd) |
+| **08** | [08 · DWSIM: Comportamento de Fases e ELV](08-dwsim.qmd) ([⬇️ PDF](pdf/08-dwsim.pdf){target="_blank"}) | [📖 Manuscrito 08](../lectures/08-dwsim/index.html) | [📋 Aula 08](../lectures/08-dwsim.qmd) | [📝 Projeto Computacional 2](../assignments/projeto-02.qmd) |
+| **09** | [09 · Exercício: Diagrama de Fases e Flash](09-exercise-phase-diagram-flash.qmd) ([⬇️ PDF](pdf/09-exercise-phase-diagram-flash.pdf){target="_blank"}) | [📖 Manuscrito 09](../lectures/09-exercise-phase-diagram-flash/index.html) | [📋 Aula 09](../lectures/09-exercise-phase-diagram-flash.qmd) | [📝 Lista 04](../assignments/lista-04.qmd) · [📝 Projeto Computacional 2](../assignments/projeto-02.qmd) |
+
+## Catálogo de Apresentações

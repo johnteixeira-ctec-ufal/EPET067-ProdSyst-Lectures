@@ -1,0 +1,60 @@
+---
+title: "03 · Perfil de Produção: Cálculos"
+subtitle: "Acoplamento MBAL–IPR–TPR–FPR, potencial de produção e previsão de platô"
+lang: pt-BR
+---
+
+::: {.callout-note appearance="simple"}
+**Acesso rápido do módulo 03:** [📖 **Notas de Aula (Manuscript)**](03-prod-profile-calcs/index.html) · [🎞️ **Slides (RevealJS)**](../slides/03-prod-profile-calcs.qmd) · [⬇️ **Slides (PDF)**](../slides/pdf/03-prod-profile-calcs.pdf){target="_blank"} · [📝 Lista 02](../assignments/lista-02.qmd) · [📝 Projeto Computacional 1](../assignments/projeto-01.qmd) · [📄 Lista de Revisão A](../assignments/revisao-a.qmd) · [📄 Lista de Revisão B](../assignments/revisao-b.qmd)
+:::
+
+## Resumo da aula
+
+Estas notas desenvolvem a formulação matemática e algorítmica para previsão quantitativa do perfil de produção acoplando modelos de reservatório de ordem reduzida (balanço de materiais — MBAL), relações de influxo (IPR para óleo subsaturado, saturado/composto e gás seco em regimes transiente, estacionário e pseudopermanente), desempenho hidráulico da coluna (TPR monofásica, emulsões óleo-água e escoamento multifásico com *slip* e *holdup*) e linhas de fluxo (FPR). Deduz-se a curva de potencial de produção $q_{fpp}(G_p)$ e sua solução analítica para duração do *plateau* e declínio exponencial pós-*plateau*, ilustrada por exercício computacional passo a passo (Stanko, 2022, Cap. 1, Cap. 2, Apêndices A e D; Jansen, 2020, Cap. 3, 4 e 6; Guo, Liu & Tan, 2017, Cap. 3, 4, 7 e 12).
+
+## Material didático integrado
+
+- 📖 [**Ler Notas de Aula Expandidas (Manuscript)**](03-prod-profile-calcs/index.html) — texto completo com observações de engenharia, formulações detalhadas, tabelas de síntese e perguntas de revisão.
+- 🎞️ [**Abrir Apresentação Interativa em Tela Cheia (Slides RevealJS)**](../slides/03-prod-profile-calcs.qmd)
+- ⬇️ [**Baixar Apresentação Original em PDF**](../slides/pdf/03-prod-profile-calcs.pdf){target="_blank"}
+
+### Pré-visualização dos slides (RevealJS)
+
+```{=html}
+<div class="slide-deck-container">
+  <iframe src="../slides/03-prod-profile-calcs.html" title="Slides 03 — Perfil de Produção: Cálculos" loading="lazy" allowfullscreen></iframe>
+</div>
+```
+
+## Estrutura das Notas de Aula (*Manuscript*)
+
+Acesse diretamente cada seção do [manuscrito expandido da Aula 03](03-prod-profile-calcs/index.html):
+
+1. [**Modelagem integrada do ativo (IAM / IPM) e representação do sistema**](03-prod-profile-calcs/index.html#sec-1) — Prever o desempenho de um campo exige acoplar a dinâmica lenta de depleção de massa/energia do reservatório (escala de meses a anos) com o equilíbrio termo-hidráulico rápido dos poços, linhas de coleta e facilidades de superfície (escala de segundos a horas, tratada como sucessão de estados quase-estacionários a cada passo de tempo; Stanko, 2022, §1.3).
+2. [**Relações de desempenho por componente: IPR, TPR e FPR**](03-prod-profile-calcs/index.html#sec-2) — Cada elemento entre a formação e o separador impõe uma relação constitutiva pressão–vazão derivada dos balanços de massa e quantidade de movimento: a **IPR** no meio poroso, a **TPR** (ou VLP) na coluna vertical/inclinada do poço e a **FPR** na linha de fluxo horizontal ou com relevo submarino.
+3. [**Reservatório de gás seco: acoplamento MBAL + IPR e duração do *plateau***](03-prod-profile-calcs/index.html#sec-3) — Para um reservatório volumétrico de gás seco, o modelo tanque zero-dimensional ($p/Z$ linear com $G_p/G$) acoplado à equação de *backpressure* da IPR constitui um sistema algébrico-diferencial não linear que permite calcular rigorosamente a evolução de $p_R(t)$, o potencial do campo $q_{fpp}(t)$ e o instante exato de término do *plateau*.
+4. [**Exercício computacional resolvido: campo de gás seco**](03-prod-profile-calcs/index.html#sec-4) — Aplicação numérica passo a passo do esquema explícito de marcha no tempo para verificar a duração do *plateau* de um campo de gás seco com três poços idênticos sob restrição de pressão mínima de fundo ($p_{wf,\min}$).
+5. [**Curva de potencial de produção $q_{fpp}(Q_p)$ e solução analítica pós-*plateau***](03-prod-profile-calcs/index.html#sec-5) — Expressar o potencial máximo de entrega diretamente em função da produção acumulada ($G_p$ ou $N_p$) revela invariantes adimensionais poderosos (Stanko, 2022, §1.6–1.8) e permite obter expressões analíticas fechadas tanto para $t_{plateau}$ quanto para a lei exponencial de declínio pós-*plateau*.
+6. [**Síntese de Engenharia e Integração Sistêmica**](03-prod-profile-calcs/index.html#sec-sintese) — Quadros comparativos, critérios de validade e visão integrada do sistema.
+7. [**Perguntas de Revisão & Referências**](03-prod-profile-calcs/index.html#sec-revisao) — 7 questões conceituais/aplicadas e bibliografia comentada.
+
+## Listas de exercícios e projetos associados (*Homework*)
+
+::: {.callout-important}
+## Atividades práticas relacionadas à Aula 03
+- [📝 **Lista 02** — IPR, perda de carga, chokes, linhas de fluxo e perfil de produção (AB1)](../assignments/lista-02.qmd) ([📄 PDF](../assignments/pdf/hw2.pdf){target="_blank"})
+- [📝 **Projeto Computacional 1** — Previsão do perfil de produção e extensão de platô de campos de gás offshore (AB1)](../assignments/projeto-01.qmd) ([📄 PDF](../assignments/pdf/projeto-01.pdf){target="_blank"})
+- [📄 **Lista de Revisão A** — Propriedades físicas dos fluidos de petróleo e gás natural (com soluções)](../assignments/revisao-a.qmd) ([📄 PDF com soluções](../assignments/pdf/revisao-A.pdf){target="_blank"})
+- [📄 **Lista de Revisão B** — Relações de desempenho IPR, TPR, CPR, FPR e PPR (com soluções)](../assignments/revisao-b.qmd) ([📄 PDF com soluções](../assignments/pdf/revisao-B.pdf){target="_blank"})
+:::
+
+## Conexões na disciplina
+
+- **Aula 00a — Revisão de Ferramentas Computacionais**: [📋 Página da Aula](00a-review-comp-tools.qmd) · [📖 Manuscrito](00a-review-comp-tools/index.html) · [🎞️ Slides](../slides/00a-review-comp-tools.qmd)
+- **Aula 02 — Perfil de Produção**: [📋 Página da Aula](02-prod-profile.qmd) · [📖 Manuscrito](02-prod-profile/index.html) · [🎞️ Slides](../slides/02-prod-profile.qmd)
+- **Aula 04 — Análise Nodal do Sistema de Produção**: [📋 Página da Aula](04-nodal-analysis.qmd) · [📖 Manuscrito](04-nodal-analysis/index.html) · [🎞️ Slides](../slides/04-nodal-analysis.qmd)
+
+::: {.callout-tip appearance="simple"}
+⬅️ **Aula Anterior (02)**: [Perfil de Produção](02-prod-profile.qmd) ([📖 Manuscrito](02-prod-profile/index.html) · [🎞️ Slides](../slides/02-prod-profile.qmd))  
+➡️ **Aula Próxima (04)**: [Análise Nodal do Sistema de Produção](04-nodal-analysis.qmd) ([📖 Manuscrito](04-nodal-analysis/index.html) · [🎞️ Slides](../slides/04-nodal-analysis.qmd))
+:::

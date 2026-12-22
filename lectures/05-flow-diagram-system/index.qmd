@@ -1,0 +1,370 @@
+---
+title: "Fluxogramas de Processo"
+subtitle: "EPET-067 Instalações de Produção Petrolíferas — Notas de Aula 05"
+author:
+  - name: Jonathan da Cunha Teixeira
+    affiliation: Universidade Federal de Alagoas (UFAL), Centro de Tecnologia (CTEC), Curso de Engenharia de Petróleo
+    email: jonathan.teixeira@ctec.ufal.br
+abstract: |
+  Estas notas estudam a documentação gráfica de engenharia de processos aplicada às facilidades de produção primária de óleo, gás natural e água produzida: Diagrama de Blocos (BFD), Fluxograma de Processo (PFD) e Diagrama de Tubulação e Instrumentação (P&ID / MFD), padronização de nomenclatura de equipamentos e malhas de instrumentação (norma ANSI/ISA-5.1), simbologia de válvulas manuais, auto-operadas e de controle, filosofia de falha segura (*fail-open* / *fail-closed*) e camadas de segurança de processo e *shutdown* (API RP 14C) (Stanko, 2022, Apêndice E e Cap. 6; Guo, Liu & Tan, 2017, §1.5, Cap. 10 e Cap. 11).
+keywords: [BFD, PFD, P&ID, ISA 5.1, processamento primário, instrumentação e controle, válvulas de controle, falha segura, API RP 14C]
+lang: pt-BR
+other-links:
+  - text: "Página da Aula 05"
+    href: "../05-flow-diagram-system.html"
+    icon: "journal-text"
+  - text: "Slides RevealJS (05)"
+    href: "../../slides/05-flow-diagram-system.html"
+    icon: "easel"
+  - text: "Slides em PDF (05)"
+    href: "../../slides/pdf/05-flow-diagram-system.pdf"
+    icon: "file-earmark-pdf"
+  - text: "Lista 03 (AB2)"
+    href: "../../assignments/lista-03.html"
+    icon: "pencil-square"
+  - text: "Índice de Aulas (Lectures)"
+    href: "../index.html"
+    icon: "collection"
+  - text: "Início do Curso"
+    href: "../../index.html"
+    icon: "house"
+---
+
+::: {.callout-note appearance="simple"}
+**Navegação na disciplina:** [🏠 Início do Curso](../../index.html) · [📖 Índice de Aulas](../index.html) · [📋 Página da Aula 05](../05-flow-diagram-system.html) · [🎞️ Slides (RevealJS)](../../slides/05-flow-diagram-system.html) · [⬇️ Slides (PDF)](../../slides/pdf/05-flow-diagram-system.pdf) · [📝 Lista 02](../../assignments/lista-02.html) · [📝 Lista 03](../../assignments/lista-03.html)
+:::
+
+::: {.callout-tip title="Como estudar com estas notas expandidas"}
+Este manuscrito reorganiza integralmente os slides da **Aula 05** em texto corrido e os aprofunda com blocos adicionais de engenharia (**Fundamentação teórica**, **Nota de engenharia**, **Observação** e **Atenção / Armadilha**), além de uma **Síntese de Engenharia e Integração Sistêmica** baseada nos livros-texto de **Guo, Liu & Tan (2017)**, **Stanko (2022)** e **Jansen (2020)**. Utilize os links acima (ou na barra lateral direita) para alternar entre o manuscrito, os slides interativos RevealJS, a página da aula e as listas/projetos associados.
+:::
+
+# Principais fluxogramas de projetos industriais de engenharia do BFD ao P&ID {#sec-1}
+
+Projetar, construir, comissionar e operar com segurança uma estação coletora terrestre ou o *topside* de um FPSO exige representações gráficas progressivamente detalhadas: o **BFD** comunica a arquitetura funcional macro; o **PFD** documenta a termodinâmica e os balanços de massa e energia; e o **P&ID** materializa a mecânica, as tubulações, as malhas de controle e os sistemas instrumentados de segurança.
+
+Lembrando SEMPRE que: aqui não há uma apresentação exaustiva de todos os fluxogramas.
+
+## Fluxogramas de processo
+
+Os **fluxogramas** ou diagramas são **desenhos esquemáticos**, não projetivos, que mostram toda a rede de **tubulações, equipamentos e acessórios** de uma instalação industrial.
+
+Devido à complexidade de uma planta industrial típica, normalmente são subdivididos por sistemas ou fluidos de trabalho.
+
+Os fluxogramas têm a **finalidade de mostrar o funcionamento** de um determinado sistema, desconsiderando-se detalhes de fabricação, construção ou montagem. Do ponto de vista do processo, representam a classe de desenhos mais importante da instalação, devendo necessariamente o projeto básico contemplá-lo.
+
+## Fluxogramas de processo: Tipos
+
+* Fluxogramas de blocos (block flow diagrams – BFD)
+* Fluxograma de Processo (Process flow Diagram – PFD)
+* Diagrama de Processo e Instrumento (P&ID), sinônimo de Fluxograma Mecânico (Mechanical Flow Diagram – MFD)
+* Fluxograma de Utilidade (Utility Flow Diagram – UFD)
+* Fluxograma de Engenharia (Engineering Flow Diagram – EFD)
+* Fluxograma de Sistema (System Flow Diagram – SFD)
+
+## Fluxograma de blocos (BFD)
+
+**B**lock **F**low **D**iagrams – BFD
+
+* Fornecer uma visão geral de um processo complexo ou planta
+* Blocos que representam processos individuais ou de grupos de operações
+
+![](img/BFD.png){fig-align="center" width="70%"}
+
+![Fluxograma de blocos (BFD)](img/Blk-flow-diagram-of-offshore-petroleum-production-process.jpg){fig-align="center" width="70%"}
+
+::: {.callout-note title="Fundamentação teórica: Os três trens do processamento primário em instalações de O&G (BFD padrão)"}
+Conforme esquematizado nos diagramas de processamento de **Stanko (2022, Apêndice E, Figs. E-1 e E-2)** e **Guo, Liu & Tan (2017, Cap. 10)**, o BFD de qualquer facilidade de produção primária organiza-se em **três rotas acopladas** a partir do separador trifásico de alta pressão (1º estágio):
+
+1. **Trem de óleo**: separação em estágios (HP $\to$ MP $\to$ LP/atmosférico, [Aula 07](../07-prod-syst-calc/index.html)) $\to$ aquecimento e tratamento eletrostático (quebra de emulsão W/O e dessalinização com água de lavagem) $\to$ estabilização de pressão de vapor (RVP e $\text{BSW} < 0{,}5\%$) $\to$ medição fiscal e estocagem/exportação;
+2. **Trem de gás natural**: vasos depuradores (*scrubbers* / *knock-out drums*) $\to$ compressão multiestágio com resfriadores interestágios (*intercoolers*) $\to$ adoçamento (remoção de $\text{CO}_2/\text{H}_2\text{S}$ por aminas ou membranas, como na [Lista 03](../../assignments/lista-03.html)) e desidratação com trietilenoglicol (TEG) ou peneiras moleculares (**Guo et al., 2017, §10.3**) $\to$ gás combustível, *gas-lift*, reinjeção ou gasoduto de venda;
+3. **Trem de água produzida**: vaso desgaseificador (*degasser*) $\to$ hidrociclones desoleadores $\to$ flotação a gás dissolvido/induzido $\to$ enquadramento de teor de óleos e graxas (TOG, ex. Resolução CONAMA 393/2007 para descarte no mar) ou filtração/desaeração para reinjeção no reservatório.
+:::
+
+## Fluxogramas de processos (PFD)
+
+* Mostra balanços materiais e de energia
+* Mostra principais equipamentos da planta. Eles incluem todos os vasos, como reatores, e tambores, equipamentos de separadores, processamento especial, trocadores de calor, bombas e assim por diante.
+
+Diagramas PFD são normalmente divididos em 2 partes:
+
+1. Representação Gráfica dos Processos demonstrando, a priori,equipamentos, Linhas de fluxo e Aplicações Operacionais;
+1. Tabelas Técnicas com dados dos processos constando apenas dados operacionais atualizados dos processos.
+
+
+### Interpretação do PFD
+
+* símbolos equipamentos
+* códigos de equipamentos
+* sinalizadores de fluxo
+
+::: {.callout-tip title="Nota de engenharia: Roteiro sistemático para auditar um PFD e sua tabela de correntes"}
+Um PFD (*Process Flow Diagram*) é a tradução gráfica direta de uma simulação estacionária de processo ([Aula 08 — DWSIM](../08-dwsim/index.html)). Ao revisar ou elaborar um PFD (como nas [Lista 03](../../assignments/lista-03.html)):
+
+1. **Feche o balanço de massa por equipamento e global**: a soma das vazões mássicas ($\mathrm{kg/h}$) de todas as correntes que entram em um separador, misturador ou planta deve igualar exatamente a soma das correntes que saem (vazões volumétricas $\mathrm{m^3/h}$ **não** se conservam quando há mudança de pressão, temperatura ou fase!);
+2. **Verifique a consistência termodinâmica de $p$ e $T$**: o escoamento passivo sempre ocorre de maior para menor pressão (quedas típicas de $0{,}3\text{--}0{,}7\text{ bar}$ em trocadores de calor); elevações de pressão exigem bombas (líquido) ou compressores (gás, acompanhados de forte elevação de temperatura politrópica);
+3. **Identifique reciclos**: correntes de condensado recolhidas nos *scrubbers* interestágios da compressão retornam a estágios anteriores de separação, alterando a carga líquida dos vasos.
+:::
+
+### Exemplos de fluxogramas de processos (PFD)
+
+
+![Fluxogramas de processos (PFD), retirado de 10.1016/j.energy.2014.06.020.](img/Figure-A12-Process-flow-diagram-of-the-processing-plant-of-Platform-A-Gas-streams-are.png){fig-align="center" width="70%"}
+
+![Outro exemplo de fluxograma de processo (dentro de um simulador de processos).](img/PFD.png){fig-align="center" width="70%"}
+
+## Diagrama de Processo e Instrumentação (P&ID)
+
+![Diagrama de Processo e Instrumentação (P&ID)](https://4.bp.blogspot.com/-SlImUqg31-Y/VaiYeT_8o8I/AAAAAAAAAB8/9GVUozsp1xI/s640/pid%2Bexa%2B%25282%2529.jpg){fig-align="center" width="70%"}
+
+
+* O diagrama de tubulação e instrumentação (P & ID) ou diagrama de
+fluxo mecânico (MFD, sinônimo de P&ID) fornecem as informações necessárias para
+engenheiros iniciar o planejamento para a construção da usina.
+
+* P&ID é a **última etapa do projeto** do processo e serve como um guia p/ aqueles que serão responsáveis pelo projeto final e construção.
+
+**Não inclui:**
+
+  * Condições operacionais T, P
+  * Vazões
+  * Locais de equipamentos
+  * Roteamento de tubo (comprimentos de tubulação, acessórios para tubos)
+  * Suportes, estruturas e fundações
+
+
+
+**O que inclui**:
+
+* **Para Equipamento**: Mostra todas as peças (unidades de reposição, unidades paralelas, detalhes resumo de cada unidade),
+
+* **Para tubulação**: Inclui todas as linhas (drenos, conexões de amostras e especifica o tamanho (usa tamanhos padrão), materiais de construção, isolamento (espessura e tipo),
+
+* **Para Instrumentos**: Identifica indicadores, registradores,
+controladores...
+
+* **Para utilitários**: Identifica utilitários de entrada, saída, saída utilitários para instalações de tratamento de resíduos.
+
+
+![Diagrama de Processo e Instrumentação (P&ID)](https://instrumentationtools.com/wp-content/uploads/2016/09/instrumentationtools.com_piping-and-instrumentation-diagram.jpg){fig-align="center" width="70%"}
+
+::: {.callout-important title="Nota de engenharia: As três malhas de controle essenciais de um separador trifásico no P&ID"}
+Em um separador trifásico de produção (como o separador HP analisado nas questões de P&ID das [Lista 03](../../assignments/lista-03.html)), o equilíbrio estacionário depende de **três malhas de controle feedback independentes** codificadas segundo a **ISA 5.1** (**Guo et al., 2017, §10.2**):
+
+- **Malha de pressão (`PT` $\to$ `PIC` $\to$ `PV`)**: instalada na tubulação de saída de gás no topo do vaso; modula a abertura da válvula `PV` para manter $p_{sep}$ constante no *setpoint*;
+- **Malha de nível de óleo (`LT` $\to$ `LIC` $\to$ `LV` da câmara de óleo)**: instalada a jusante da chicana vertedoura (*weir*); modula a descarga de óleo para o estágio seguinte mantendo o selo líquido;
+- **Malha de nível de interface óleo–água (`LIT` $\to$ `LIC` $\to$ `LV` de água)**: mede a altura da interface água/óleo na câmara de decantação a montante do *weir* e modula a saída de água produzida no fundo, evitando que óleo escape pela linha de água ou que água transborde o *weir* junto com o óleo.
+:::
+
+# Nomenclatura padronizada e simbologia de equipamentos, válvulas e instrumentos (ISA 5.1) {#sec-2}
+
+Em empreendimentos multidisciplinares (processo, tubulação, instrumentação, automação, segurança e operação), o uso rigoroso de normas internacionais — como **ANSI/ISA-5.1** para instrumentação e **API RP 14C** para segurança de plataformas de produção — elimina ambiguidades que poderiam causar acidentes graves.
+
+## Nomenclatura de equipamentos industriais
+
+![Nomenclatura de equipamentos industriais](https://kimray.com/sites/default/files/uploads/training-demos/5%20Tag%20Number%20Abbreviations.jpg){fig-align="center" width="70%"}
+
+## Simbologia instrumental básica: Válvulas
+
+![Simbologia instrumental básica: Válvulas](https://kimray.com/sites/default/files/uploads/training-demos/10%20Control%20Valve%20Symbols.jpg){fig-align="center" width="70%"}
+
+## Simbologia instrumental básica: Válvulas de Ctrl
+
+![Simbologia instrumental básica: Válvulas de Ctrl](https://kimray.com/sites/default/files/uploads/training-demos/8%20Control%20Valve%20Symbols.jpg){fig-align="center" width="70%"}
+
+::: {.callout-warning title="Atenção / Armadilha: Seleção da posição de falha segura (FO vs. FC) e risco de *gas blowby*"}
+Em pneumática industrial, o atuador a diafragma e mola define o estado mecânico da válvula na perda de suprimento de ar de instrumento ou energia elétrica: **Falha Fechada (`FC` / *Air-to-Open*)** ou **Falha Aberta (`FO` / *Air-to-Close*)**. A escolha **nunca** é arbitrária — decorre da análise de riscos (HAZOP):
+
+- **Válvula `LV` de descarga de líquido de um separador HP $\to$ MP**: deve ser obrigatoriamente **Falha Fechada (`FC`)**! Se falhasse aberta, esvaziaria o selo líquido do vaso de alta pressão e dispararia o perigosíssimo fenômeno de ***gas blowby*** (passagem livre de gás a $70\text{ bar}$ para um vaso de baixa pressão projetado para $10\text{ bar}$, podendo rompê-lo se superar a capacidade da `PSV`!);
+- **Válvula `PV` de despressurização/*blowdown* (`BDV`) para o *flare* ou válvula de reciclo *anti-surge* de compressor**: deve ser **Falha Aberta (`FO`)**, aliviando energia ou protegendo o compressor contra destruição mecânica por *surge*;
+- **Válvulas de bloqueio de emergência (`SDV` / `ESDV`) na chegada de *risers* e cabeças de poço**: **Falha Fechada (`FC`)**, isolando inventários de hidrocarbonetos (**Guo et al., 2017, §1.5**).
+:::
+
+## Simbologia instrumental básica: Equipamentos
+
+![Simbologia instrumental básica: bombas, colunas e tanques](https://kimray.com/sites/default/files/uploads/training-demos/11%20Equipment%20Symbols.jpg){fig-align="center" width="70%"}
+
+![Simbologia instrumental básica: compressores, motores, turbinas, fornos](https://kimray.com/sites/default/files/uploads/training-demos/12%20Equipment%20Symbols.jpg){fig-align="center" width="70%"}
+
+![Simbologia instrumental básica: trocadodes e separadores de calor](https://kimray.com/sites/default/files/uploads/training-demos/13%20Equipment%20Symbols.jpg){fig-align="center" width="70%"}
+
+## Nomenclatura de Instrumentos: Regras básicas
+
+O nome de um instrumento é formado por: conjunto de letras que o identificam funcionalmente e número
+  * Primeira letra: identifica a variável medida pelo instrumento (**P**ressão, **T**emperatura, **F**luxo, etc.)
+  * Letras subsequentes: descrevem funcionalidades adicionais do instrumento (**I**ndicador, **R**egistrador, **C**ontrolador, Alívio (***R**elief*))
+  * Identifica o número do instrumento com uma malha de controle. Todos os instrumentos da mesma malha devem apresentar o mesmo número.
+
+
+![Nomeclatura instrumental básica](img/symbol.png){fig-align="center" width="70%"}
+
+Obs: Instrumento: Registrador controlador de temperatura : TRC – 2A
+
+1. As letras usadas na identificação estão codificadas na tabela logo abaixo.
+2. O que interessa na identificação é a função e não a construção do instrumento.
+3. Um registrador de pressão diferencial usado para registro de vazão é identificado como FR.
+4. Um indicador de pressão e um pressostato conectado à saída de um transmissor de nível são denominados: LI e LS.
+5. Malhas de controle: A primeira letra corresponde à variável controlada. Uma válvula de controle que varia uma vazão para controlar um nível é denominada LV.
+6. Quando as letra C e V são usadas em conjunto, C (Control) deve preceder V (Valve): Válvula de controle Manual: HCV
+7. As letras modificadoras devem ser colocadas logo após as letras que modificam.
+8. Para cada função de um instrumento deverá ser colocado junto ao desenho círculo concêntricos tangenciais
+
+
+![Nomenclatura de Instrumentos](img/balls.png){fig-align="center" width="50%"}
+
+
+*(Convenção conforme ISA 5.1; confirmar na edição adotada.)*
+
+- **Sem linha** significa que o instrumento está instalado no campo próximo ao processo.
+- **Uma linha sólida** significa que o instrumento está em um local primário em uma sala de controle central (acessível ao operador).
+- **Uma linha tracejada** indica que o instrumento está em um local auxiliar em uma sala de controle central (não acessível ao operador).
+- **Uma linha sólida dupla** significa que está em uma sala de controle local ou em um painel de controle local
+- **Uma linha tracejada dupla** significa que está em um local auxiliar em uma sala de controle local ou painel de controle local.
+
+
+![Nomenclatura de Instrumentos](img/balls-1.png){fig-align="center" width="50%"}
+
+
+- **Sem linha** significa que o instrumento está compartilhado com outro dispositivo e instalado no campo próximo ao processo.
+- **Uma linha sólida** significa que o instrumento está compartilhado com outro dispositivo e  em um local primário em uma sala de controle central (acessível ao operador).
+- **Uma linha tracejada** indica que o instrumento está compartilhado com outro dispositivo e  em um local auxiliar em uma sala de controle central (não acessível ao operador).
+- **Uma linha sólida dupla** significa que está compartilhado com outro dispositivo e em uma sala de controle local ou em um painel de controle local
+- **Uma linha tracejada dupla** significa que está compartilhado com outro dispositivo e em um local auxiliar em uma sala de controle local ou painel de controle local.
+
+::: {.callout-note title="Fundamentação teórica: Camadas de proteção em instalações petrolíferas (API RP 14C): controle vs. SIS/ESD vs. PSV"}
+Ao ler um P&ID de petróleo e gás, nunca confunda instrumentos de **controle contínuo de processo (BPCS)** com dispositivos de **segurança e parada de emergência (SIS / ESD)** padronizados pela norma **API RP 14C** (**Guo, Liu & Tan, 2017, §1.5, pp. 35–41**):
+
+1. **Camada 1 — Controle regulatório normal**: transmissores e controladores `PIC`, `LIC`, `TIC`, `FIC` mantendo a planta no ponto ótimo;
+2. **Camada 2 — Alarmes ao operador**: `PAH`/`PAL`, `LAH`/`LAL` no sistema supervisório da sala de controle central (círculo com traço horizontal contínuo);
+3. **Camada 3 — Sistema Instrumentado de Segurança (ESD / PSD)**: sensores independentes de nível/pressão muito alto ou muito baixo (`PSHH`, `PSLL`, `LSHH`, `LSLL`) que atuam automaticamente fechando válvulas de bloqueio `SDV` na entrada do separador (evitando transbordamento de líquido para o compressor — *liquid carryover* — em `LSHH`, ou *gas blowby* em `LSLL`);
+4. **Camada 4 — Alívio mecânico físico**: válvula de segurança e alívio por mola (`PSV` / *Pressure Safety Valve*) calibrada na PMTA (Pressão Máxima de Trabalho Admissível) do vaso, descarregando para o coletor de *flare* como última barreira contra ruptura.
+:::
+
+# Exemplos comentados e exercícios de leitura e elaboração de P&ID {#sec-3}
+
+Leitura estruturada de tags, identificação da localização física dos instrumentos (campo vs. sala de controle central vs. painel local) e auditoria de malhas de controle em vasos e tanques.
+
+## Exemplos
+
+* PI: Indicador de Pressão
+“P" é a variável medida (Pressão)
+“I“ é a função de informação ou passiva.
+Neste caso pode-se ter vários tipos de instrumentos. Desde um manômetro mecânico à instrumentos eletrônicos sofisticados. Note que ao indicar PI em um fluxograma a intenção é descrever que naquele determinado ponto deseja-se somente indicar a pressão.
+* TI: Indicador de Temperatura
+* LI: Indicador de Nível
+* SI: Indicador de  Velocidade
+* MI: Indicador de Umidade
+* AI: Indicador de Condutividade, ou pH, ou O₂ etc.
+* VI: Indicador de Viscosidade
+
+
+
+* PIC: Indicador Controlador de Pressão
+Neste caso a função final é o controle de uma malha, portanto, a letra "C" da coluna “função final". A letra "I” é somente uma função passiva mencionando que o instrumento também esta indicando de alguma forma a variável "P" pressão.
+* TIC: Indicador Controlador de Temperatura
+* LIC: Indicador Controlador de Nível
+* FIC: Indicador Controlador de Vazão
+* JIC: Indicador Controlador de Potência
+
+
+* LAH: Alarme de Nível Alto
+Neste exemplo a letra "A" define a função de informação, indicando que
+o instrumento está sendo utilizado para um alarme. A letra modificadora
+"H” complementa esta informação indicando o parâmetro do alarme, no
+caso nível alto.
+* TAH: Alarme de Temperatura Alta
+* SAL: Alarme de Baixa Velocidade
+* WAL: Alarme de Peso Baixo
+
+* HV: Válvula de controle manual
+A letra “V” indica a função final e a letra “H” indica a variável
+inicial.
+
+* LCV: Válvula de controle de nível auto-operada
+Neste exemplo a letra “C” pode estar indicando que a
+válvula é auto-operada.
+
+* LV = Válvula de nível
+Geralmente esta notação determina que se trata de
+uma válvula de controle proporcional.
+
+## Exercício
+
+Identifique os instrumentos e equipamentos representados no seguinte P&ID.
+
+![Exercício](img/ex1.png){fig-align="center" width="70%"}
+
+
+1. No diagrama anterior inclua sinalização para nível baixo no tanque e nível alto no tanque, indicado no painel central da sala de operação.
+
+| Classe de equipamento | Tanque Reciclo | Tanque Alim. |
+| --------------------- | -------------- | ------------ |
+| Bombas | P133| P130 |
+| Válvulas de controle | |
+| Válvula solenoide | |
+| Transmissores de vazão | |
+| Transmissores de temperatura | |
+| Válvula manual | |
+| Transmissores de pressão | |
+| Transmissores de nível | |
+| Indicadores de temperatura| |
+| Controladores| |
+
+::: {.callout-tip title="Observação: Dica metodológica para resolução de inventários de P&ID"}
+Para preencher quadros de identificação de equipamentos e malhas sem omitir itens (como no exercício desta aula e nas questões de P&ID das [Lista 03](../../assignments/lista-03.html)), varra o desenho em quatro passagens ordenadas: (1) vasos, tanques e máquinas rotativas (tags de equipamento: `V-`, `T-`, `P-`, `C-`, `E-`); (2) linhas principais de processo e válvulas manuais/retenção/controle; (3) balões de campo (sem linha interna) ligados diretamente a tomadas nos vasos/tubos (`PT`, `LT`, `TT`, `FT`, `TI`, `PI`); e (4) balões de sala de controle (com linha sólida/tracejada ou hexágonos/quadrados de CLP/SDCD) seguindo as linhas tracejadas de sinal elétrico/pneumático até o elemento final.
+:::
+
+2. Quais são as medições efetuadas no Tanque aliment. ?
+3. Quais soa as medições efetuadas no Tanque reciclo ?
+
+# Síntese de Engenharia e Integração Sistêmica {#sec-sintese}
+A tabela comparativa abaixo resume o escopo, o conteúdo obrigatório, o público-alvo e o estágio do projeto (visto na [Aula 00b](../00b-value-chain/index.html)) em que cada fluxograma é elaborado e utilizado:
+
+| Característica | BFD (*Block Flow Diagram*) | PFD (*Process Flow Diagram*) | P&ID (*Piping & Instrumentation Diagram*) |
+|:---|:---|:---|:---|
+| **Fase típica de geração** | Viabilidade e Conceito (DG1–DG2) | Seleção de Conceito e FEED (DG2–DG3) | FEED avançado, Detalhamento (EPC) e Operação |
+| **Representação dos processos** | Blocos retangulares funcionais por subsistema | Símbolos padronizados dos equipamentos principais | Todos os equipamentos (inclusive reservas), internos, bocais e drenos |
+| **Balanço de massa e energia ($p, T, \dot{m}, z_i$)** | Vazões globais resumidas de entrada/saída | **Completo** (tabela numerada de todas as correntes) | **Não apresenta** tabela de balanço de massa/energia |
+| **Tubulações** | Setas funcionais entre blocos | Linhas de processo principais e reciclos | Todas as linhas com diâmetro nominal, *spec* metalúrgica, isolamento e sentido |
+| **Válvulas e Instrumentação** | Omitidas | Apenas válvulas de controle primárias conceituais | **Completa**: todas as válvulas manuais, retenção, controle (`FO`/`FC`), tags ISA 5.1, intertravamentos ESD e `PSV`s |
+| **Uso principal na carreira** | Comunicação executiva, escopo do ativo e estudos preliminares | Simulação termodinâmica ([Aula 08](../08-dwsim/index.html)) e dimensionamento ([Aula 07](../07-prod-syst-calc/index.html)) | HAZOP, compra/montagem, comissionamento, operação diária e permissão de trabalho |
+
+# Perguntas de revisão {#sec-revisao}
+
+1. Compare BFD, PFD e P&ID quanto às informações presentes e ausentes em cada um e associe-os às fases de desenvolvimento de um campo (DG1 a Operação).
+2. Descreva os três trens principais (óleo, gás e água produzida) que compõem o BFD típico de uma plataforma de processamento primário.
+3. Segundo a norma ANSI/ISA-5.1, decodifique completamente as tags `LIC-205`, `PSHH-101`, `FT-302` e `LV-205`, indicando também a diferença visual entre um instrumento montado no campo e uma função acessível ao operador na sala de controle central.
+4. Desenhe mentalmente ou descreva as três malhas básicas de controle (`PIC`, `LIC` do óleo e `LIC` da interface água-óleo) de um separador trifásico horizontal.
+5. Explique o que é o fenômeno de *gas blowby* entre vasos em série e justifique por que a válvula de controle de nível (`LV`) de saída de líquido de um separador de alta pressão deve ser especificada como falha fechada (`FC`).
+6. Qual a diferença funcional entre um controlador `PIC` e os dispositivos `PSHH` + `SDV` e `PSV` segundo a filosofia de camadas de proteção da API RP 14C?
+
+# Referências {#sec-referencias}
+
+1. [ISA](http://www.isa.org/) (Instrumentation, Systems, and Automation Society) Sociedade International para Automação – Ajuste padrão da Automação
+1. Mata, J.D; Filho, J.A.P.S. Noções de medição de fluidos. Apostila, Programa Alta Competência -, Petrobras, PUC-RJ, 2009.
+1. Aguirre, L. A. Fundamentos de Instrumentação, Pearson Education do Brasil, 2013.
+1. Stewart, M. Surface Production Operations: Facility Piping and Pipeline Systems, Volume III. Gulf Professional Publishing, 2016.
+1. API RP 14C. *Recommended Practice for Analysis, Design, Installation, and Testing of Safety Systems for Offshore Production Facilities*. American Petroleum Institute.
+1. Guo, B.; Liu, X.; Tan, X. *Petroleum Production Engineering*. 2nd ed., Elsevier, 2017 (§1.5 — *Safety Control System*, pp. 35–41; Cap. 10 — *Separation Systems*, pp. 262–293).
+1. Stanko, M. *Petroleum Production Systems — Compendium* (TPG4230 / TPG4245). NTNU, Trondheim, v. 1.7.3, 2022 (Apêndice E — *Oil & Gas Processing Diagrams*, pp. 226–227).
+
+# Material complementar e associações na disciplina {#sec-associacoes .unnumbered}
+
+Este manuscrito integra o ecossistema da disciplina **EPET-067 — Instalações de Produção Petrolíferas**. Utilize as associações cruzadas abaixo para transitar entre a apresentação de slides, a página-roteiro da aula, as listas de exercícios/projetos computacionais e as demais aulas conectadas:
+
+- **Apresentação da Aula 05**: [🎞️ Abrir Slides Interativos (RevealJS)](../../slides/05-flow-diagram-system.html) · [⬇️ Baixar Slides em PDF](../../slides/pdf/05-flow-diagram-system.pdf)
+- **Página da Aula 05 no Site**: [📋 Roteiro, Pré-visualização dos Slides e Resumo](../05-flow-diagram-system.html)
+- **Índices Gerais**: [🏠 Página Inicial do Curso](../../index.html) · [📖 Índice de Lectures](../index.html) · [🎞️ Índice de Slides](../../slides/index.html) · [📝 Índice de Listas e Projetos](../../assignments/index.html)
+
+## Listas de exercícios e projetos associados {.unnumbered}
+
+- [📝 **Lista 03** — Fluxogramas de processo: Tabuleiro do Martins, FPSO P-50, adoçamento e P&ID (AB2)](../../assignments/lista-03.html) ([📄 Enunciado PDF](../../assignments/pdf/hw3.pdf))
+
+## Conexões temáticas com outras aulas {.unnumbered}
+
+- **Aula 01 — Layout e Componentes do Sistema de Produção**: [📖 Manuscrito](../01-prod-syst-layout/index.html) · [📋 Página da Aula](../01-prod-syst-layout.html) · [🎞️ Slides](../../slides/01-prod-syst-layout.html)
+- **Aula 07 — Projeto de Facilidades de Produção**: [📖 Manuscrito](../07-prod-syst-calc/index.html) · [📋 Página da Aula](../07-prod-syst-calc.html) · [🎞️ Slides](../../slides/07-prod-syst-calc.html)
+
+::: {.callout-note appearance="simple"}
+⬅️ **Aula Anterior (04)**: [📖 Análise Nodal do Sistema de Produção](../04-nodal-analysis/index.html) ([📋 Aula](../04-nodal-analysis.html) · [🎞️ Slides](../../slides/04-nodal-analysis.html))  
+➡️ **Aula Próxima (06)**: [📖 Comportamento de Fases e Cálculo Flash](../06-phase-diagram-flash-calcs/index.html) ([📋 Aula](../06-phase-diagram-flash-calcs.html) · [🎞️ Slides](../../slides/06-phase-diagram-flash-calcs.html))
+:::

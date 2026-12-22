@@ -1,0 +1,338 @@
+---
+title: "Cadeia de Valor da Indústria de Petróleo e Gás"
+subtitle: "EPET-067 Instalações de Produção Petrolíferas — Notas de Aula 00b"
+author:
+  - name: Jonathan da Cunha Teixeira
+    affiliation: Universidade Federal de Alagoas (UFAL), Centro de Tecnologia (CTEC), Curso de Engenharia de Petróleo
+    email: jonathan.teixeira@ctec.ufal.br
+abstract: |
+  Estas notas situam as instalações de produção petrolíferas na cadeia de valor de óleo e gás (*upstream*, *midstream* e *downstream*) e detalham o ciclo de vida completo de desenvolvimento de um campo: prospecção e licenciamento, exploração e avaliação probabilística de reservas, estudos de viabilidade, seleção de conceito, pré-engenharia (*Front-End Engineering Design* — FEED), execução (EPC/EPCM), operação/gerenciamento integrado e descomissionamento (P&A). Analisam-se a lógica dos portões de decisão (*Decision Gates* DG0–DG4), a evolução da incerteza de CAPEX/DRILLEX/OPEX e o papel central da engenharia de produção e garantia de escoamento em cada etapa (Stanko, 2022, Cap. 5 e Cap. 6; Jansen, 2020, Cap. 1 e §8.3).
+keywords: [cadeia de valor, ciclo de vida do campo, portões de decisão, FEED, CAPEX, OPEX, avaliação probabilística, descomissionamento]
+lang: pt-BR
+other-links:
+  - text: "Página da Aula 00b"
+    href: "../00b-value-chain.html"
+    icon: "journal-text"
+  - text: "Slides RevealJS (00b)"
+    href: "../../slides/00b-value-chain.html"
+    icon: "easel"
+  - text: "Slides em PDF (00b)"
+    href: "../../slides/pdf/00b-value-chain.pdf"
+    icon: "file-earmark-pdf"
+  - text: "Índice de Aulas (Lectures)"
+    href: "../index.html"
+    icon: "collection"
+  - text: "Início do Curso"
+    href: "../../index.html"
+    icon: "house"
+---
+
+::: {.callout-note appearance="simple"}
+**Navegação na disciplina:** [🏠 Início do Curso](../../index.html) · [📖 Índice de Aulas](../index.html) · [📋 Página da Aula 00b](../00b-value-chain.html) · [🎞️ Slides (RevealJS)](../../slides/00b-value-chain.html) · [⬇️ Slides (PDF)](../../slides/pdf/00b-value-chain.pdf)
+:::
+
+::: {.callout-tip title="Como estudar com estas notas expandidas"}
+Este manuscrito reorganiza integralmente os slides da **Aula 00b** em texto corrido e os aprofunda com blocos adicionais de engenharia (**Fundamentação teórica**, **Nota de engenharia**, **Observação** e **Atenção / Armadilha**), além de uma **Síntese de Engenharia e Integração Sistêmica** baseada nos livros-texto de **Guo, Liu & Tan (2017)**, **Stanko (2022)** e **Jansen (2020)**. Utilize os links acima (ou na barra lateral direita) para alternar entre o manuscrito, os slides interativos RevealJS, a página da aula e as listas/projetos associados.
+:::
+
+# A cadeia produtiva e as fronteiras do sistema de produção {#sec-1}
+
+A indústria de petróleo e gás divide-se tradicionalmente em *upstream* (exploração, desenvolvimento e produção), *midstream* (escoamento tronco, liquefação/GNL, estocagem e transporte) e *downstream* (refino, petroquímica e distribuição). Esta disciplina atua no coração físico do *upstream*: o sistema integrado que vai da região próxima ao poço (*near-wellbore*) até a medição fiscal e transferência de custódia dos fluidos estabilizados (Jansen, 2020, §1.4).
+
+## Localização do curso
+
+![Localização do curso](img/eptm.png){fig-align="center" width="70%"}
+
+::: {.callout-note title="Fundamentação teórica: Fronteiras físicas do sistema de produção na cadeia de valor"}
+Segundo **Jansen (2020, §1.4)**, para modelar rigorosamente um ativo de produção é indispensável definir suas **condições de contorno**:
+
+- **Fronteira de entrada (*upstream boundary*)**: o contorno da área de drenagem ou a região *near-wellbore* no reservatório, caracterizada pela pressão estática média $\bar{p}_R$, temperatura $T_R$, saturações e composição do fluido;
+- **Fronteira de saída (*downstream boundary*)**: o ponto de entrega comercial (*sales/export point*), como a flange de entrada de um gasoduto de transporte a pressão contratual fixa ou a mangueira de *offloading* de um FPSO para um navio aliviador (*shuttle tanker*), onde óleo, gás e água devem atender especificações estritas de qualidade (BSW, salinidade, pressão de vapor RVP, ponto de orvalho de água e hidrocarbonetos, teor de $\text{H}_2\text{S}/\text{CO}_2$).
+:::
+
+## Cadeia produtiva de desenvolvimento e produção
+
+![Cadeia produtiva de desenvolvimento e produção (adaptado de 10.1016/S0376-7361(07)00001-5).](img/prod-phases.png){fig-align="center" width="70%"}
+
+
+![Cadeia produtiva de desenvolvimento e produção (Stanko Compendium).](img/value-chain.png){fig-align="center" width="70%"}
+
+Durante o processo de desenvolvimento de campo, um modelo da cadeia de produção é feito com base nas áreas envolvidas e coleta de informações. Inicialmente existem muitas alternativas e pouca informação. À medida que o tempo avança e as decisões são tomadas, o modelo é expandido, há mais informações, mas menos flexibilidade.
+
+# Fases iniciais: exploração, avaliação e quantificação de incertezas {#sec-2}
+
+Projetos de E&P mobilizam bilhões de dólares sob forte incerteza geológica e de mercado. Por isso, o desenvolvimento é estruturado em fases sequenciais separadas por portões formais de decisão (*Decision Gates* — DGs), nos quais a maturidade técnica, a distribuição probabilística de reservas e os indicadores econômicos são auditados antes de comprometer novos recursos (Stanko, 2022, Cap. 5).
+
+## Fases da cadeia produtiva do petróleo
+
+![Fases da cadeia produtiva do petróleo](img/value-chain-EP.png){fig-align="center" width="70%"}
+
+## Identificação do tipo de E&P
+
+O principal objetivo desta etapa é elucidar o potencial econômico da descoberta e quantificar e reduzir a incerteza na estimativa de reservas classificando-a como economicamente
+
+* comercial (viável técnica e economicamente)
+* sub-comercial (inviável hoje; pode se tornar viável com nova tecnologia ou melhores preços)
+* não-comercial (inviável)
+
+![Identificação do tipo de E&P](img/value-chain-EP-phase1.png){fig-align="center" width="70%"}
+
+* **Pré‐exploração – prospecção**: coleta de informações sobre áreas de interesse. Considerações técnicas, políticas, geológicas, geográficas, sociais e ambientais são levadas em consideração. Por exemplo. tamanho esperado das reservas, regime político, estabilidade do governo, desafios técnicos da área, regime tributário, segurança do pessoal, sensibilidade ambiental, experiência anterior na região, etc.
+
+![Identificação do tipo de E&P (ANP)](img/sismicas.png){fig-align="center" width="70%"}
+
+* **Obtendo acesso a dados de pré‐exploração**: A licença de exploração (geralmente não exclusiva). Nos pregões são cedidos apenas dados de poços, perfis sísmicos e geologia da área (rasos). Isso geralmente é feito por empresas especializadas que vendem dados para empresas de petróleo/governos.
+
+* Identificar perspectivas.
+
+![Identificação do tipo de E&P](img/anp.png){fig-align="center" width="70%"}
+
+
+![Identificação do tipo de E&P](img/sismica2D.png){fig-align="center" width="70%"}
+
+
+![Identificação do tipo de E&P](img/perfis.png){fig-align="center" width="70%"}
+
+Candidata-se e obtém licença de produção exclusiva (prazos definidos no contrato de concessão da ANP). Nos pregões: Rodadas de Licenciamento (áreas fronteiriças) ou Prêmios em áreas pré-definidas (APA). Após isso, deve-se pagar taxas de concessão e envio de plano de exploração e prospecção ao governo.
+
+![Identificação do tipo de E&P](img/value-chain-EP-phase1.png){fig-align="center" width="70%"}
+
+## Exploração
+
+Realiza-se estudos geológicos, levantamentos geofísicos, sísmicos, perfuração de poços de exploração (Testes de poços, testemunhos de paredes, amostras de cascalhos, amostras de fluidos, perfis wireline, teste de produtividade)...
+
+* <span style="color:red;">Descoberta!!!</span>
+
+![Exploração](img/value-chain-EP-phase1.png){fig-align="center" width="70%"}
+
+## Exploração e avaliação
+
+Avaliação da descoberta e da incerteza associada por gerenciamento de riscos:
+
+* **Estimativa probabilística de reservas**. Identifique e avalie segmentos adicionais.
+* Realizar **avaliação econômica simplificada** dos recursos.
+* **Avaliação** de campo para reduzir a incerteza: mais poços de exploração e sísmica para determinar, por exemplo: falha de comunicação, extensão do reservatório, comportamento do aquífero, localização do contato água-óleo ou contato do gás-óleo.
+
+![Exploração e avaliação](img/value-chain-EP-phase1.png){fig-align="center" width="70%"}
+
+::: {.callout-tip title="Nota de engenharia: Estimativa probabilística de reservas (P90, P50, P10) via Monte Carlo"}
+Na fase de avaliação (**Stanko, 2022, §5.1.1**), o volume de óleo ou gás *in place* — ex.: $N = \dfrac{V_{rocha}\,(N/G)\,\phi\,(1 - S_{wc})}{B_{oi}}$ — depende de variáveis incertas correlacionadas medidas em poucos poços exploratórios. Em vez de um número determinístico único, atribuem-se distribuições de probabilidade a cada parâmetro e executa-se simulação de Monte Carlo para construir a curva de probabilidade acumulada complementar:
+
+- **P90 (estimativa conservadora / *low case*, associada a reservas provadas 1P)**: há 90% de probabilidade de a reserva real superar esse valor — base para verificar a resiliência financeira mínima do projeto;
+- **P50 (caso base / *best estimate*, associada a 2P)**: mediana ou valor esperado usado no caso base de concepção;
+- **P10 (*high case*, associada a 3P)**: há apenas 10% de chance de ser superado — fundamental para avaliar se a facilidade de superfície precisará de espaço/capacidade de expansão futura (*tie-ins* e *slots* sobressalentes).
+:::
+
+## Ponto de tomada de decisão #1
+
+Emitir um SOC ( *Statement of Commerciality* - Declaração de Comercialidade) e decidir/seguir com:
+
+1. Prosseguir com o desenvolvimento (estudos de viabilidade).
+1. Continuar a avaliação (mais poços/sísmica).
+1. Vender a descoberta.
+1. Não fazer nada (esperar).
+1. Entregue ao governo.
+
+::: {.callout-important title="Nota de engenharia: O paradoxo flexibilidade vs. conhecimento e o funil de incerteza de CAPEX"}
+A capacidade da engenharia de alterar o conceito de produção é máxima nos portões iniciais (DG1/DG2) e cai drasticamente após a aprovação do FEED (DG3 / FID — *Final Investment Decision*), enquanto o capital comprometido cresce exponencialmente (**Stanko, 2022, §5.1–5.2**). A faixa típica de incerteza das estimativas de custo evolui como:
+
+- **Estudos de viabilidade (DG1 → DG2)**: $\pm 40\%$ a $\pm 50\%$ (triagem de múltiplos conceitos);
+- **Planejamento conceitual (DG2 → DG3)**: $\pm 20\%$ a $\pm 30\%$ (seleção do Cenário de Caso Base — BCS);
+- **Pré-engenharia / FEED (DG3 / Sanção)**: $\pm 10\%$ a $\pm 15\%$ (base para contratação EPC/EPCM e submissão do Plano de Desenvolvimento à ANP).
+:::
+
+## Estudos de viabilidade
+
+**OBJETIVO**: Justificar o desenvolvimento do projeto, encontrando um ou mais conceitos que sejam de cunho ***técnico, comercial e organizacionalmente viáveis***
+* Definir os objetivos do empreendimento em linha com a estratégia corporativa.
+* Estabelecer cenários de desenvolvimento viáveis.
+* Criar um cronograma de projeto e um plano de trabalho.
+
+![Estudos de viabilidade](img/value-chain-EP-phase2.png){fig-align="center" width="70%"}
+
+![Estudos de viabilidade](img/drilling_seq.png){fig-align="center" width="70%"}![Estudos de viabilidade](img/drilling_seq-1.png){fig-align="center" width="70%"}![Estudos de viabilidade](img/drilling_seq-2.png){fig-align="center" width="70%"}
+
+* Identificar possíveis lacunas e gargalos tecnológicos.
+* Identificar as necessidades de novas tecnologias.
+* Identificar oportunidades para agregação de valores.
+* Avaliação de custo para todas as opções (nesta fase, os valores de custo são ± 40% incertos)
+
+### Ponto de tomada de decisão #2
+
+Selecionar as melhores opções levando em consideração aspectos técnico, comercial e organizacionalmente viáveis.
+
+![Estudos de viabilidade (PETROBRAS infograficos)](img/platforms.png){fig-align="center" width="70%"}
+
+::: {.callout-note title="Observação: Decomposição paramétrica de custos (CAPEX, DRILLEX e OPEX) na triagem de conceitos"}
+Para comparar dezenas de alternativas de desenvolvimento (número de poços $N_w$, tipo de plataforma, capacidade de processamento) ainda na fase de viabilidade, **Stanko (2022, §5.2.3, Eqs. 5-10 a 5-12)** mostra que os custos podem ser parametrizados em função das variáveis físicas de produção:
+
+- **CAPEX submarino**: $\mathrm{CAPEX}_{sub} \approx C_{fixo} + C_{var}\,N_w$ (refletindo árvores de natal molhadas, *manifolds*, *flowlines* e umbilicais);
+- **DRILLEX (perfuração e completação)**: $\mathrm{DRILLEX} = N_w \cdot P_{poço}$ (em águas ultraprofundas do pré-sal, frequentemente representa 35–50% do investimento total do projeto!);
+- **OPEX anual**: $\mathrm{OPEX}_t \approx O_1\,q_{L,t} + O_2\,q_{g,t} + O_3\,N_{w,t} + O_{fixo}$ (energia de compressão/bombeio, produtos químicos de garantia de escoamento, logística marítima, manutenção e *workovers*).
+:::
+
+# Seleção de conceito, pré-engenharia (FEED) e execução {#sec-3}
+
+Entre os portões DG2 e DG3 definem-se a arquitetura de poços, o arranjo submarino ou terrestre, a unidade de produção, a estratégia de garantia de escoamento e a capacidade nominal de processamento primário. Embora o gasto acumulado até o fim do FEED represente tipicamente menos de 5–8% do investimento total, essas decisões travam mais de 75–80% do custo de ciclo de vida do ativo.
+
+## Concepção do Projeto
+
+**OBJETIVO**: Identificar conceitos de desenvolvimento, classificá-los e selecionar e documentar um conceito viável (Cenário de Caso Base).
+* Avaliar e comparar alternativas de desenvolvimento e selecionar opções viáveis.
+* Elaborar um Plano de Execução do Projeto (PEP) que descreva o projeto e o sistema de gestão.
+* Definir os aspectos comerciais, legislação, contratos, licenciamento, financiamento, comercialização e fornecimento, impostos.
+
+![Concepção do Projeto](img/value-chain-EP-phase2.png){fig-align="center" width="70%"}
+
+* Criar e refinar um modelo estático e um dinâmico de reservatório. **Definir a estratégia de E&P**.
+* Definir um programa HSE/SMS (Saúde, Meio ambiente e Segurança).
+* **Avaliação de garantia de fluxo**. Identificação de desafios relacionados com propriedades de fluidos, escoamento multifásico e perdas de pressão ao longo da produção.
+* Perfuração e **planejamento de poços**
+* **Pré‐projeto de instalações** (facilidades de produção).
+* **Planejamento dos programas** de operações, start‐up e manutenção.
+* **Estimativas de custo** e mão de obra do melhor conceito/cenário viável.
+
+### Ponto de tomada de decisão #3
+
+Aprovar o conceito selecionado (Cenário de Caso Base) e autorizar a execução dos projetos de pré-engenharia.
+
+::: {.callout-warning title="Atenção / Armadilha: Garantia de escoamento (*Flow Assurance*) define o conceito antes do FEED"}
+Um erro clássico é tratar garantia de escoamento como problema operacional futuro. Conforme **Stanko (2022, Cap. 7)** e **Guo et al. (2017, Cap. 20–22)**, fenômenos termodinâmicos e termo-hidráulicos ditam decisões irreversíveis de hardware já na concepção:
+
+- **Hidratos de gás**: em lâminas d'água profundas ($T_{leito} \approx 4\ ^\circ\text{C}$) e altas pressões, exigem isolamento térmico das *flowlines*, linhas dedicadas de injeção de MEG/metanol no umbilical e unidades de regeneração de MEG no *topside*;
+- **Parafinas (*wax*) e incrustações (*scale*)**: impõem arquitetura submarina em *loop* (*dual flowlines*) para permitir passagem periódica de *pigs* de limpeza (*round-trip pigging*) a partir da plataforma;
+- **Corrosão por $\text{CO}_2 / \text{H}_2\text{S}$**: determina a seleção metalúrgica (ligas resistentes à corrosão — CRA, *clad pipes*) de colunas de produção, *risers* e separadores, impactando fortemente o CAPEX.
+:::
+
+## Projetos de pré-engenharia
+
+**OBJETIVO**: Refinar ainda mais, definir e documentar a solução de desenvolvimento com base no cenário selecionado.
+* Seleção da solução técnica final. Decidir e definir todas as alternativas técnicas críticas restantes.
+* Executar Estudos de *Front End Engineering Design* (FEED): determinar requisitos técnicos (dispostos em pacotes) para o projeto com base na solução final escolhida. Estimar o custo de cada pacote.
+* Planejar e preparar a fase de execução.
+
+![Projetos de pré-engenharia](img/value-chain-EP-phase2.png){fig-align="center" width="70%"}
+
+## Projetos de pré-engenharia (cont.)
+
+* Preparar a apresentação do pedido às autoridades.
+* Realizar a avaliação de impacto ambiental.
+* Estabelecer a base para a adjudicação/concessão de contratos.
+* Emitir (**ponto de tomada de decisão #4**: definir como será o PDO e o PIOT e a viabilidade ambiental, derivada do RIMA):
+  * Plano de desenvolvimento e operações (PDOs)
+  * Plano de instalação e operação de instalações para transporte e utilização de petróleo (PIOT)
+  * Relatório de Impacto Ambiental (RIMA)
+* Aguarde o governo estudar a proposta
+
+::: {.callout-tip title="Observação: O perfil de produção como insumo mestre do dimensionamento de facilidades"}
+Os pacotes técnicos do FEED — fluxogramas PFD e P&ID ([Aula 05](../05-flow-diagram-system/index.html)) e folhas de dados de separadores, bombas e compressores ([Aula 07](../07-prod-syst-calc/index.html)) — são dimensionados para os **picos assíncronos** do perfil de produção ([Aula 02](../02-prod-profile/index.html)): o pico de óleo ocorre no início do *plateau*, mas os picos de **água produzida** e de **RGO/compressão de gás** ocorrem anos depois, na maturidade do campo. Subestimar a capacidade de tratamento de água produzida é uma das causas mais frequentes de perda precoce de *plateau* em FPSOs.
+:::
+
+## Execução do Projeto
+
+**OBJETIVO**: Projeto detalhado, aquisição dos materiais de construção, construção, instalação e comissionamento das instalações acordadas.
+* Contratos individuais Engenharia de detalhamento Licitações, contratos Construção, fabricação, instalação, comissionamento (frio ou quente)
+* EPCM (contrato de engenharia, aquisição, construção e gerenciamento) com um empreiteiro principal.
+* Construção de poços.
+* Realizar transferência para ativos, operações
+* Preparar para start-up, operação e manutenção
+
+![Execução do Projeto](img/value-chain-EP-phase3.png){fig-align="center" width="70%"}
+
+# Operação, otimização contínua e descomissionamento {#sec-4}
+
+Iniciada a produção (*First Oil / First Gas*), o foco desloca-se do projeto conceitual para a vigilância (*surveillance*), alocação de vazões, remoção de gargalos (*debottlenecking*), gerenciamento de água/gás/integridade e, ao atingir o limite econômico, o tamponamento permanente de poços (P&A) e descomissionamento ambientalmente seguro das instalações.
+
+## Operação
+
+* Inicialização da produção, fase de construção, fase de platô, fase de declínio, produção final, desligamento do campo.
+* Manutenção.
+* Planejamento de métodos de recuperação de petróleo melhorados/aprimorados (EOR/IOR).
+* Alocação e medição.
+* Minimizar/Remover os gargalos operacionais.
+* Solução de problemas.
+
+![Operação](img/value-chain-EP-phase4.png){fig-align="center" width="70%"}
+
+::: {.callout-note title="Observação: Vigilância operacional (*Surveillance*) e atualização do modelo integrado"}
+A produção real raramente replica a previsão do PDO devido a heterogeneidades geológicas não amostradas e variações de eficiência operacional (*uptime*). Os dados medidos na operação (pressão, temperatura, testes de poço e evolução de BSW/RGO) alimentam continuamente a calibração (*history matching*) do modelo integrado reservatório–poço–rede ([Aula 03](../03-prod-profile-calcs/index.html) e [Aula 04](../04-nodal-analysis/index.html)), orientando campanhas de estimulação, ajuste de *gas-lift*, *infill drilling* e projetos de recuperação avançada (IOR/EOR).
+:::
+
+## Descomissionamento e abandono
+
+* Coordenar com as autoridades ambientais e governamentais relevantes.
+* Engenharia "descer e limpar”: tanques de lavagem e limpeza, equipamentos de processamento, tubulações.
+* Tamponagem e abandono de poço (Plugging and Abandonment - P&A)
+* Corte e remoção do condutor e o revestimento do poço (até 15 ft de profundidade).
+* Remoção dos equipamentos superiores (wellhead, x-mass tree, etc.).
+* Remoção da estrutura offshore: operações de içamento e transporte
+* Remover ou enterrar tubulações submarinas
+* Marcar e registrar sobras de instalações em mapas marítimos
+* Monitoramento (leak of gas and oil)
+* Recuperação de material: Sucata (aço) e equipamentos de reciclagem (Turbinas a gás, separadores, trocadores de calor, bombas, equipamentos de processamento)
+* Eliminação de resíduos
+
+1. Descomissionamento do K10-Shell [link](https://www.youtube.com/watch?v=DQSA9Dt_ZtM)
+
+1. Descomissionamento do Halfweg-Petrogas [link](https://www.youtube.com/watch?v=OTKD4RzbFFI)
+
+1. Descomissionamento do Campo de Brent-Shell [link](https://www.youtube.com/watch?v=bhs_n6R7n5Q)
+
+1. Desmonte da plataforma Yme mobile offshore production unit (MOPU) [link](https://www.youtube.com/watch?v=SLO9uD5Ub_Y)
+
+1. Desmonte plataformas [link](https://www.youtube.com/watch?v=gmLV-oNZMuk)
+
+1. Içamento para Descomissionamento Offshore [link](https://www.youtube.com/watch?v=vlzbLcydg8I)
+
+::: {.callout-important title="Nota de engenharia: Integridade permanente no P&A (*Plugging & Abandonment*) e provisão ABEX"}
+O descomissionamento (**Stanko, 2022, §5.5**) não é apenas remoção estrutural: o maior risco ambiental e financeiro reside no **abandono permanente de poços (P&A)**, que exige restabelecer o selo geológico (*cap rock*) com barreiras permanentes verificadas de cimento de rocha a rocha (*rock-to-rock*, abrangendo seção interna, revestimento e anular cimentado) para impedir migração de fluidos por séculos. No Brasil, a Resolução ANP nº 817/2020 regulamenta o Programa de Descomissionamento de Instalações (PDI), e o custo de abandono (**ABEX**) deve ser provisionado contabilmente ao longo da vida produtiva do campo.
+:::
+
+# Síntese de Engenharia e Integração Sistêmica {#sec-sintese}
+A tabela abaixo consolida os portões de decisão (*Decision Gates*) do desenvolvimento de campos de petróleo e gás (**Stanko, 2022, Cap. 5**) e mostra como cada etapa se conecta diretamente aos módulos técnicos estudados nas aulas seguintes de EPET-067:
+
+| Fase do Ciclo de Vida | Portão de Saída (*Gate*) | Incerteza Típica de Custo | Entregáveis de Engenharia de Produção e Facilidades | Conexão Direta na Disciplina |
+|:---|:---:|:---:|:---|:---|
+| **Exploração & Avaliação** | **DG1** (Declaração de Comercialidade) | — (foco em volume P90/P50/P10) | Testes de formação (DST/RFT), amostragem PVT de fundo/separador, estimativa preliminar de IP | [Aula 03](../03-prod-profile-calcs/index.html) · [Aula 06](../06-phase-diagram-flash-calcs/index.html) |
+| **Estudos de Viabilidade** | **DG2** (*Concept Planning*) | $\pm 40\text{--}50\%$ | Triagem de conceitos onshore/offshore, modelos simplificados MBAL + potencial de produção, VPL preliminar | [Aula 01](../01-prod-syst-layout/index.html) · [Aula 02](../02-prod-profile/index.html) · [Projeto 1](../../assignments/projeto-01.html) |
+| **Seleção de Conceito** | **DG3** (Aprovação do Caso Base — BCS) | $\pm 20\text{--}30\%$ | Número e tipo de poços, arquitetura submarina (*template* vs. satélite), BFD, estratégia de garantia de escoamento e elevação artificial | [Aula 01](../01-prod-syst-layout/index.html) · [Aula 04](../04-nodal-analysis/index.html) · [Aula 05](../05-flow-diagram-system/index.html) |
+| **Pré-Engenharia (FEED)** | **DG4 / FID** (Sanção & Submissão PDO/ANP) | $\pm 10\text{--}15\%$ | PFD e P&ID preliminares, balanços de massa/energia (DWSIM/HYSYS), dimensionamento de separadores e linhas | [Aula 05](../05-flow-diagram-system/index.html) · [Aula 07](../07-prod-syst-calc/index.html) · [Aula 08](../08-dwsim/index.html) · [Projeto 2](../../assignments/projeto-02.html) |
+| **Execução (EPC / EPCM)** | *First Oil / First Gas* | Orçamento contratado | Engenharia de detalhamento, P&ID *as-built*, perfuração/completação, pré-comissionamento, *hydrotest* e *start-up* | [Aula 01](../01-prod-syst-layout/index.html) · [Aula 05](../05-flow-diagram-system/index.html) |
+| **Operação & Abandono** | Fim de concessão / PDI | OPEX + ABEX reais | Análise nodal contínua, alocação de vazão, *debottlenecking*, *pigging*, *workover*, IOR/EOR e P&A | [Aula 04](../04-nodal-analysis/index.html) · [Aula 09](../09-exercise-phase-diagram-flash/index.html) |
+
+# Perguntas de revisão {#sec-revisao}
+
+1. Descreva as fases do ciclo de vida de um campo de petróleo e gás e explique a função técnica e econômica de cada portão de decisão (*Decision Gate*).
+2. Como evolui a relação entre a capacidade de influenciar o projeto, a incerteza das estimativas de CAPEX e o capital comprometido entre a descoberta e a operação?
+3. Diferencie as estimativas probabilísticas P90, P50 e P10 de reservas recuperáveis e explique como cada uma impacta o dimensionamento e a flexibilidade das facilidades de produção.
+4. Por que estudos de garantia de escoamento (hidratos, parafinas, incrustações e corrosão) precisam ser resolvidos antes do encerramento do FEED, e não apenas durante a operação?
+5. Quais são os picos assíncronos de vazão (óleo, gás, água e líquido total) ao longo da vida de um campo e como eles governam o projeto da planta de processamento primário?
+6. Quais as principais atividades de engenharia e requisitos de integridade envolvidos no descomissionamento e abandono permanente de poços (P&A)?
+
+# Referências {#sec-referencias}
+
+1. Dake, L. P., The Practice of Reservoir Engineering, Develop. in Petr. Science, vol. 36, 2001.
+1. Jahn, Cook, Graham, Introdução à exploração e produção de Hidrocarbonetos, Editora Elsevier, 2ª ed., 2012.
+1. Bai, Y.; Bai, Q., Sistemas Marítimos de Produção de Petróleo, Editora Elsevier, 2012.
+1. Guo, B., Liu, X., Tan, X. Petroleum Production Engineering. United Kingdom: Elsevier Science. 2017.
+1. Guo, B., Ghalambor, A., Lyons, W. C. Petroleum Production Engineering, A Computer-Assisted Approach. Netherlands: Elsevier Science. 2011.
+1. Jansen, J.-D. *Nodal Analysis of Oil and Gas Production Systems*. SPE Textbook Series, Vol. 20, 2020 (Cap. 1 — Introdução e fronteiras do sistema de produção; §8.3 — Planejamento de desenvolvimento e gerenciamento de campo).
+1. Stanko, M. *Petroleum Production Systems — Compendium* (TPG4230 / TPG4245). NTNU, Trondheim, v. 1.7.3, 2022 (Cap. 5 — *The Field Development Process*, pp. 123–142; Cap. 6 — *Offshore Structures*; Cap. 7 — *Flow Assurance Management*).
+
+# Material complementar e associações na disciplina {#sec-associacoes .unnumbered}
+
+Este manuscrito integra o ecossistema da disciplina **EPET-067 — Instalações de Produção Petrolíferas**. Utilize as associações cruzadas abaixo para transitar entre a apresentação de slides, a página-roteiro da aula, as listas de exercícios/projetos computacionais e as demais aulas conectadas:
+
+- **Apresentação da Aula 00b**: [🎞️ Abrir Slides Interativos (RevealJS)](../../slides/00b-value-chain.html) · [⬇️ Baixar Slides em PDF](../../slides/pdf/00b-value-chain.pdf)
+- **Página da Aula 00b no Site**: [📋 Roteiro, Pré-visualização dos Slides e Resumo](../00b-value-chain.html)
+- **Índices Gerais**: [🏠 Página Inicial do Curso](../../index.html) · [📖 Índice de Lectures](../index.html) · [🎞️ Índice de Slides](../../slides/index.html) · [📝 Índice de Listas e Projetos](../../assignments/index.html)
+
+## Conexões temáticas com outras aulas {.unnumbered}
+
+- **Aula 01 — Layout e Componentes do Sistema de Produção**: [📖 Manuscrito](../01-prod-syst-layout/index.html) · [📋 Página da Aula](../01-prod-syst-layout.html) · [🎞️ Slides](../../slides/01-prod-syst-layout.html)
+- **Aula 02 — Perfil de Produção**: [📖 Manuscrito](../02-prod-profile/index.html) · [📋 Página da Aula](../02-prod-profile.html) · [🎞️ Slides](../../slides/02-prod-profile.html)
+
+::: {.callout-note appearance="simple"}
+⬅️ **Aula Anterior (00a)**: [📖 Revisão de Ferramentas Computacionais](../00a-review-comp-tools/index.html) ([📋 Aula](../00a-review-comp-tools.html) · [🎞️ Slides](../../slides/00a-review-comp-tools.html))  
+➡️ **Aula Próxima (01)**: [📖 Layout e Componentes do Sistema de Produção](../01-prod-syst-layout/index.html) ([📋 Aula](../01-prod-syst-layout.html) · [🎞️ Slides](../../slides/01-prod-syst-layout.html))
+:::

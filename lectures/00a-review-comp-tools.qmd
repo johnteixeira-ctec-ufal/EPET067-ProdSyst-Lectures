@@ -1,0 +1,56 @@
+---
+title: "00a · Revisão de Ferramentas Computacionais"
+subtitle: "Python, Julia, planilhas e notebooks (Deepnote/Colab) para a disciplina"
+lang: pt-BR
+---
+
+::: {.callout-note appearance="simple"}
+**Acesso rápido do módulo 00a:** [📖 **Notas de Aula (Manuscript)**](00a-review-comp-tools/index.html) · [🎞️ **Slides (RevealJS)**](../slides/00a-review-comp-tools.qmd) · [⬇️ **Slides (PDF)**](../slides/pdf/00a-review-comp-tools.pdf){target="_blank"} · [📄 Lista de Revisão A](../assignments/revisao-a.qmd)
+:::
+
+## Resumo da aula
+
+Estas notas revisam e aprofundam o ferramental computacional empregado ao longo de EPET-067 para modelagem, simulação e auditoria de sistemas de produção de petróleo e gás natural: ambientes reprodutíveis em notebooks (Deepnote, Jupyter e Colab), estruturas de dados e *data frames* para séries operacionais e tabelas PVT, visualização diagnóstica com Matplotlib e métodos numéricos do ecossistema NumPy/SciPy (busca de raízes de equações não lineares, resolução de equações cúbicas de estado, regressão e calibração de modelos, interpolação monotônica e funções especiais). Discutem-se armadilhas clássicas de engenharia — inconsistência dimensional entre unidades SI e de campo, seleção espúria de raízes termodinâmicas, instabilidade na interseção nodal e confusão entre convergência numérica, calibração e validação física (Jansen, 2020, Apêndices A e D; Stanko, 2022, §3.2).
+
+## Material didático integrado
+
+- 📖 [**Ler Notas de Aula Expandidas (Manuscript)**](00a-review-comp-tools/index.html) — texto completo com observações de engenharia, formulações detalhadas, tabelas de síntese e perguntas de revisão.
+- 🎞️ [**Abrir Apresentação Interativa em Tela Cheia (Slides RevealJS)**](../slides/00a-review-comp-tools.qmd)
+- ⬇️ [**Baixar Apresentação Original em PDF**](../slides/pdf/00a-review-comp-tools.pdf){target="_blank"}
+
+### Pré-visualização dos slides (RevealJS)
+
+```{=html}
+<div class="slide-deck-container">
+  <iframe src="../slides/00a-review-comp-tools.html" title="Slides 00a — Revisão de Ferramentas Computacionais" loading="lazy" allowfullscreen></iframe>
+</div>
+```
+
+## Estrutura das Notas de Aula (*Manuscript*)
+
+Acesse diretamente cada seção do [manuscrito expandido da Aula 00a](00a-review-comp-tools/index.html):
+
+1. [**Ambiente de trabalho, reprodutibilidade e linguagem**](00a-review-comp-tools/index.html#sec-1) — Na engenharia de produção integrada, cálculos de perda de carga, balanço de materiais e equilíbrio de fases precisam ser auditáveis por outros engenheiros (memória de cálculo viva).
+2. [**Estruturas de dados, séries de produção e *data frames***](00a-review-comp-tools/index.html#sec-2) — Dados reais de produção — pressões de fundo ($p_{wf}$) e de cabeça ($p_{wh}$), aberturas de *choke*, testes de poço, análises composicionais e tabelas PVT (*Black-Oil*) — são naturalmente multivariados e tabulares.
+3. [**Visualização diagnóstica em engenharia de produção**](00a-review-comp-tools/index.html#sec-3) — Em sistemas acoplados reservatório–poço–superfície, o gráfico não é mero ornamento: é instrumento primário de verificação física.
+4. [**SciPy: raízes não lineares, EOS cúbicas, calibração e interpolação**](00a-review-comp-tools/index.html#sec-4) — Quase todos os modelos estacionários desta disciplina recaem em quatro operações numéricas fundamentais (Jansen, 2020, Apêndice D): (i) resolução de equações algébricas não lineares escalares ou em rede (ponto de operação na [Aula 04](04-nodal-analysis/index.html) e equação de Rachford–Rice na [Aula 06](06-phase-diagram-flash-calcs/index.html)); (ii) raízes polinomiais de equações de estado cúbicas; (iii) estimação de parâmetros por mínimos quadrados (calibração de IPR e declínio); e (iv) interpolação de tabelas PVT e curvas de bombas/compressores.
+5. [**Funções especiais em escoamento e transferência de calor**](00a-review-comp-tools/index.html#sec-5) — Soluções analíticas de problemas transientes de difusividade hidráulica no reservatório (regime infinito atuante em testes de pressão e *tight gas*) e de difusão térmica radial/axial em poços e dutos submarinos apoiam-se na integral exponencial $E_1(x)$ e na função erro $\mathrm{erf}(x)$, implementadas em `scipy.special`.
+6. [**Síntese de Engenharia e Integração Sistêmica**](00a-review-comp-tools/index.html#sec-sintese) — Quadros comparativos, critérios de validade e visão integrada do sistema.
+7. [**Perguntas de Revisão & Referências**](00a-review-comp-tools/index.html#sec-revisao) — 6 questões conceituais/aplicadas e bibliografia comentada.
+
+## Listas de exercícios e projetos associados (*Homework*)
+
+::: {.callout-important}
+## Atividades práticas relacionadas à Aula 00a
+- [📄 **Lista de Revisão A** — Propriedades físicas dos fluidos de petróleo e gás natural (com soluções)](../assignments/revisao-a.qmd) ([📄 PDF com soluções](../assignments/pdf/revisao-A.pdf){target="_blank"})
+:::
+
+## Conexões na disciplina
+
+- **Aula 03 — Perfil de Produção: Cálculos**: [📋 Página da Aula](03-prod-profile-calcs.qmd) · [📖 Manuscrito](03-prod-profile-calcs/index.html) · [🎞️ Slides](../slides/03-prod-profile-calcs.qmd)
+- **Aula 06 — Comportamento de Fases e Cálculo Flash**: [📋 Página da Aula](06-phase-diagram-flash-calcs.qmd) · [📖 Manuscrito](06-phase-diagram-flash-calcs/index.html) · [🎞️ Slides](../slides/06-phase-diagram-flash-calcs.qmd)
+- **Aula 08 — DWSIM: Comportamento de Fases e ELV**: [📋 Página da Aula](08-dwsim.qmd) · [📖 Manuscrito](08-dwsim/index.html) · [🎞️ Slides](../slides/08-dwsim.qmd)
+
+::: {.callout-tip appearance="simple"}
+➡️ **Aula Próxima (00b)**: [Cadeia de Valor da Indústria de Petróleo e Gás](00b-value-chain.qmd) ([📖 Manuscrito](00b-value-chain/index.html) · [🎞️ Slides](../slides/00b-value-chain.qmd))
+:::

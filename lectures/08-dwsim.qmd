@@ -1,0 +1,55 @@
+---
+title: "08 · DWSIM: Comportamento de Fases e ELV"
+subtitle: "Simulação termodinâmica e auditoria de cálculo flash em simulador de processos aberto"
+lang: pt-BR
+---
+
+::: {.callout-note appearance="simple"}
+**Acesso rápido do módulo 08:** [📖 **Notas de Aula (Manuscript)**](08-dwsim/index.html) · [🎞️ **Slides (RevealJS)**](../slides/08-dwsim.qmd) · [⬇️ **Slides (PDF)**](../slides/pdf/08-dwsim.pdf){target="_blank"} · [📝 Projeto Computacional 2](../assignments/projeto-02.qmd)
+:::
+
+## Resumo da aula
+
+Estas notas orientam a utilização rigorosa do simulador de processos aberto DWSIM para modelagem termodinâmica e cálculo de equilíbrio líquido–vapor (ELV) em instalações de produção: configuração de componentes, sistemas de unidades e pacotes termodinâmicos (Peng–Robinson, SRK, CPA, NRTL), seleção do algoritmo interno de *flash* (VLE bifásico vs. VLLE trifásico com água livre), construção de envelopes de fases e curvas de pressão de vapor ($n\text{-C}_4$), estimativa de massa específica de gases comprimidos ($\text{C}_1$) e validação cruzada quantitativa frente aos códigos analíticos/numéricos desenvolvidos na Aula 06 (Jansen, 2020, Cap. 2; Stanko, 2022, Cap. 3–4; Guo, Liu & Tan, 2017, Cap. 10).
+
+## Material didático integrado
+
+- 📖 [**Ler Notas de Aula Expandidas (Manuscript)**](08-dwsim/index.html) — texto completo com observações de engenharia, formulações detalhadas, tabelas de síntese e perguntas de revisão.
+- 🎞️ [**Abrir Apresentação Interativa em Tela Cheia (Slides RevealJS)**](../slides/08-dwsim.qmd)
+- ⬇️ [**Baixar Apresentação Original em PDF**](../slides/pdf/08-dwsim.pdf){target="_blank"}
+
+### Pré-visualização dos slides (RevealJS)
+
+```{=html}
+<div class="slide-deck-container">
+  <iframe src="../slides/08-dwsim.html" title="Slides 08 — DWSIM: Comportamento de Fases e ELV" loading="lazy" allowfullscreen></iframe>
+</div>
+```
+
+## Estrutura das Notas de Aula (*Manuscript*)
+
+Acesse diretamente cada seção do [manuscrito expandido da Aula 08](08-dwsim/index.html):
+
+1. [**Arquitetura de simuladores de processo e seleção termodinâmica no DWSIM**](08-dwsim/index.html#sec-1) — Simuladores sequenciais-modulares de processos (como DWSIM, Aspen HYSYS, Aspen Plus e Aveva PRO/II) acoplam bancos de dados de propriedades puras, pacotes termodinâmicos de fugacidade/entalpia e modelos de operações unitárias em um fluxograma (*flowsheet*).
+2. [**Verificação de propriedades de substâncias puras ($n\text{-C}_4$ e $\text{C}_1$)**](08-dwsim/index.html#sec-2) — Antes de simular um trem completo de processamento primário com dezenas de componentes, valida-se a configuração do pacote termodinâmico reproduzindo propriedades bem conhecidas de fluidos puros — curva de pressão de vapor, transição subcrítica/supercrítica e massa específica a alta pressão e baixa temperatura.
+3. [**Cálculo *flash* multicomponente no DWSIM e validação cruzada com a Aula 06**](08-dwsim/index.html#sec-3) — Reprodução no DWSIM do mesmo sistema quaternário ($\text{C}_1, \text{C}_5, \text{C}_{10}, \text{C}_{16}$ a $2000\text{ psia}$ e $100\ ^\circ\text{C}$) codificado manualmente em Julia e Python na [Aula 06](06-phase-diagram-flash-calcs/index.html), identificando exatamente a origem física e numérica de eventuais discrepâncias.
+4. [**Síntese de Engenharia e Integração Sistêmica**](08-dwsim/index.html#sec-sintese) — Quadros comparativos, critérios de validade e visão integrada do sistema.
+5. [**Perguntas de Revisão & Referências**](08-dwsim/index.html#sec-revisao) — 6 questões conceituais/aplicadas e bibliografia comentada.
+
+## Listas de exercícios e projetos associados (*Homework*)
+
+::: {.callout-important}
+## Atividades práticas relacionadas à Aula 08
+- [📝 **Projeto Computacional 2** — Projeto final: trem de separação, fracionamento de GLP e ciclo Brayton (AB2)](../assignments/projeto-02.qmd) ([📄 PDF](../assignments/pdf/EPET-067-projetos-computacionais-train-sep-glp-brayton-cycle.pdf){target="_blank"})
+:::
+
+## Conexões na disciplina
+
+- **Aula 06 — Comportamento de Fases e Cálculo Flash**: [📋 Página da Aula](06-phase-diagram-flash-calcs.qmd) · [📖 Manuscrito](06-phase-diagram-flash-calcs/index.html) · [🎞️ Slides](../slides/06-phase-diagram-flash-calcs.qmd)
+- **Aula 07 — Projeto de Facilidades de Produção**: [📋 Página da Aula](07-prod-syst-calc.qmd) · [📖 Manuscrito](07-prod-syst-calc/index.html) · [🎞️ Slides](../slides/07-prod-syst-calc.qmd)
+- **Aula 09 — Exercício: Diagrama de Fases e Flash**: [📋 Página da Aula](09-exercise-phase-diagram-flash.qmd) · [📖 Manuscrito](09-exercise-phase-diagram-flash/index.html) · [🎞️ Slides](../slides/09-exercise-phase-diagram-flash.qmd)
+
+::: {.callout-tip appearance="simple"}
+⬅️ **Aula Anterior (07)**: [Projeto de Facilidades de Produção](07-prod-syst-calc.qmd) ([📖 Manuscrito](07-prod-syst-calc/index.html) · [🎞️ Slides](../slides/07-prod-syst-calc.qmd))  
+➡️ **Aula Próxima (09)**: [Exercício: Diagrama de Fases e Flash](09-exercise-phase-diagram-flash.qmd) ([📖 Manuscrito](09-exercise-phase-diagram-flash/index.html) · [🎞️ Slides](../slides/09-exercise-phase-diagram-flash.qmd))
+:::

@@ -1,0 +1,199 @@
+---
+title: "DWSIM: Comportamento de Fases e ELV"
+subtitle: "EPET-067 · Instalações de Produção Petrolíferas — Simulação de processos com DWSIM"
+author: "Prof. Jonathan da Cunha Teixeira"
+institute: "Engenharia de Petróleo · CTEC · UFAL"
+lang: pt-BR
+format:
+  revealjs:
+    theme: [simple, ../assets/css/slides.scss]
+    slide-level: 2
+    navigation-mode: linear
+    slide-number: c/t
+    scrollable: true
+    smaller: true
+    toc: false
+    html-math-method: katex
+    code-copy: true
+    chalkboard: true
+    footer: "EPET-067 · Aula 08 — DWSIM: Comportamento de Fases e ELV &nbsp;|&nbsp; [📋 Página da Aula](../lectures/08-dwsim.html) · [📖 Manuscrito](../lectures/08-dwsim/index.html) · [🎞️ Slides](index.html) · [🏠 Curso](../index.html)"
+    width: 1280
+    height: 720
+---
+
+## DWSIM: Comportamento de fases e ELV
+
+**Objetivo**: Entender, analisar e configurar um *flowsheet* no DWSIM, para analisar o comportamento de fase e como extrair estes dados e sua aplicação no processo de produção de petróleo e petroquímica
+
+### Simulador de processos
+
+::: {.small}
+
+* Simuladores de processos são usado para projeto, desenvolvimento, análise e otimização de processos técnicos, tais como: Plantas químicas, processos de separação, processos ambientais, fluxo de fluidos, etc.
+
+* Programas que descrevem processos através de **diagramas de fluxo**, onde os processos e operações unitárias são conectados através de linhas de correntes (*streams*). Estes softwares resolvem balanços de materiais e energia para encontrar o ponto (condição) operacional estável.
+
+* **Simulação de processo** é a resolução de um modelo matemático do processo (balanços de massa e energia, equilíbrio de fases e equações dos equipamentos) para prever vazões, composições, temperaturas e pressões das correntes; permite analisar e comparar condições operacionais e, combinada a otimização, buscar a condição ótima.
+
+:::
+
+## Como a simulação de processos pode me ajudar?
+
+::: {.small}
+
+* **Estudante**
+
+  * Entendimento de princípios básicos.
+  * Ter a idéia de como o processo em modelamento funciona.
+
+* **Profissionais**
+
+  * Análise dos efeitos de mudança em parâmetros da planta sem a necessidade de modificação *in loco*.
+  * Projetar novos processos e plantas.
+  * Avaliar o rendimento da planta em operação.
+  * Otimização do processo ou parte deste
+
+:::
+
+![](https://is3-ssl.mzstatic.com/image/thumb/Purple126/v4/e5/43/2e/e5432e5c-000d-cbf4-2d9e-f1f06e2d7d8d/source/512x512bb.jpg){height="380px" fig-align="center"}
+
+## DWSIM
+
+::: {.small}
+
+* Simulador de processos gratuito e em código aberto.
+* Multiplataforma (roda em ambiente Android, Linux, MacOS e Windows)
+* Características comparáveis aos programas comerciais
+* **Possibilidade de observar como os cálculos são realizados**:
+
+  * Código aberto acessível em: [DWSIM github](http://github.com/DanWBR/dwsim5)
+  * Cursos disponíveis para desenvolvedor
+
+:::
+
+## Pressão de vapor do n-C4
+
+::: {.small}
+
+Cálcular a pressão de vapor do n-Butano à 300 K. Dados tabelados: $Pc=37.96$ bar, $T_c=425.16$ K, $\omega= 0.2$, e R = 83.14 cm​³​·bar/mol/K​​
+
+*Utilizando o algoritmo EOS PR*: $p^{vap} = 2.5697$ bar (calculado com PR)
+
+![](../images/dwsim-0.png){width="500px" fig-align="center"}
+
+:::
+
+## Selecionando os componentes presentes no processo
+
+![](../images/dwsim-1.png){width="480px"} ![](../images/dwsim-2.png){width="480px"}
+
+
+## Selecionando modelo termodinâmico utilizado
+
+![](../images/dwsim-3.png){width="480px"} ![](../images/dwsim-4.png){width="480px"}
+
+## Tela principal (*flowsheet*) do DWSIM
+
+![](../images/dwsim-5.png){width="750px" fig-align="center"}
+
+
+## Inserindo uma corrente de material (*Material stream*) no *flowsheet*
+
+![](../images/dwsim-6.png){width="750px" fig-align="center"}
+
+## Configurar a corrente alterando
+
+* `Name`: FEED;
+* `Temperature`: 300 K
+* `Pressure`: 2.57 bar (<span style="color:red;">aproximadamente o obtido no exemplo cálculado pelo algoritmo</span>)
+* `Mixture Composition`: 100% de n-C4
+
+Atualizar as entradas e resolver *flowsheet*
+
+![](../images/dwsim-6.5.png){height="100px" fig-align="center"}
+
+
+## Envelope de fases
+
+Após resolver o *flowsheet*, ir em `Utilities>Phase Envelope`
+
+![](../images/dwsim-8.png){width="700px" fig-align="center"}
+
+
+## Construir a curva de $p^{vap}$
+
+::: {.small}
+
+Selecionar a corrente para realizar a análise e depois em `Build Envelope`
+
+![](../images/dwsim-n-c4.png){width="700px" fig-align="center"}
+
+:::
+
+## Estimativa de outras propriedades
+
+::: {.small}
+
+Após resolver o *flowsheet* poderemos analisar as propriedades da corrente (bastando repousar o mouse sobre a corrente) ou na aba `Results` teremos a lista completa!
+
+![](../images/dwsim-7.png){width="700px" fig-align="center"}
+
+:::
+
+## Trabalhando com o n-c4
+
+1. O estado atual do c4 é líquido. Se precisamos dele no estado vapor, que operação precisamos utilizar para o envase?
+
+  * Conceitos de estado vapor, vapor superaquecido, liquído compressível
+
+2. Em condição-padrão qual o estado do n-c4?
+
+1. Calcular a massa específica do metano nas seguintes condições: (a) 300 K, 100 bar; (b) 160 K, 20 bar
+
+
+## Equilíbrio de fases Líquido-Vapor (ELV): Cálculo flash
+
+Calcule a composição das fases líquida e vapor quando a mistura com a composição dada na Tabela 1 é submetida a um flash de 2000 psia e 100°C. Use a equação de estado de Peng-Robinson com os parâmetros de interação binária fornecidos na Tabela 2. Tabela 1: Sistema multicomponente.
+
+| Componentes | composição molar | Tc | Pc | $\omega$ |
+| ----------- | -----------------| ---| ---| ---------|
+| C1  | 0.55100 | 190.6 | 667.04911 | 0.0115 |
+| C5  | 0.11400 | 469.7 |488.78726  | 0.2515 |
+| C10 | 0.14600 | 617.7 | 305.96965 | 0.4923 |
+| C16 | 0.18900 | 723.0 | 203.09801 | 0.7174 |
+
+![](../images/flash.png){width="380px" fig-align="center"}
+
+## Tambor flash: separação de frações líquidas-gasosas
+
+![](../images/dwsim-classic-flash.png){width="900px" fig-align="center"}
+
+## Tabela de propriedades
+
+![](../images/dwsim-flash.png){width="900px" fig-align="center"}
+
+## Referências
+
+::: {.small}
+
+1. Van Ness, H. C., Abbott, M. M.,_ Smith, J. M., Swihart, M. T. - Introdução a engenharia química termodinâmica, Ed McGran Hill, 9ª ed., 2022
+1. Sandler, S. I. Engenharia Bioquímica, Química e termodinâmica. Wiley, 5ª Ed, 2020
+1. McCain, W.D. The Properties of Petroleum Fluids. Pennwell, 2nd Ed., 1990
+1. Danesh, A, PVT and Phase Behaviour of Petroleum Reservoir Fluids.Elsevier, 1998.
+1. Gas Processors Suppliers Association. “Engineering Data Book 9 th Edition. Tulsa.
+1. Poling, B.E. Prausnitz, J.M., O'Connell, J.P, The Properties of Gases and Liquids, McGraw-Hill, New York, 2000.
+
+:::
+
+## Material complementar {.unnumbered}
+
+::: {.small}
+
+- 📖 [**Notas de Aula Expandidas (Manuscript)**](../lectures/08-dwsim/index.html)
+- 📋 [**Página da Aula 08 no Portal do Curso**](../lectures/08-dwsim.qmd)
+- ⬇️ [**Baixar Apresentação em PDF**](pdf/08-dwsim.pdf){target="_blank"}
+- 📝 [**Projeto Computacional 2** — Projeto final: trem de separação, fracionamento de GLP e ciclo Brayton (AB2)](../assignments/projeto-02.qmd)
+
+⬅️ **Anterior**: [07 · Projeto de Facilidades de Produção](07-prod-syst-calc.qmd) ([📖 Manuscrito](../lectures/07-prod-syst-calc/index.html)) · ➡️ **Próxima**: [09 · Exercício: Diagrama de Fases e Flash](09-exercise-phase-diagram-flash.qmd) ([📖 Manuscrito](../lectures/09-exercise-phase-diagram-flash/index.html))
+
+:::

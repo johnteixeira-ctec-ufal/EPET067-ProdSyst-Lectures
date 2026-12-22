@@ -1,0 +1,25 @@
+---
+title: "Lista de Revisão A"
+subtitle: "Propriedades físicas dos fluidos de petróleo e gás natural (com soluções)"
+lang: pt-BR
+---
+
+**Bloco / Etapa:** `Revisão`
+
+Revisão niveladora com soluções comentadas: °API, fator Z (Dranchuk–Abou-Kassem e correção de Wichert–Aziz para CO₂/H₂S), viscosidade de gás (Lee–Gonzalez–Eakin), compressibilidade, pseudopressão m(p) e correlações black-oil (Standing, Vasquez–Beggs, Petrosky–Farshad).
+
+[📄 Baixar lista com soluções (PDF)](pdf/revisao-A.pdf){.btn .btn-primary target="_blank"}
+
+## Aulas, Manuscritos e Slides Relacionados
+
+Utilize os recursos abaixo para consultar a teoria, as notas de engenharia expandidas e os exemplos resolvidos necessários para esta atividade:
+
+| Aula | Tópico | Página da Aula | Notas de Aula (*Manuscript*) | Slides (RevealJS & PDF) |
+|:----:|:-------|:--------------:|:----------------------------:|:-----------------------:|
+| **00a** | Revisão de Ferramentas Computacionais | [📋 Página da Aula 00a](../lectures/00a-review-comp-tools.qmd) | [📖 Manuscrito 00a](../lectures/00a-review-comp-tools/index.html) | [🎞️ Slides 00a](../slides/00a-review-comp-tools.qmd) · [⬇️ PDF](../slides/pdf/00a-review-comp-tools.pdf){target="_blank"} |
+| **03** | Perfil de Produção: Cálculos | [📋 Página da Aula 03](../lectures/03-prod-profile-calcs.qmd) | [📖 Manuscrito 03](../lectures/03-prod-profile-calcs/index.html) | [🎞️ Slides 03](../slides/03-prod-profile-calcs.qmd) · [⬇️ PDF](../slides/pdf/03-prod-profile-calcs.pdf){target="_blank"} |
+| **06** | Comportamento de Fases e Cálculo Flash | [📋 Página da Aula 06](../lectures/06-phase-diagram-flash-calcs.qmd) | [📖 Manuscrito 06](../lectures/06-phase-diagram-flash-calcs/index.html) | [🎞️ Slides 06](../slides/06-phase-diagram-flash-calcs.qmd) · [⬇️ PDF](../slides/pdf/06-phase-diagram-flash-calcs.pdf){target="_blank"} |
+
+::: {.callout-note appearance="simple"}
+**Navegação rápida:** [📝 Todas as Listas e Projetos](index.qmd) · [📖 Índice de Aulas](../lectures/index.qmd) · [🎞️ Índice de Slides](../slides/index.qmd) · [🏠 Início do Curso](../index.qmd)
+:::

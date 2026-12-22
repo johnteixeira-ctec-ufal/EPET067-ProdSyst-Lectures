@@ -1,0 +1,55 @@
+---
+title: "00b · Cadeia de Valor da Indústria de Petróleo e Gás"
+subtitle: "Upstream, midstream e downstream; ciclo de vida e portões de decisão em E&P"
+lang: pt-BR
+---
+
+::: {.callout-note appearance="simple"}
+**Acesso rápido do módulo 00b:** [📖 **Notas de Aula (Manuscript)**](00b-value-chain/index.html) · [🎞️ **Slides (RevealJS)**](../slides/00b-value-chain.qmd) · [⬇️ **Slides (PDF)**](../slides/pdf/00b-value-chain.pdf){target="_blank"}
+:::
+
+## Resumo da aula
+
+Estas notas situam as instalações de produção petrolíferas na cadeia de valor de óleo e gás (*upstream*, *midstream* e *downstream*) e detalham o ciclo de vida completo de desenvolvimento de um campo: prospecção e licenciamento, exploração e avaliação probabilística de reservas, estudos de viabilidade, seleção de conceito, pré-engenharia (*Front-End Engineering Design* — FEED), execução (EPC/EPCM), operação/gerenciamento integrado e descomissionamento (P&A). Analisam-se a lógica dos portões de decisão (*Decision Gates* DG0–DG4), a evolução da incerteza de CAPEX/DRILLEX/OPEX e o papel central da engenharia de produção e garantia de escoamento em cada etapa (Stanko, 2022, Cap. 5 e Cap. 6; Jansen, 2020, Cap. 1 e §8.3).
+
+## Material didático integrado
+
+- 📖 [**Ler Notas de Aula Expandidas (Manuscript)**](00b-value-chain/index.html) — texto completo com observações de engenharia, formulações detalhadas, tabelas de síntese e perguntas de revisão.
+- 🎞️ [**Abrir Apresentação Interativa em Tela Cheia (Slides RevealJS)**](../slides/00b-value-chain.qmd)
+- ⬇️ [**Baixar Apresentação Original em PDF**](../slides/pdf/00b-value-chain.pdf){target="_blank"}
+
+### Pré-visualização dos slides (RevealJS)
+
+```{=html}
+<div class="slide-deck-container">
+  <iframe src="../slides/00b-value-chain.html" title="Slides 00b — Cadeia de Valor da Indústria de Petróleo e Gás" loading="lazy" allowfullscreen></iframe>
+</div>
+```
+
+## Estrutura das Notas de Aula (*Manuscript*)
+
+Acesse diretamente cada seção do [manuscrito expandido da Aula 00b](00b-value-chain/index.html):
+
+1. [**A cadeia produtiva e as fronteiras do sistema de produção**](00b-value-chain/index.html#sec-1) — A indústria de petróleo e gás divide-se tradicionalmente em *upstream* (exploração, desenvolvimento e produção), *midstream* (escoamento tronco, liquefação/GNL, estocagem e transporte) e *downstream* (refino, petroquímica e distribuição).
+2. [**Fases iniciais: exploração, avaliação e quantificação de incertezas**](00b-value-chain/index.html#sec-2) — Projetos de E&P mobilizam bilhões de dólares sob forte incerteza geológica e de mercado.
+3. [**Seleção de conceito, pré-engenharia (FEED) e execução**](00b-value-chain/index.html#sec-3) — Entre os portões DG2 e DG3 definem-se a arquitetura de poços, o arranjo submarino ou terrestre, a unidade de produção, a estratégia de garantia de escoamento e a capacidade nominal de processamento primário.
+4. [**Operação, otimização contínua e descomissionamento**](00b-value-chain/index.html#sec-4) — Iniciada a produção (*First Oil / First Gas*), o foco desloca-se do projeto conceitual para a vigilância (*surveillance*), alocação de vazões, remoção de gargalos (*debottlenecking*), gerenciamento de água/gás/integridade e, ao atingir o limite econômico, o tamponamento permanente de poços (P&A) e descomissionamento ambientalmente seguro das instalações.
+5. [**Síntese de Engenharia e Integração Sistêmica**](00b-value-chain/index.html#sec-sintese) — Quadros comparativos, critérios de validade e visão integrada do sistema.
+6. [**Perguntas de Revisão & Referências**](00b-value-chain/index.html#sec-revisao) — 6 questões conceituais/aplicadas e bibliografia comentada.
+
+## Listas de exercícios e projetos associados (*Homework*)
+
+::: {.callout-important}
+## Atividades práticas relacionadas à Aula 00b
+*Sem lista obrigatória específica associada diretamente a esta aula introdutória.*
+:::
+
+## Conexões na disciplina
+
+- **Aula 01 — Layout e Componentes do Sistema de Produção**: [📋 Página da Aula](01-prod-syst-layout.qmd) · [📖 Manuscrito](01-prod-syst-layout/index.html) · [🎞️ Slides](../slides/01-prod-syst-layout.qmd)
+- **Aula 02 — Perfil de Produção**: [📋 Página da Aula](02-prod-profile.qmd) · [📖 Manuscrito](02-prod-profile/index.html) · [🎞️ Slides](../slides/02-prod-profile.qmd)
+
+::: {.callout-tip appearance="simple"}
+⬅️ **Aula Anterior (00a)**: [Revisão de Ferramentas Computacionais](00a-review-comp-tools.qmd) ([📖 Manuscrito](00a-review-comp-tools/index.html) · [🎞️ Slides](../slides/00a-review-comp-tools.qmd))  
+➡️ **Aula Próxima (01)**: [Layout e Componentes do Sistema de Produção](01-prod-syst-layout.qmd) ([📖 Manuscrito](01-prod-syst-layout/index.html) · [🎞️ Slides](../slides/01-prod-syst-layout.qmd))
+:::

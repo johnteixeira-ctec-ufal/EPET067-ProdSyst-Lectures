@@ -1,0 +1,142 @@
+---
+title: "EPET-067 — Instalações de Produção Petrolíferas"
+page-navigation: true
+lang: pt-BR
+tags: [UFAL, Sistemas de produção, Análise nodal, Facilidades de produção, Processamento primário, Flash]
+---
+
+**Professor:** Jonathan C. Teixeira · [jonathan.teixeira@ctec.ufal.br](mailto:jonathan.teixeira@ctec.ufal.br)
+
+**Local:** [Prédio do CTEC](https://ctec.ufal.br/) — 1° andar do bloco B
+
+## 1. Ementa
+
+- Sistemas de produção de petróleo: terrestres e no mar.
+- Transporte e distribuição de gás.
+- Linhas de fluxo e manifolds.
+- Facilidades de produção: trêm de separação, energia elétrica, sistemas hidráulicos, tratamento de água.
+
+::: {.callout-note}
+## Conhecimentos necessários
+
+- Principais propriedades dos fluidos (curvas e correlações PVTs, tipos de reservatório, termodinâmica do petróleo).
+- Estimativas de óleo *in place* inicial e ao longo da vida do reservatório por balanço de materiais (MBAL) e análise de curvas de declínio.
+- Noção básica do layout da cadeia de produção de óleo e gás (O&G) e de suas estruturas de produção.
+:::
+
+
+## 2. Objetivos
+
+No final do curso o estudante deverá ser capaz de:
+
+- realizar cálculos comuns na engenharia de produção;
+- compreender os fundamentos da engenharia de produção de petróleo;
+- descrever os principais componentes do sistema de produção e explicar suas funcionalidades;
+- entender fatores, indicadores e fases que envolvem o planejamento e a operação de campos de óleo e gás.
+
+## 3. Bibliografia
+
+1. Jahn, F.; Cook, M.; Graham, M. *Introdução à exploração e produção de hidrocarbonetos*. Elsevier, 2ª ed., 2012.
+1. Bai, Y.; Bai, Q. *Sistemas marítimos de produção de petróleo*. Elsevier, 2012.
+1. Golan, M.; Whitson, C. H. *Well Performance*. 2nd ed., Prentice Hall, 1991.
+1. Guo, B.; Liu, X.; Tan, X. *Petroleum Production Engineering*. 2nd ed., Elsevier, 2017.
+1. Jansen, J.-D. *Nodal Analysis of Oil and Gas Production Systems*. SPE Textbook Series, Vol. 20, Society of Petroleum Engineers, 2020.
+1. Stanko, M. *Petroleum Production Systems — Compendium* (TPG4230 / TPG4245). Norwegian University of Science and Technology (NTNU), Trondheim, 2022.
+
+## 4. Observações e informações importantes
+
+### Avise-me sempre que possível
+
+- Sempre que houver algum problema ou encontrar algum erro no material.
+- Existe alguma informação ou lacuna faltando? 
+- Precisará sair mais cedo da aula?
+- Dúvidas sobre qualquer informação passada ou sobre alguma resolução das questões.
+
+## 4.1. Método de Avaliação da Disciplina
+Média aritmética das Avs (Avaliações/provas/projetos)
+
+Nota final (NF) será a **média aritmética**:
+
+$$NF = \frac{AB_1 + AB_2}{2}=
+	\begin{cases}\ge 7 &\text{Aprovado,}\\
+            	 < 5 &\text{Reprovado,}\\
+            	 5 \le NF < 7 &\text{Prova final}
+	\end{cases}$$
+
+
+### 4.1.1 Avaliação final
+
+Se o aluno que obtiver Nota Final (NF),  $5,00\le NF< 7,00$, terá direito a prestar a Prova Final (PF).
+
+Será considerado aprovado, após a realização da Prova Final (PF), em cada disciplina, o aluno que alcançar média final igual ou superior a 5,5 (cinco inteiros e cinco décimos)
+
+$$PF \ge \frac{5{,}5 - 0{,}6\times NF}{0{,}4}$$
+
+O conteúdo da PF é **todo** o assunto lecionado. A segunda chamada exige comprovação de impedimento legal ou doença, requerida ao Departamento em até **48 h** após a Prova Final, e ocorre em até **5 dias** após a PF da primeira chamada.
+
+## 4.2. Tarefas/Listas de exercícios/projetos
+
+**Escrita profissional**
+
+- Memoriais/documentações enviados devem ser breves, concisos e claros.
+- Como se diz: "Uma imagem vale mais que 1000 palavras", então use imagens/figuras para expressar eficientemente e de forma criativa.
+- Utilizar [este modelo](https://github.com/johnteixeira-ctec-ufal/EPET060-ER2-lectures/blob/main/memorial-calc-example.pdf), caso necessite da versão LaTeX solicite-me, ou Jupyter Notebooks.
+
+**Jupyter Notebooks**
+
+- Conciso e claro
+- Misture figuras e textos de forma que eles se complementem (sempre citar, e.g. Conforme Fig.1 blablabla...)
+
+
+**Atrasos no envio das tarefas serão aceitos apenas por motivos de força maior (Doença comprovada por atestados, intempéries, emergências familiares, entrevistas, congressos etc.), caso contrário sofrerão penalizações, máx. 3 dias, após isso, será atribuida a tarefa nota ZERO.**
+
+## 4.3. Integridade acadêmica
+
+- Colaboração na forma de troca de ideias/consultiva uns com os outros é salutar, porém os trabalhos deverão ser, preferivelmente, **INDIVIDUAIS**;
+- Consultas na web sobre: comandos, plotagens e resolução dos exercícios são permitidos, contanto que façam a devida referência, pois há muitos códigos disponíveis on-line!
+- Evite plágios.
+- Indícios de termos que não abordados em sala ou de caráter avançado para a disciplina será considerado como uso abusivo de AI e penalizado, portanto, use com moderação!
+
+## 4.4. Durante as aulas
+
+**Será exigido conduta profissional**
+
+- Celulares no modo silencioso e fora da vista... precisa atender, não há problemas em sair da sala.
+- Discentes deverão, **OBRIGATORIAMENTE**, assistir aulas e fazer provocações pertinentes ao conteúdo da aula, *quem não quer participar/assistir... assine a ata e saia da sala de aula, pois é um ambiente de aprendizado e trocas de conhecimento.*
+- Proibido comentários desrespeitosos.
+- **Chegou atrasado**: entre **mudo** e **desloque-se pelos fundos da sala** de aula.
+- **Alimentos** No Bira!
+
+## 4.5 Programas de simulação de processos utilizados no curso
+
+DWSIM / HYSYS / AvevaPro.
+
+## 5. Requisitos mínimos para aprovação
+
+- Compreensão das estruturas do *upstream* e da mecânica básica do sistema de produção;
+- noções básicas da análise nodal;
+- fundamentos de compressores, bombas e processos de separação;
+- dedicação.
+
+## 6. Revisão das propriedades físicas e fatores de produtividade
+
+É preciso conhecer os prós e contras das correlações de propriedades do petróleo e do gás, bem com o passo-a-passo dos cálculos; entender os limites de aplicação dos modelos de IPR (*Inflow Performance Relationship*), TPR (*Tubing Performance Relationship*), CPR (*Choke Performance Relationship*) seus fundamentos e formulações.
+
+| Fluido | Propriedades | Correlações |
+|---|---|---|
+| Petróleo | °API, densidade, massa específica | Whitson-Torp, Alani-Kennedy, Daubert-Danner, Vasquez-Beggs, Petrosky-Farshad, Peng-Robinson, Ahmed |
+| | Fator volume de formação, razão de solubilidade | Whitson-Torp, Vasquez-Beggs, Glaso, Marhoun, Petrosky-Farshad, Kartoatmodjo-Schmidt, De Ghetto |
+| | Pressão de bolha | Vasquez-Beggs, Glaso, Marhoun, Petrosky-Farshad, Lasater, Alani-Kennedy, Kartoatmodjo-Schmidt |
+| | Viscosidade | Beggs-Robinson, Glaso, Beal, Chew-Connally, Vasquez-Beggs, Quiñones-Cisneros, Lohrenz-Bray-Clark |
+| Gás | Fator de compressibilidade | Dranchuk-Abou-Kassem, Hall-Yarborough, Dranchuk-Purvis-Robinson, Brill-Beggs, Lee-Kesler, AGA-9, Wichert-Aziz, Carr-Kobayashi-Burrows |
+| | Viscosidade | Lee-Gonzalez-Eakin, Carr-Kobayashi-Burrows, Dempsey, Dean-Stiel, Lucas |
+
+| Modelo | Descrição |
+|---|---|
+| IPR | Linear (óleo e gás subsaturados); *backpressure* (gás); Vogel e Fetkovich (óleo saturado); modelo composto |
+| TPR | Monofásico incompressível isotérmico; monofásico compressível isotérmico (pressão média); perda de carga completa e regimes (Beggs-Brill); multifásico (Hagedorn-Brown) |
+
+### Material complementar {.unnumbered}
+
+- 📄 [Lista de Revisão A — Propriedades dos fluidos (gás natural e petróleo), com soluções](../assignments/revisao-a.qmd) ([PDF direto](../assignments/pdf/revisao-A.pdf){target="_blank"})
+- 📄 [Lista de Revisão B — IPR, TPR, CPR, FPR e PPR, com soluções](../assignments/revisao-b.qmd) ([PDF direto](../assignments/pdf/revisao-B.pdf){target="_blank"})

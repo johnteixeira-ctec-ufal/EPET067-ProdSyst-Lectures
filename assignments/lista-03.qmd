@@ -1,0 +1,23 @@
+---
+title: "Lista 03"
+subtitle: "Fluxogramas de processo: Tabuleiro do Martins, FPSO P-50, adoçamento e P&ID (AB2)"
+lang: pt-BR
+---
+
+**Bloco / Etapa:** `AB2`
+
+Elaboração e interpretação de diagramas de blocos (BFD), fluxogramas de processo (PFD) de adoçamento e processamento de gás, sistema de gas-lift em FPSO e identificação de malhas em P&ID.
+
+[📄 Baixar enunciado (PDF)](pdf/hw3.pdf){.btn .btn-primary target="_blank"}
+
+## Aulas, Manuscritos e Slides Relacionados
+
+Utilize os recursos abaixo para consultar a teoria, as notas de engenharia expandidas e os exemplos resolvidos necessários para esta atividade:
+
+| Aula | Tópico | Página da Aula | Notas de Aula (*Manuscript*) | Slides (RevealJS & PDF) |
+|:----:|:-------|:--------------:|:----------------------------:|:-----------------------:|
+| **05** | Fluxogramas de Processo | [📋 Página da Aula 05](../lectures/05-flow-diagram-system.qmd) | [📖 Manuscrito 05](../lectures/05-flow-diagram-system/index.html) | [🎞️ Slides 05](../slides/05-flow-diagram-system.qmd) · [⬇️ PDF](../slides/pdf/05-flow-diagram-system.pdf){target="_blank"} |
+
+::: {.callout-note appearance="simple"}
+**Navegação rápida:** [📝 Todas as Listas e Projetos](index.qmd) · [📖 Índice de Aulas](../lectures/index.qmd) · [🎞️ Índice de Slides](../slides/index.qmd) · [🏠 Início do Curso](../index.qmd)
+:::

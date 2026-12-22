@@ -1,0 +1,60 @@
+---
+title: "04 · Análise Nodal do Sistema de Produção"
+subtitle: "Energia disponível vs. requerida, estabilidade, chokes e redes de produção"
+lang: pt-BR
+---
+
+::: {.callout-note appearance="simple"}
+**Acesso rápido do módulo 04:** [📖 **Notas de Aula (Manuscript)**](04-nodal-analysis/index.html) · [🎞️ **Slides (RevealJS)**](../slides/04-nodal-analysis.qmd) · [⬇️ **Slides (PDF)**](../slides/pdf/04-nodal-analysis.pdf){target="_blank"} · [📝 Lista 02](../assignments/lista-02.qmd) · [📝 Projeto Computacional 1](../assignments/projeto-01.qmd) · [📄 Lista de Revisão B](../assignments/revisao-b.qmd)
+:::
+
+## Resumo da aula
+
+Estas notas desenvolvem a análise nodal completa do sistema de produção de óleo e gás (introduzida por Gilbert, 1954, e sistematizada por Brown, Golan & Whitson, Jansen e Stanko): decomposição entre pressão disponível (*inflow/upstream*) e pressão requerida (*outflow/downstream*) em qualquer nó de solução, critério dinâmico de estabilidade do ponto de operação, modelagem física e empírica de válvulas *choke* (escoamento crítico/sônico vs. subcrítico, efeito Joule–Thomson, hidratos e erosão), fechamento de graus de liberdade do sistema completo, estratégias de extensão de *plateau* com análise de migração de gargalo e resolução do equilíbrio hidráulico em redes de produção com múltiplos poços acoplados (Jansen, 2020, Cap. 1, 5 e 8; Stanko, 2022, Cap. 2, 3 e Apêndice B; Guo, Liu & Tan, 2017, Cap. 5 e 6).
+
+## Material didático integrado
+
+- 📖 [**Ler Notas de Aula Expandidas (Manuscript)**](04-nodal-analysis/index.html) — texto completo com observações de engenharia, formulações detalhadas, tabelas de síntese e perguntas de revisão.
+- 🎞️ [**Abrir Apresentação Interativa em Tela Cheia (Slides RevealJS)**](../slides/04-nodal-analysis.qmd)
+- ⬇️ [**Baixar Apresentação Original em PDF**](../slides/pdf/04-nodal-analysis.pdf){target="_blank"}
+
+### Pré-visualização dos slides (RevealJS)
+
+```{=html}
+<div class="slide-deck-container">
+  <iframe src="../slides/04-nodal-analysis.html" title="Slides 04 — Análise Nodal do Sistema de Produção" loading="lazy" allowfullscreen></iframe>
+</div>
+```
+
+## Estrutura das Notas de Aula (*Manuscript*)
+
+Acesse diretamente cada seção do [manuscrito expandido da Aula 04](04-nodal-analysis/index.html):
+
+1. [**Princípios da análise nodal: energia disponível e requerida**](04-nodal-analysis/index.html#sec-1) — A análise nodal divide o sistema integrado de produção em um **nó de solução** arbitrário, separando os elementos a montante (que determinam a pressão disponível a partir de $p_R$) dos elementos a jusante (que determinam a pressão requerida a partir de $p_{sep}$).
+2. [**Evolução temporal da análise nodal e controle do *plateau***](04-nodal-analysis/index.html#sec-2) — Com o avanço da produção acumulada, o abatimento de $p_R$ (e eventuais mudanças em BSW, RGO e *skin*) desloca a curva de energia disponível para baixo, exigindo reajuste progressivo de elementos controláveis (*choke*, frequência de BCS/ESP, vazão de *gas-lift* ou pressão de sucção de compressores) para sustentar o *plateau*.
+3. [**Válvulas *choke*: física, regimes crítico/subcrítico, mapas e integridade**](04-nodal-analysis/index.html#sec-3) — O *choke* é o principal atuador de controle de superfície ou submarino do sistema de produção: ele regula a vazão do poço durante o *plateau*, protege a formação contra *drawdown* excessivo (areia e cones) e, quando operado em regime crítico (sônico), isola hidraulicamente o poço de flutuações de pressão na malha coletora (Jansen, 2020, Cap.
+4. [**Fechamento matemático e exercício computacional do sistema completo**](04-nodal-analysis/index.html#sec-4) — O acoplamento simultâneo de MBAL + IPR + TPR + *Choke* + FPR fecha os graus de liberdade do campo a cada passo de tempo, permitindo responder se um número fixo de poços consegue sustentar o *plateau* contratual.
+5. [**Extensão de *plateau*, migração de gargalos e redes de produção**](04-nodal-analysis/index.html#sec-5) — Em campos reais, múltiplos poços convergem para *manifolds* e troncos comuns, formando redes hidráulicas fortemente acopladas onde intervenções em um poço ou equipamento alteram a contrapressão e a alocação ótima de todos os demais (Stanko, 2022, §2.4 e Cap.
+6. [**Síntese de Engenharia e Integração Sistêmica**](04-nodal-analysis/index.html#sec-sintese) — Quadros comparativos, critérios de validade e visão integrada do sistema.
+7. [**Perguntas de Revisão & Referências**](04-nodal-analysis/index.html#sec-revisao) — 6 questões conceituais/aplicadas e bibliografia comentada.
+
+## Listas de exercícios e projetos associados (*Homework*)
+
+::: {.callout-important}
+## Atividades práticas relacionadas à Aula 04
+- [📝 **Lista 02** — IPR, perda de carga, chokes, linhas de fluxo e perfil de produção (AB1)](../assignments/lista-02.qmd) ([📄 PDF](../assignments/pdf/hw2.pdf){target="_blank"})
+- [📝 **Projeto Computacional 1** — Previsão do perfil de produção e extensão de platô de campos de gás offshore (AB1)](../assignments/projeto-01.qmd) ([📄 PDF](../assignments/pdf/projeto-01.pdf){target="_blank"})
+- [📄 **Lista de Revisão B** — Relações de desempenho IPR, TPR, CPR, FPR e PPR (com soluções)](../assignments/revisao-b.qmd) ([📄 PDF com soluções](../assignments/pdf/revisao-B.pdf){target="_blank"})
+:::
+
+## Conexões na disciplina
+
+- **Aula 01 — Layout e Componentes do Sistema de Produção**: [📋 Página da Aula](01-prod-syst-layout.qmd) · [📖 Manuscrito](01-prod-syst-layout/index.html) · [🎞️ Slides](../slides/01-prod-syst-layout.qmd)
+- **Aula 02 — Perfil de Produção**: [📋 Página da Aula](02-prod-profile.qmd) · [📖 Manuscrito](02-prod-profile/index.html) · [🎞️ Slides](../slides/02-prod-profile.qmd)
+- **Aula 03 — Perfil de Produção: Cálculos**: [📋 Página da Aula](03-prod-profile-calcs.qmd) · [📖 Manuscrito](03-prod-profile-calcs/index.html) · [🎞️ Slides](../slides/03-prod-profile-calcs.qmd)
+- **Aula 09 — Exercício: Diagrama de Fases e Flash**: [📋 Página da Aula](09-exercise-phase-diagram-flash.qmd) · [📖 Manuscrito](09-exercise-phase-diagram-flash/index.html) · [🎞️ Slides](../slides/09-exercise-phase-diagram-flash.qmd)
+
+::: {.callout-tip appearance="simple"}
+⬅️ **Aula Anterior (03)**: [Perfil de Produção: Cálculos](03-prod-profile-calcs.qmd) ([📖 Manuscrito](03-prod-profile-calcs/index.html) · [🎞️ Slides](../slides/03-prod-profile-calcs.qmd))  
+➡️ **Aula Próxima (05)**: [Fluxogramas de Processo](05-flow-diagram-system.qmd) ([📖 Manuscrito](05-flow-diagram-system/index.html) · [🎞️ Slides](../slides/05-flow-diagram-system.qmd))
+:::

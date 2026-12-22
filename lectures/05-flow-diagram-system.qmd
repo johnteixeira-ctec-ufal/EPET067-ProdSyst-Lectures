@@ -1,0 +1,54 @@
+---
+title: "05 · Fluxogramas de Processo"
+subtitle: "BFD, PFD e P&ID, simbologia ISA 5.1, malhas de controle e segurança do processamento primário"
+lang: pt-BR
+---
+
+::: {.callout-note appearance="simple"}
+**Acesso rápido do módulo 05:** [📖 **Notas de Aula (Manuscript)**](05-flow-diagram-system/index.html) · [🎞️ **Slides (RevealJS)**](../slides/05-flow-diagram-system.qmd) · [⬇️ **Slides (PDF)**](../slides/pdf/05-flow-diagram-system.pdf){target="_blank"} · [📝 Lista 03](../assignments/lista-03.qmd)
+:::
+
+## Resumo da aula
+
+Estas notas estudam a documentação gráfica de engenharia de processos aplicada às facilidades de produção primária de óleo, gás natural e água produzida: Diagrama de Blocos (BFD), Fluxograma de Processo (PFD) e Diagrama de Tubulação e Instrumentação (P&ID / MFD), padronização de nomenclatura de equipamentos e malhas de instrumentação (norma ANSI/ISA-5.1), simbologia de válvulas manuais, auto-operadas e de controle, filosofia de falha segura (*fail-open* / *fail-closed*) e camadas de segurança de processo e *shutdown* (API RP 14C) (Stanko, 2022, Apêndice E e Cap. 6; Guo, Liu & Tan, 2017, §1.5, Cap. 10 e Cap. 11).
+
+## Material didático integrado
+
+- 📖 [**Ler Notas de Aula Expandidas (Manuscript)**](05-flow-diagram-system/index.html) — texto completo com observações de engenharia, formulações detalhadas, tabelas de síntese e perguntas de revisão.
+- 🎞️ [**Abrir Apresentação Interativa em Tela Cheia (Slides RevealJS)**](../slides/05-flow-diagram-system.qmd)
+- ⬇️ [**Baixar Apresentação Original em PDF**](../slides/pdf/05-flow-diagram-system.pdf){target="_blank"}
+
+### Pré-visualização dos slides (RevealJS)
+
+```{=html}
+<div class="slide-deck-container">
+  <iframe src="../slides/05-flow-diagram-system.html" title="Slides 05 — Fluxogramas de Processo" loading="lazy" allowfullscreen></iframe>
+</div>
+```
+
+## Estrutura das Notas de Aula (*Manuscript*)
+
+Acesse diretamente cada seção do [manuscrito expandido da Aula 05](05-flow-diagram-system/index.html):
+
+1. [**Hierarquia de fluxogramas de engenharia: do BFD ao P&ID**](05-flow-diagram-system/index.html#sec-1) — Projetar, construir, comissionar e operar com segurança uma estação coletora terrestre ou o *topside* de um FPSO exige representações gráficas progressivamente detalhadas: o **BFD** comunica a arquitetura funcional macro; o **PFD** documenta a termodinâmica e os balanços de massa e energia; e o **P&ID** materializa a mecânica, as tubulações, as malhas de controle e os sistemas instrumentados de segurança.
+2. [**Nomenclatura padronizada e simbologia de equipamentos, válvulas e instrumentos (ISA 5.1)**](05-flow-diagram-system/index.html#sec-2) — Em empreendimentos multidisciplinares (processo, tubulação, instrumentação, automação, segurança e operação), o uso rigoroso de normas internacionais — como **ANSI/ISA-5.1** para instrumentação e **API RP 14C** para segurança de plataformas de produção — elimina ambiguidades que poderiam causar acidentes graves.
+3. [**Exemplos comentados e exercícios de leitura e elaboração de P&ID**](05-flow-diagram-system/index.html#sec-3) — Leitura estruturada de tags, identificação da localização física dos instrumentos (campo vs.
+4. [**Síntese de Engenharia e Integração Sistêmica**](05-flow-diagram-system/index.html#sec-sintese) — Quadros comparativos, critérios de validade e visão integrada do sistema.
+5. [**Perguntas de Revisão & Referências**](05-flow-diagram-system/index.html#sec-revisao) — 6 questões conceituais/aplicadas e bibliografia comentada.
+
+## Listas de exercícios e projetos associados (*Homework*)
+
+::: {.callout-important}
+## Atividades práticas relacionadas à Aula 05
+- [📝 **Lista 03** — Fluxogramas de processo: Tabuleiro do Martins, FPSO P-50, adoçamento e P&ID (AB2)](../assignments/lista-03.qmd) ([📄 PDF](../assignments/pdf/hw3.pdf){target="_blank"})
+:::
+
+## Conexões na disciplina
+
+- **Aula 01 — Layout e Componentes do Sistema de Produção**: [📋 Página da Aula](01-prod-syst-layout.qmd) · [📖 Manuscrito](01-prod-syst-layout/index.html) · [🎞️ Slides](../slides/01-prod-syst-layout.qmd)
+- **Aula 07 — Projeto de Facilidades de Produção**: [📋 Página da Aula](07-prod-syst-calc.qmd) · [📖 Manuscrito](07-prod-syst-calc/index.html) · [🎞️ Slides](../slides/07-prod-syst-calc.qmd)
+
+::: {.callout-tip appearance="simple"}
+⬅️ **Aula Anterior (04)**: [Análise Nodal do Sistema de Produção](04-nodal-analysis.qmd) ([📖 Manuscrito](04-nodal-analysis/index.html) · [🎞️ Slides](../slides/04-nodal-analysis.qmd))  
+➡️ **Aula Próxima (06)**: [Comportamento de Fases e Cálculo Flash](06-phase-diagram-flash-calcs.qmd) ([📖 Manuscrito](06-phase-diagram-flash-calcs/index.html) · [🎞️ Slides](../slides/06-phase-diagram-flash-calcs.qmd))
+:::

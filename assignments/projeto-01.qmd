@@ -1,0 +1,25 @@
+---
+title: "Projeto Computacional 1"
+subtitle: "Previsão do perfil de produção e extensão de platô de campos de gás offshore (AB1)"
+lang: pt-BR
+---
+
+**Bloco / Etapa:** `AB1`
+
+Modelagem integrada reservatório–poço–linha (MBAL + IPR + TPR + Choke + FPR) para avaliar a viabilidade técnica de um platô de 20 anos (3 vs. 6 poços em templates submarinos) e prever o declínio pós-platô até a vazão econômica limite.
+
+[📄 Baixar enunciado (PDF)](pdf/projeto-01.pdf){.btn .btn-primary target="_blank"}
+
+## Aulas, Manuscritos e Slides Relacionados
+
+Utilize os recursos abaixo para consultar a teoria, as notas de engenharia expandidas e os exemplos resolvidos necessários para esta atividade:
+
+| Aula | Tópico | Página da Aula | Notas de Aula (*Manuscript*) | Slides (RevealJS & PDF) |
+|:----:|:-------|:--------------:|:----------------------------:|:-----------------------:|
+| **02** | Perfil de Produção | [📋 Página da Aula 02](../lectures/02-prod-profile.qmd) | [📖 Manuscrito 02](../lectures/02-prod-profile/index.html) | [🎞️ Slides 02](../slides/02-prod-profile.qmd) · [⬇️ PDF](../slides/pdf/02-prod-profile.pdf){target="_blank"} |
+| **03** | Perfil de Produção: Cálculos | [📋 Página da Aula 03](../lectures/03-prod-profile-calcs.qmd) | [📖 Manuscrito 03](../lectures/03-prod-profile-calcs/index.html) | [🎞️ Slides 03](../slides/03-prod-profile-calcs.qmd) · [⬇️ PDF](../slides/pdf/03-prod-profile-calcs.pdf){target="_blank"} |
+| **04** | Análise Nodal do Sistema de Produção | [📋 Página da Aula 04](../lectures/04-nodal-analysis.qmd) | [📖 Manuscrito 04](../lectures/04-nodal-analysis/index.html) | [🎞️ Slides 04](../slides/04-nodal-analysis.qmd) · [⬇️ PDF](../slides/pdf/04-nodal-analysis.pdf){target="_blank"} |
+
+::: {.callout-note appearance="simple"}
+**Navegação rápida:** [📝 Todas as Listas e Projetos](index.qmd) · [📖 Índice de Aulas](../lectures/index.qmd) · [🎞️ Índice de Slides](../slides/index.qmd) · [🏠 Início do Curso](../index.qmd)
+:::

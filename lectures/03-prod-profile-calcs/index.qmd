@@ -1,0 +1,650 @@
+---
+title: "Perfil de Produção: Cálculos"
+subtitle: "EPET-067 Instalações de Produção Petrolíferas — Notas de Aula 03"
+author:
+  - name: Jonathan da Cunha Teixeira
+    affiliation: Universidade Federal de Alagoas (UFAL), Centro de Tecnologia (CTEC), Curso de Engenharia de Petróleo
+    email: jonathan.teixeira@ctec.ufal.br
+abstract: |
+  Estas notas desenvolvem a formulação matemática e algorítmica para previsão quantitativa do perfil de produção acoplando modelos de reservatório de ordem reduzida (balanço de materiais — MBAL), relações de influxo (IPR para óleo subsaturado, saturado/composto e gás seco em regimes transiente, estacionário e pseudopermanente), desempenho hidráulico da coluna (TPR monofásica, emulsões óleo-água e escoamento multifásico com *slip* e *holdup*) e linhas de fluxo (FPR). Deduz-se a curva de potencial de produção $q_{fpp}(G_p)$ e sua solução analítica para duração do *plateau* e declínio exponencial pós-*plateau*, ilustrada por exercício computacional passo a passo (Stanko, 2022, Cap. 1, Cap. 2, Apêndices A e D; Jansen, 2020, Cap. 3, 4 e 6; Guo, Liu & Tan, 2017, Cap. 3, 4, 7 e 12).
+keywords: [modelo integrado, IAM, MBAL, IPR, TPR, FPR, escoamento multifásico, holdup, potencial de produção, duração do plateau]
+lang: pt-BR
+other-links:
+  - text: "Página da Aula 03"
+    href: "../03-prod-profile-calcs.html"
+    icon: "journal-text"
+  - text: "Slides RevealJS (03)"
+    href: "../../slides/03-prod-profile-calcs.html"
+    icon: "easel"
+  - text: "Slides em PDF (03)"
+    href: "../../slides/pdf/03-prod-profile-calcs.pdf"
+    icon: "file-earmark-pdf"
+  - text: "Lista 02 (AB1)"
+    href: "../../assignments/lista-02.html"
+    icon: "pencil-square"
+  - text: "Projeto Computacional 1 (AB1)"
+    href: "../../assignments/projeto-01.html"
+    icon: "pencil-square"
+  - text: "Lista de Revisão A"
+    href: "../../assignments/revisao-a.html"
+    icon: "check2-square"
+  - text: "Lista de Revisão B"
+    href: "../../assignments/revisao-b.html"
+    icon: "check2-square"
+  - text: "Índice de Aulas (Lectures)"
+    href: "../index.html"
+    icon: "collection"
+  - text: "Início do Curso"
+    href: "../../index.html"
+    icon: "house"
+---
+
+::: {.callout-note appearance="simple"}
+**Navegação na disciplina:** [🏠 Início do Curso](../../index.html) · [📖 Índice de Aulas](../index.html) · [📋 Página da Aula 03](../03-prod-profile-calcs.html) · [🎞️ Slides (RevealJS)](../../slides/03-prod-profile-calcs.html) · [⬇️ Slides (PDF)](../../slides/pdf/03-prod-profile-calcs.pdf) · [📝 Lista 01](../../assignments/lista-01.html) · [📝 Projeto Computacional 1](../../assignments/projeto-01.html) · [📄 Lista de Revisão A](../../assignments/revisao-a.html) · [📄 Lista de Revisão B](../../assignments/revisao-b.html)
+:::
+
+::: {.callout-tip title="Como estudar com estas notas expandidas"}
+Este manuscrito reorganiza integralmente os slides da **Aula 03** em texto corrido e os aprofunda com blocos adicionais de engenharia (**Fundamentação teórica**, **Nota de engenharia**, **Observação** e **Atenção / Armadilha**), além de uma **Síntese de Engenharia e Integração Sistêmica** baseada nos livros-texto de **Guo, Liu & Tan (2017)**, **Stanko (2022)** e **Jansen (2020)**. Utilize os links acima (ou na barra lateral direita) para alternar entre o manuscrito, os slides interativos RevealJS, a página da aula e as listas/projetos associados.
+:::
+
+# Modelagem integrada do ativo (IAM / IPM) e representação do sistema {#sec-1}
+
+Prever o desempenho de um campo exige acoplar a dinâmica lenta de depleção de massa/energia do reservatório (escala de meses a anos) com o equilíbrio termo-hidráulico rápido dos poços, linhas de coleta e facilidades de superfície (escala de segundos a horas, tratada como sucessão de estados quase-estacionários a cada passo de tempo).
+
+## Sistema de produção
+
+![Sistema de produção (Guo, Liu & Tan, 2017)](img/prod-sys.png){fig-align="center" width="70%"}
+
+## Representação do sistema de produção
+
+* Vazão de óleo/gás é uma função das perdas de cargas que ocorrem desde a subsuperfície até o separador
+
+$$p_R - p_{sep} = \Delta p_{draw} + \Delta p_{tubo} + \Delta p_{choke} + \Delta p_{pipeline}$$
+
+![Representação do sistema de produção](img/prod-sys.png){fig-align="center" width="70%"}
+## Desenvolvimento perfil de produção (*Field Performance*)
+
+O *workflow* utilizado pelas companhias de O&G para computar o perfil de produção (A ou B) realista é a retro-alimentação entre:
+
+* Engenharia de reservatórios
+  * simular modelo 3D sob os controles de $q_{target}(t)\ ou\ p_{wf-mín}(t)\Rightarrow \bar{p}_R$
+
+* Engenharia de produção e facilidades
+  * simular a produção (sim. processo sob condição SS) para cada instante de tempo se $q_{FEED}(t)$ e $p_{wf}(t)$ são viáveis operacionalmente.
+
+
+![Representação do sistema de produção](img/OilReservoir.png){fig-align="center" width="70%"}
+
+## Desenvolvimento da produção: IAM
+
+O *workflow* IAM (*integrated asset management*) utiliza o acoplamento entre simulador de reservatório + poços + pipeline + facilidades de produção
+
+![Desenvolvimento da produção: IAM](img/IAM.png){fig-align="center" width="70%"}
+
+## Conceito do IAM
+
+![Conceito do IAM](img/IAM.png){fig-align="center" width="70%"}
+
+
+* Acoplamento sistema de reservatórios e poço: MBAL + IPR.
+
+* Acoplamento sistema de reservatórios, poço e rede produção (*flowline, pipeline,* e *manifolds*): MBAL + IPR + TPR (WFR).
+
+* Modelo representativo:
+
+$$q \propto ({\color{red}p_R} - {\color{blue}p_{sep}}) = \Delta p_{draw} + \Delta p_{tubo} + \Delta p_{choke} + \Delta p_{pipeline}$$
+
+::: {.callout-note title="Fundamentação teórica: Hierarquia de modelos e o que o modelo tanque (MBAL 0D) captura vs. negligencia"}
+Na hierarquia da modelagem integrada de produção (IPM/IAM), deve-se sempre escolher o modelo mais simples capaz de responder à decisão de engenharia:
+
+- **O que o modelo tanque (MBAL 0D) captura**: conservação rigorosa de massa global, compressibilidade efetiva de rocha e fluidos, expansão de gás/capa de gás e pressão média termodinâmica $\bar{p}_R(N_p, G_p)$ — excelente para estudos de viabilidade (DG1/DG2), campos de gás de boa conectividade e calibração rápida;
+- **O que o MBAL 0D negligencia**: gradientes espaciais de pressão e saturação entre poços, heterogeneidades/barreiras de falha (compartimentalização), cones locais de água/gás e tempos de trânsito transientes. Quando efeitos espaciais dominam, substitui-se o MBAL por um simulador 3D acoplado à rede de superfície via tabelas de elevação (*VFP / Lift Tables*, **Jansen, 2020, §4.5**).
+:::
+
+# Relações de desempenho por componente: IPR, TPR e FPR {#sec-2}
+
+Cada elemento entre a formação e o separador impõe uma relação constitutiva pressão–vazão derivada dos balanços de massa e quantidade de movimento: a **IPR** no meio poroso, a **TPR** (ou VLP) na coluna vertical/inclinada do poço e a **FPR** na linha de fluxo horizontal ou com relevo submarino.
+
+## Energias no sistema de produção
+
+* Energia para o escoamento dos fluidos do reservatório até as facilidades de produção
+
+$$q \propto (P_R - P_{sep}) = \Delta p_{draw} + \Delta p_{tubo} + \Delta p_{choke} + \Delta p_{pipeline}$$
+
+![Energias no sistema de produção (Guo, Liu & Tan, 2017)](img/prod-sys.png){fig-align="center" width="70%"}
+
+## Perdas de energias no sistema de produção
+
+![Perdas de energias no sistema de produção](img/prod_syst_mech-res-wellbore.png){fig-align="center" width="70%"}
+
+Considerando apenas a perda entre o reservatório e o fundo do poço:
+
+$$q \propto (P_R - P_{sep}) = {\color{red}\Delta p_{draw}} + \cancel{\Delta p_{tubo}} + \cancel{\Delta p_{choke}} + \cancel{\Delta p_{pipeline}}$$
+
+* as fases iniciais de desenvolvimento do campo, simuladores de reservatórios são usados frequentemente, ignorando o sistema de produção na superfice (facilidades de produção).
+
+$$q_{draw} = f(P_R, P_{wf}, S_o, S_w, S_g, \pi_{formation})$$
+
+## Queda de pressão no sistema reservatório (RES)
+
+![Queda de pressão no sistema reservatório (RES)](img/prod_syst_mech-res-wellbore.png){fig-align="center" width="70%"}
+
+* $P_R$ é uma função da produção acumulada ($N_p$ ou $G_p$) e das propriedades PVT ($B_o, B_g, R_s, etc$)
+
+  * Reservatório de gás seco:
+
+  $$p_R = \frac{p_i}{Z_i}Z_R\left(1 - \frac{G_p}{G}\right)$$
+
+  * Reservatório de óleo sub-saturado:
+
+  $$p_R = p_i - \frac{B_{o}}{B_{oi}c_{eo}}\frac{N_p}{N}$$
+
+  * Reservatório de óleo saturado, através dos método de: Tarner, Muskat, etc.
+
+## *Inflow Performance Relationship - IPR*
+
+![*Inflow Performance Relationship - IPR*](img/IPR.png){fig-align="center" width="70%"}
+
+* O IPR é uma das relações centrais da engenharia de produção.
+* Gráficos que relacionam a vazão (taxa) de produção de líquidos com a pressão de fluxo no fundo de poço. Usado amplamente na correlação dos modelos de fluxo (regime) no reservatório com testes de poços.
+* O inverso da inclinação da curva de IPR ($-dq/dp_{wf}$) é o **índice de produtividade** (IP ou J); é constante para óleo subsaturado.
+
+$$J^* = \frac{q}{p_R - p_{wf}}$$
+
+## IMPORTANCIA de *IPR*
+
+Usado para:
+
+* Medir a capacidade de produção (produtividade) do reservatório.
+* Determinar a área de atuação do poço, drenagem (quando atinge o regime pseudo-permanente)
+* Estimar a propriedades da formação (avaliação de formações $\Rightarrow \mathbf{K}, \phi, p_f^{max}, ...$
+* Propriedades dos fluidos da formação e sua relação com $p\Rightarrow Bo, Bg, Bw, \mu_o, \mu_g, ...$
+* Estimar espessura da formação, raio de drenagem do poço, tipo de produtividade (poços horizontais/NFR)
+
+::: {.callout-important title="Nota de engenharia: Formulação unificada da IPR: linear, Vogel, composta e gás seco"}
+A forma da curva IPR depende da relação entre as pressões $p_R$, $p_{wf}$ e a pressão de saturação $p_b$ (**Stanko, 2022, §2.1; Jansen, 2020, Cap. 6; Guo et al., 2017, §3.5**):
+
+1. **Óleo subsaturado ($p_R > p_{wf} \ge p_b$)**: escoamento monofásico com índice de produtividade constante, $q_o = J(p_R - p_{wf})$;
+2. **Óleo saturado ($p_R \le p_b$)**: a liberação de gás livre no poro reduz a permeabilidade relativa ao óleo $k_{ro}(S_o)$ e curva a IPR segundo **Vogel (1968)**: $\dfrac{q_o}{q_{o,\max}} = 1 - 0{,}2\left(\dfrac{p_{wf}}{p_R}\right) - 0{,}8\left(\dfrac{p_{wf}}{p_R}\right)^2$, ou segundo **Fetkovich (1973)**: $q_o = C_o(p_R^2 - p_{wf}^2)^n$;
+3. **IPR composta (*Composite IPR*, quando $p_R > p_b$, mas $p_{wf} < p_b$)**: linear acima de $p_b$ ($q_b = J(p_R - p_b)$) e parabólica abaixo de $p_b$; exigindo continuidade de vazão e de derivada ($-dq_o/dp_{wf} = J$ em $p_{wf}=p_b$), obtém-se:
+   $$q_o(p_{wf}) = J(p_R - p_b) + \frac{J\,p_b}{1{,}8}\left[1 - 0{,}2\left(\frac{p_{wf}}{p_b}\right) - 0{,}8\left(\frac{p_{wf}}{p_b}\right)^2\right] \quad (p_{wf} < p_b)$$
+   cujo potencial máximo em $p_{wf}=0$ vale $q_{o,\max} = J\!\left(p_R - p_b + \dfrac{p_b}{1{,}8}\right)$;
+4. **Gás seco**: formulação teórica via pseudopressão real de Al-Hussainy $m(p) = 2\int_{p_0}^p \frac{p}{\mu_g Z}\,dp$ (exata para qualquer faixa de pressão) ou aproximação empírica de *backpressure* de Rawlins–Schellhardt $q_{{\bar{g}}} = C_R(p_R^2 - p_{wf}^2)^n$ (derivada da hipótese $\mu_g Z \approx \text{const.}$ em pressões baixas a moderadas, $p \lesssim 140\text{--}200\text{ bar}$).
+:::
+
+## IPR e teste do poços
+
+![IPR e teste do poços (adaptado de 10.1016/j.petrol.2020.108042).](img/well-test-IPR.jpg){fig-align="center" width="70%"}
+
+::: {.small}
+
+**Na legenda:** MF: Micro-Fraturas; HF: Fraturas hidráulicas; NF: Fraturas Naturais; BLF: Regime de fluxo bilinear; FLF: Regime de fluxo linear; PBLF: Regime de fluxo  pseudo-estacionário; PRF: Regime de fluxo pseudo-radial
+
+:::
+
+::: {.callout-warning title="Observação: Tempo até o regime pseudopermanente ($t_{pss}$) e decomposição do fator de *skin*"}
+Para que os pontos medidos em um teste de produção estabilizado representem a IPR de longo prazo ($J_{pss}$), o pulso de pressão precisa ter alcançado todas as fronteiras da área de drenagem $A = \pi r_e^2$ (**Stanko, 2022, Tabela 2-1; Jansen, 2020, §6.3 e §6.6**). Para poço centrado em drenagem circular, o tempo até o regime pseudopermanente é:
+
+$$t_{pss} \approx \frac{\phi\,\mu\,c_t\,r_e^2}{4\,k}\quad (\text{unidades SI coerentes})$$
+
+Em reservatórios de alta permeabilidade ($k \sim 500\text{ mD}$), $t_{pss}$ é de poucas horas; porém, em formações fechadas (*tight gas*, $k < 0{,}1\text{ mD}$), $t_{pss}$ pode superar **meses ou anos** — nesses casos usam-se testes isócronos ou isócronos modificados ([Lista de Revisão B, Q9](../../assignments/revisao-b.html)). Ademais, o *skin* total medido engloba $S_{total} = S_d + S_p + S_\theta + D\,q$, somando dano mecânico à formação ($S_d$, removível por acidificação), convergência nos canhoneados/penetração parcial ($S_p$), desvio do poço ($S_\theta$, frequentemente negativo em poços inclinados!) e turbulência inercial não-Darcy ($D\,q$).
+:::
+
+## *Inflow Performance Relationship - IPR*
+
+* Fluxo monofásico de **óleo subsaturado**, poço vertical, unidades práticas métricas ($k$ [mD], $h$ [m], $\mu_o$ [cP], $p$ [bara], $q_{\bar{o}}$ [Sm³/d]); 
+  * Regime pseudo-estacionário (contorno fechado):
+    $$J_{pss} = \frac{kh}{18.68\,\mu_oB_o\left(\ln\left[\frac{r_e}{r_w}\right]-0.75+s\right)}$$
+
+  * Regime estacionário (pressão constante no contorno):
+    $$J_{ss} = \frac{kh}{18.68\,\mu_oB_o\left(\ln\left[\frac{r_e}{r_w}\right]-0.5+s\right)}$$
+
+  * Regime transiente (tempo explícito, $k<1$ mD): o IPR depende de $t$ e da pressão inicial; a solução de linha-fonte em unidades de campo usa $\log_{10}$:
+    $$J_t = \frac{kh}{162.6B_o\mu_o\left(\log_{10}(t)+\log_{10}\left[\frac{k}{\phi\mu_oc_tr_w^2}\right]-3.23+0.87 S\right)}$$
+
+  * Poço horizontal de comprimento $L_w$ em reservatório de espessura $h$ e largura $D$, pseudo-estacionário:
+    $$J_{hor} = \frac{k_Hh}{6.22\,\mu_oB_o\left(\frac{\pi D}{2L_w}+\frac{3h\sqrt{k_H/k_V}}{L_w}\ln\left[\frac{h\sqrt{k_H/k_V}}{\pi r_w\left(1+\sqrt{k_H/k_V}\right)}\right]\right)}$$
+
+
+
+* Para um poço vertical de **óleo subsaturado** considerando skin, fluxo radial e produção sob regime pseudo-estacionário (unidades de produção, Sm³, d, m, cp, mD, ...)
+
+$$q = \frac{kh}{18.68\left(ln\left[\frac{r_e}{r_w}\right] - 0.75 + s \right)}\cdot\int_{p_{wf}}^{p_R}\frac{1}{\mu_oB_o}dp$$
+
+Como o produto $\mu_oB_o$ é aproximadamente **linear** em $p$, podemos reescrever a equação como:
+
+$$q = \underbrace{\frac{kh}{18.68\left(ln\left[\frac{r_e}{r_w}\right] - 0.75 + s \right)}\cdot\left(\frac{1}{\mu_oB_o}\right)_{p_{m}}}_{J}(p_R-p_{wf}) = J(p_R-p_{wf})$$
+
+
+* Para óleo saturado (ou composto, acima do ponto de bolha) utilizamos o modelo de Vogel, Fetkovich ou composto (Linear + Vogel\Fetkovich)
+
+
+![*Inflow Performance Relationship - IPR*](img/IPR_bubblepoint.png){fig-align="center" width="70%"}
+
+
+* Fluxo monofásico em reservatório de gás seco, utilizamos 
+
+$$q_{\bar{g}} = \frac{7.63\cdot k\cdot h}{T_R\cdot\left[ln\left(\frac{r_e}{r_w}\right)-0.75+s+Dq_{\bar{g}}\right]} (m(p_R) - m(p_{wf}))$$
+
+sendo: $Dq_{\bar{g}}$ o *skin* dependente da vazão (efeito não-Darcy/Forchheimer), com $D$ o coeficiente de fluxo não-Darcyniano $[d/Sm^3]$ e $m(p) = 2\int_{p_{sc}}^p\frac{p}{\mu_g\cdot Z}dp$
+
+Porém utilizamos a forma simplificada, ***backpressure equation***
+
+$$q_{\bar{g}} = C_R (p_R^2 - p_{wf}^2)^n$$
+
+sendo $n\rightarrow 1$ fluxo laminar (regime de darcy), $n\rightarrow 0.5$ fluxo turbulento (regime não-Darcy, Forchheimer), e $0.5<n<1$ fluxo de transição. $C\approx q_{max}/p_R^{2n}$ sendo $q_{max}$ o potencial máximo de produção do reservatório (AOF).
+
+## *Tubing Performance Relationship - TPR*
+
+![*Tubing Performance Relationship - TPR*](img/prod_syst_mech-2.png){fig-align="center" width="70%"}
+
+* A perda de carga entre $P_{wf}$ e $P_{wh}$, é em função da perda pela gravidade, atrito e aceleração.
+
+$$\frac{\partial p }{\partial x}=\rho v \frac{\partial v}{\partial x} + \rho g_z  + \frac{1}{2}f\frac{\rho}{d}v^2$$
+
+ou,
+
+$$\frac{\Delta p }{\Delta L}=\rho v \frac{\Delta v}{\Delta L} + \rho g sen(\theta)  + \frac{1}{2}f\frac{\rho}{d}v^2$$
+
+para emulsões: $\rho_l = \rho_w\alpha_w + (1-\alpha_w)\cdot\rho_o$
+
+## *Tubing Performance Relationship - óleo+água*
+
+![*Tubing Performance Relationship - óleo+água*](img/visco-emulsion.png){fig-align="center" width="70%"}
+
+Modelos usados para descrever emulções O-W: (i) Brinkman, (ii) Richardson, (iii) Vand e outros
+
+::: {.callout-warning title="Atenção / Armadilha: Inversão de fases e pico de viscosidade em emulsões água-óleo"}
+Ao escoarem juntos por bombas, *chokes* e tubulações sob alto cisalhamento, óleo e água formam **emulsões** cuja viscosidade efetiva $\mu_{em}$ **não** é a média ponderada entre $\mu_o$ e $\mu_w$ (**Stanko, 2022, §7.7**)! Enquanto a água é a fase dispersa em óleo contínuo (emulsão W/O), gotículas deformáveis interagem hidrodinamicamente elevando $\mu_{em}$ (modelos de Brinkman, Richardson e Woelflin) até atingir um **pico severo — 3 a 10 vezes a viscosidade do óleo puro!** — próximo ao **ponto de inversão de fase** ($f_w \approx 40\%\text{ a }65\%$). Acima da inversão, a água torna-se a fase contínua (emulsão O/W) e a viscosidade despenca abruptamente. Emulsões concentradas exibem ainda reologia não newtoniana pseudoplástica ($\tau = K'\dot{\gamma}^n$, exigindo fator de atrito de Dodge–Metzner, como aplicado no Problema 7 da [Lista 01](../../assignments/lista-01.html)).
+:::
+
+## *Tubing Performance Relationship* - gás seco
+
+Equação que relaciona $p_{wf}$ e $p_{wh}$, fluxo monofásico de gás (seco):
+
+$$q_{SC} = \frac{\pi}{4}\left(\frac{R}{MW_{ar}}\right)^\frac{1}{2}\frac{T_{SC}}{p_{SC}}\left(\frac{D^5}{f_{Moody}(Re,\varepsilon)L\gamma_g z_{av}T_{av}}\right)^{\frac{1}{2}}\left[\left(\frac{p_{wf}^2}{e^S} - p_{wh}^2\right)\cdot\frac{Se^S}{e^S-1}\right]^\frac{1}{2}$$
+
+sendo:
+
+$$\frac{S}{2}=\frac{MW_gg Lcos(\alpha)}{z_{av}T_{av}R}=28.97\frac{\gamma_ggLcos(\alpha)}{z_{av}T_{av}R}$$
+
+$$\varphi_{av} = \frac{\varphi_{wf}+\varphi_{wh}}{2}$$
+
+$S$ é o coeficiente de elevação (perdas hidrostáticas), mínima pressão de elevação $q_{SC}>0\rightarrow p_{wf}>p_{wh}e^{S/2}$
+
+::: {.callout-note title="Fundamentação teórica: Interpretação física do parâmetro hidrostático $S$ e carregamento de líquido (Turner)"}
+Na equação analítica da TPR de gás seco deduzida por integração com $T_{av}$ e $Z_{av}$ médios (**Stanko, 2022, Apêndice A; Jansen, 2020, §3.4**), o termo $e^S$ (com $S = \dfrac{2 M_w g L \cos\alpha}{Z_{av} R T_{av}}$) quantifica o peso da coluna estática de gás compressível: em vazão nula ($q_{sc}=0$), a pressão estática de fundo vale $p_{ws} = p_{wh} e^{S/2}$ (fórmula barométrica). Para poços profundos ou gases densos, dividir o poço em múltiplos segmentos (ou usar integração de Cullender–Smith com $\ge 50\text{--}100$ passos, como na [Lista de Revisão B](../../assignments/revisao-b.html)) elimina o erro da hipótese de $Z_{av}$ único.
+
+**Alerta de operação em poços de gás (*Liquid Loading*)**: todo poço de gás úmido ou com água de condensação precisa manter velocidade ascendente superior à **velocidade crítica de arraste de gotas de Turner et al. (1969)** (**Guo et al., 2017, §12.5, Eq. 12.23**; **Stanko, 2022, Cap. 9**):
+$$v_{g,\text{crit}} = k_T \left[\frac{\sigma\,(\rho_L - \rho_g)}{\rho_g^2}\right]^{1/4}$$
+(com $k_T \approx 5{,}46$ em unidades SI coerentes para água, ou $1{,}593$ com ajuste de 20% em unidades de campo). Abaixo de $v_{g,\text{crit}}$ (avaliada tipicamente na cabeça ou no fundo conforme a pressão), o líquido acumula-se no fundo do poço, elevando drasticamente a contrapressão hidrostática e podendo extinguir o fluxo surgente.
+:::
+
+## *Tubing Performance Relationship* - multifásico
+
+Não há equações analíticas ou procedimento simplificados para relacionar  $p_{wf}$ e $p_{wh}$, para misturas multifásicas (óleo-gás, óleo-água-gás, água-gás). Porém, existem muitas correlações baseados em dados de campo ou empíricos (experimentos lab.), que se apresentam na forma de curvas pressão versus profundidade (curvas de gradiente), são elas:
+
+1. curvas de gradiente (Gilbert, 1954)
+1. correlações para misturas homogêneas
+1. correlações de regime de fluxo (Hagedorn e Brown, 1965; Brown, 1967; Brill e Beggs, 1974)
+
+
+![*Tubing Performance Relationship* - multifásico](img/Gilbert-gradient-curve.png){fig-align="center" width="70%"}
+
+## Curvas gradiente - multifásico
+
+**Q8**: Um poço completado a 10.000 ft e tubo de produção de $2\frac{7}{8}$" está produzindo a uma taxa de 600 bbl/dia com uma relação gás-líquido de 1 Mcf/bbl. Supondo uma pressão na cabeça do poço de 300 psi, calcule a pressão de fluxo do fundo do poço. (Utilizar as cartas Gradiente versus profundidade)
+
+
+![Curvas gradiente - multifásico](img/solution_Q6.png){fig-align="center" width="70%"}
+
+## Curvas gradiente - multifásico (solução)
+
+1. Localiza na curva de GOR/GLR correspondente (1.0 Mcf/bbl) para a pressão na cabeça de poço (300 psi)
+1. Encontramos a profundidade equivalente a pressão na cabeça (3600)
+1. Partindo da profundidade encontrada vamos para a profundidade equivalente do fundo de poço (3600 + 10000)
+1. Localizamos na curva GOR/GLR a pressão correspondente a profundidade equivalente do fundo de poço (13600)
+
+Pressão do fundo de poço: **1850 psi**
+
+::: {.callout-important title="Nota de engenharia: Escorregamento (*slip*), *holdup* de líquido ($H_L$), formato em 'J' da TPR e validade de correlações"}
+No escoamento ascendente gás–líquido, a fase gasosa menos densa sobe mais rápido que o líquido ($v_g > v_L$, fenômeno de **escorregamento** ou *slip*, $S_{slip} = v_g/v_L > 1$). Consequentemente, a fração transversal do tubo efetivamente ocupada por líquido — o ***liquid holdup*** $H_L$ — é **maior** que a fração volumétrica de alimentação sem escorregamento $\lambda_L = q_L / (q_L + q_g)$ (**Jansen, 2020, §4.2–4.4; Stanko, 2022, Apêndice D**). Isso explica o clássico **formato em 'J'** da curva TPR ($p_{wf}$ versus $q$ para $p_{wh}$ fixa):
+
+- **Ramo esquerdo (baixas vazões — dominado pela gravidade)**: diminuir $q$ reduz $v_g$, agrava o escorregamento, eleva $H_L$ e torna a mistura mais pesada ($\rho_m = H_L\rho_L + (1-H_L)\rho_g \uparrow$), fazendo $p_{wf}$ **subir** quando $q$ cai;
+- **Ramo direito (altas vazões — dominado pelo atrito)**: o arraste turbulento reduz o *slip* ($H_L \to \lambda_L$), e a perda por fricção ($\propto v_m^2 / d$) passa a dominar, fazendo $p_{wf}$ crescer com $q$.
+
+**Domínio de validade das correlações multifásicas** (**Guo et al., 2017, §4.4; Jansen, 2020, Apêndice E**):
+
+- *Hagedorn & Brown (1965)*: poços verticais ($1"\text{ a }4"$), óleos de baixa a média/alta viscosidade; não usa mapa de regimes original (requer correção de Griffith em regime de bolhas e checagem de $H_L \ge \lambda_L$);
+- *Duns & Ros (1963)*: excelente para poços verticais com alta RGL e transição para fluxo anular/névoa (*mist flow*);
+- *Beggs & Brill (1973)*: desenvolvida em tubos acrílicos de $1"$ e $1{,}5"$ em **todas as inclinações** ($-90^\circ\text{ a }+90^\circ$); indispensável para *flowlines* com relevo e poços direcionais/horizontais, mas tende a superestimar perdas em poços verticais profundos;
+- *Modelos mecanicistas / Drift-Flux (Ansari, 1994; Shi et al., 2005)*: baseados em balanços físicos por regime de fluxo (bolhas, golfadas/*slug*, agitante/*churn*, anular), mais confiáveis fora da faixa empírica.
+:::
+
+## *Flowline Performance Relationship - FPR*
+
+* A perda de carga entre $P_{wh}$ e $P_{sep}$, é em função da perda pela gravidade (gasoduto submarino), atrito e aceleração.
+
+$$\frac{\partial p }{\partial x}=\rho v \frac{\partial v}{\partial x} + \rho g_z  + \frac{1}{2}f\frac{\rho}{d}v^2$$
+
+ou,
+
+$$\frac{\Delta p }{\Delta L}=\rho v \frac{\Delta v}{\Delta L} + \rho g sen(\theta)  + \frac{1}{2}f\frac{\rho}{d}v^2$$
+
+## *Flowline Performance Relationship* - gás seco
+
+De maneira similiar a TPR, reescrevendo em termos de $p_{ds}$ e $p_{sep}$, quando $S=0$ (regra de L'Hopital), obtermos:
+
+$$q_{SC} = C_{PL}\left(p_{ds}^2 - p_{sep}^2\right)^\frac{1}{2}$$
+
+sendo: $p_{ds}$ pressão no *downstream*
+
+![*Flowline Performance Relationship* - gás seco](img/pipeline.png){fig-align="center" width="70%"}
+
+# Reservatório de gás seco: acoplamento MBAL + IPR e duração do *plateau* {#sec-3}
+
+Para um reservatório volumétrico de gás seco, o modelo tanque zero-dimensional ($p/Z$ linear com $G_p/G$) acoplado à equação de *backpressure* da IPR constitui um sistema algébrico-diferencial não linear que permite calcular rigorosamente a evolução de $p_R(t)$, o potencial do campo $q_{fpp}(t)$ e o instante exato de término do *plateau*.
+
+## Representação mecânica do sistema de produção
+
+$$q \propto ({\color{red}p_R} - {\color{blue}p_{sep}}) = \Delta p_{draw} + \Delta p_{tubo} + \Delta p_{choke} + \Delta p_{pipeline}$$
+
+$$p_R \ e\ \ q \downarrow \ quando\ t\rightarrow\infty \ e\ p_{sep}\ cte$$
+
+
+![Representação mecânica do sistema de produção](img/prod_syst_mech.png){fig-align="center" width="70%"}
+
+## Potencial de produção
+
+Máxima capacidade que o ativo pode(rá) produzir. Usado para determinar a duração do plateau ($t_{plateau}$) e estimar o perfil de produção.
+
+![Potencial de produção](img/relationship_qmx_tep.png){fig-align="center" width="70%"}
+
+## Sistema de produção simplificado - gás seco
+
+Simplificando o sistema de produção... Negligenciando o fluxo no poço (tubo), cabeça de poço e linha de fluxo (i.e. choke 100% aberto usando nas fases iniciais de desenvolvimento do campo) :
+
+![Sistema de produção simplificado - gás seco](img/prod_syst_mech-flux.png){fig-align="center" width="70%"}
+## MBAL + IPR
+
+Considerando reservatório de gás seco:
+
+$$q \propto (p_R - p_{sep}) = {\color{blue}\Delta p_{draw}} + \Delta p_{tubo} + \Delta p_{choke} + \Delta p_{pipeline}$$
+
+Como $\Delta p_{draw}$ é a perda de carga função da pressão do reservatório ($P_{R}$) e pressão de fundo de poço ($P_{wf}$). Do balanço de material:
+
+$${\color{red} p_R} = \frac{p_i}{Z_i}Z_R\left(1 - \frac{G_p}{G}\right) = \frac{p_i}{Z_i}Z_R\left(1 - \frac{{\color{purple}G_p}}{G}\right)$$
+
+acoplando reservatório-poço para o modelo simplificado (gás seco), usamos:
+
+$${\color{purple}q_{draw}} = q_{\bar{g}} = C_R( {\color{red} p_R}^2 - p_{wf}^2)^n$$
+
+![Sistema de produção simplificado - gás seco](img/prod_syst_mech-res-wellbore.png){fig-align="center" width="70%"}
+
+
+## Sistema reservatório-poço fortemente acoplado
+
+Processo para determinar $q_{draw}$ é implícito e não-linear!
+
+$${\color{blue}q_{draw}} = C_R\left(\left[\frac{p_i}{Z_i}{{\color{red}Z_R}}\left(1 - \frac{{\color{blue}G_p}}{G}\right)\right]^2 - p_{wf}^2\right)^n$$
+
+pois:
+
+$$G_p = f(q_{draw}) = \int_0^t q_{draw}dt$$
+
+$$Z_R = f(p_R, T_R, T_c, p_c, comp.)$$
+
+$$p_R = f(p_i, Z_i, Z_R, G_p) = \frac{p_i}{Z_i}Z_R\left(1 - \frac{G_p}{G}\right)$$
+
+::: {.callout-tip title="Observação: Esquema explícito versus implícito na marcha temporal do perfil de produção"}
+No esquema **explícito** usado no exercício de classe (**Stanko, 2022, §1.3, Fig. 1-4**), calcula-se a vazão $q^i$ no início do intervalo usando $p_R^i$ e mantém-se $q^i$ constante durante $\Delta t = t^{i+1} - t^i$ para atualizar $G_p^{i+1} = G_p^i + q^i\,\Delta t\,\text{uptime}$. Como $p_R$ na verdade declina continuamente dentro de $\Delta t$, o método de Euler explícito superestima ligeiramente $G_p$ se $\Delta t$ for grande (podendo até gerar oscilações numéricas na transição fim-de-*plateau* $\to$ declínio). Adotar $\Delta t \le 0{,}25\text{--}0{,}5\text{ ano}$ (ou um passo preditor-corretor trapezoidal) garante excelente precisão com custo computacional desprezível.
+:::
+
+## Sistema reservatório-poço (cálc. pressão estática res.)
+
+Procedimento de determinação da pressão reservatório ($p_R$), $Z_R$ e $G_p$ (*predição do comportamento*). Conhecido: $G, p_i,Z_i,e\  p_{wf-min}$ (subst. sucess.)
+
+1. Dado um $R_F=\frac{G_p}{G}$
+2. Estimar $p_R^i$ de: $p_R^i = \frac{p_i}{Z_i}Z_R(p_R^{i-1})\left(1 - R_F\right)$
+
+3. Determinamos $Z_R$ a partir de $p_R^i$ (Correlação de Brill e Beggs ou Hall e Yarborough ou McCain métodos/correlações)
+
+4. Calcular:
+
+$$\varepsilon = \left|p_R^i - \left(\frac{p_i}{Z_i}Z_R\left[1 - R_F\right]\right)\right|$$
+
+5. Se $\varepsilon<Tol$ encontramos $p_R = p_R^i, Z_R$, senão $p_R^{i-1}=p_R^i$ voltamos para 2.
+
+## Determinando a duração do plateau
+
+No início do desenvolvimento de um campo de petróleo e gás, normalmente, não existe informações sobre os poços (características, propriedades estáticas e dinâmicas, teste de poços, etc), rede de distribuição (*manifolds, flowline, pipeline*) ou facilidades de produção. Portanto, todas estas estruturas são negligenciadas, a fim de dimensionar a duração do plateau. Assim, o IAM se reduz a modelar reservatório-poço de forma estocástica (diversos cenários) aliado a análise econômica ($VPL_{otimizado}$)
+
+![Determinando a duração do plateau](img/IAM.png){fig-align="center" width="70%"}
+
+## Determinando a duração do plateau (Reservatório de gás seco)
+
+1. Calcular o potencial de produção do poço $\rightarrow p_{wf-min}$
+
+$$q_{wpp} = C_R(p_R^2 - p_{wf-min}^2)^n$$
+
+2. Calcular o potencial de produção do ativo (campo):
+
+$$q_{fpp} = n_{well}\cdot q_{wpp}$$
+
+3. Estimamos a produção máxima do ativo (campo), através:
+
+$$q_{plateau} = \frac{f\cdot G_{pu}}{uptime}$$
+
+
+
+4. Taxa de produção do campo:
+
+$$q_{campo} =  \begin{cases} q_{plateau}\quad\text{se $q_{fpp} \ge q_{plateau}$,}
+        \\
+        q_{fpp}\quad\text{se $q_{fpp} < q_{plateau}$}.
+        \end{cases}$$
+
+![Determinando a duração do plateau (Reservatório de gás seco)](img/profile.png){fig-align="center" width="70%"}
+
+::: {.callout-note title="Nota de engenharia: Balanço de materiais de gás seco e condição exata do fim de *plateau*"}
+Para um reservatório volumétrico de gás seco (sem influxo de aquífero e com compressibilidade de poros desprezível frente à do gás), $\dfrac{p_R}{Z_R} = \dfrac{p_i}{Z_i}\left(1 - \dfrac{G_p}{G}\right)$. O *plateau* $q_{plateau}$ sustenta-se enquanto $q_{fpp}(p_R) \ge q_{plateau}$. Na pressão crítica de abandono do *plateau* $p_R^\star$, a igualdade $N_w C_R\left[(p_R^\star)^2 - p_{wf,\min}^2\right]^n = q_{plateau}$ fornece diretamente:
+
+$$p_R^\star = \sqrt{p_{wf,\min}^2 + \left(\frac{q_{plateau}}{N_w\,C_R}\right)^{1/n}} \quad \Longrightarrow \quad G_p^\star = G\left(1 - \frac{p_R^\star / Z_R(p_R^\star)}{p_i / Z_i}\right)$$
+
+E a duração exata do *plateau* (sem erro de discretização temporal!) é $t_{plateau} = \dfrac{G_p^\star}{q_{plateau}\cdot\text{uptime}}$ (em anos). Compare sempre essa solução algébrica direta com a marcha temporal do seu código no [Projeto Computacional 1](../../assignments/projeto-01.html)!
+:::
+
+# Exercício computacional resolvido: campo de gás seco {#sec-4}
+
+Aplicação numérica passo a passo do esquema explícito de marcha no tempo para verificar a duração do *plateau* de um campo de gás seco com três poços idênticos sob restrição de pressão mínima de fundo ($p_{wf,\min}$).
+
+## Exercício computacional (classe)
+
+Uma reserva de gás, recém-descoberta, apresenta uma reserva estimada de $2.7\times 10^{11}$ Sm³. Após os testes RFTs observou-se que não há aquíferos conectados ao *play*, e o ambiente deposicional apresenta uma temperatura de 197.6 °F (92°C) e pressão estática inicial do reservatório de aproximadamente 276 barsa. Após testes de produtividade e análises determinou-se que o IPR é 900 $Sm³/barsa^{2n}$ e constante exponencial igual 0.85. O fluido produzido apresenta uma densidade de 0.72. Determine a duração do plateau, se o campo apresenta 3 poços (simétricos e idênticos). Considere que: tempo de produtividade anual de 347 dias (*uptime*), fator de recuperação de 57 %, a fração da produção recuperável por ano de 0.04 e a pressão de fundo do poço mínima projetada de 120 barsa.
+
+## Solução exercício computacional (classe) - 1/4
+
+O procedimento seguirá os passos a seguir (em cada intervalo de tempo i[**ano**|mês]):
+
+1. Calcular o taxa de produção no modo Plateau:
+
+$$q_{plateau} = \frac{f\cdot G_{pu}}{uptime} =\frac{0.04\times 2.7\times 10^{11}\times 0.57}{347}\approx 1.77\times 10^7\frac{Sm^3}{d}$$
+
+2. Com a pressão de fundo de poço projetada calculamos a produção de cada poço (iguais):
+
+$$q_{wpp}^i = C_R\cdot ((p_R^i)^2 - p_{wf-target}^2)^n\Rightarrow q_{wpp}^0 = 900\cdot (276^2 - 120^2)^{0.85}\approx 1.06\times 10^7\frac{Sm^3}{d}$$
+
+## Solução exercício computacional (classe) - 2/4
+
+3. Com a produção individual de cada poço projetada calculamos a produção do campo:
+
+$$q_{fpp}^i = n_{well}\cdot q_{wpp}^i\Rightarrow q_{fpp}^0\approx 3.18\times 10^7\frac{Sm^3}{d}$$
+
+4. Calculamos o incremento da produção acumulada "a priore" no presente intervalo de tempo (no tempo 0 anos é ZERO):
+
+$$\Delta G_p^i = q_{campo}^{i-1}\cdot\left(t^i - t^{i-1}\right)\cdot uptime$$
+
+5. Calculamos a produção acumulada no presente intervalo de tempo (no tempo 0 anos é ZERO):
+
+$$G_p^{i} = G_p^{i-1} + \Delta G_p^{i}$$
+
+## Solução exercício computacional (classe) - 3/4
+
+6. Calcular a pressão do reservatório ($p_R^i$) e fator de compressibilidade ($z_R^i$) no passo de tempo corrente:
+
+$Z_{R}^i, p_R^i =$ cálc. pressão estática res.
+
+7. Taxa de produção do campo no presente passo de tempo:
+
+$$q_{campo}^i =  \begin{cases} q_{plateau}\quad\text{se $q_{fpp}^i \ge q_{plateau}$,}
+        \\
+        q_{fpp}^i\quad\text{se $q_{fpp}^i < q_{plateau}$}.
+        \end{cases}$$
+8. Repetir o cálculo para todos os outros passos.
+
+## Solução exercício computacional (classe) - 4/4
+
+![Solução exercício computacional (classe) - 4/4](img/profile.png){fig-align="center" width="70%"}
+
+# Curva de potencial de produção $q_{fpp}(Q_p)$ e solução analítica pós-*plateau* {#sec-5}
+
+Expressar o potencial máximo de entrega diretamente em função da produção acumulada ($G_p$ ou $N_p$) revela invariantes adimensionais poderosos e permite obter expressões analíticas fechadas tanto para $t_{plateau}$ quanto para a lei exponencial de declínio pós-*plateau*.
+
+## Potencial de produção como uma função $Q_p$
+
+![Potencial de produção como uma função $Q_p$](img/qpp.png){fig-align="center" width="70%"}
+
+## Potencial de produção uma função $p_R$ e $Q_p$
+
+$$q_{fpp} = n_{well}\cdot q_{wpp} = n_{well}\cdot C({\color{blue}p_R}^2 - p_{wf-min}^2)^n = n_{well}\cdot C\left(\left[\frac{p_i}{Z_i}{Z_R}\left(1 - \frac{{\color{blue}G_p}}{G}\right)\right]^2 - p_{wf}^2\right)^n$$
+
+![Potencial de produção uma função $p_R$ e $Q_p$](img/pot-field.png){fig-align="center" width="70%"}
+
+
+
+Até agora para computar a duração do plateau, realizamos cálculos a cada passo de tempo. Derivando o perfil de produção, analiticamente, a partir do potencial de produção, $q_{fpp}$, (Choke 100% aberto, pós-plateau), admitindo gás seco:
+
+$$q_{fpp} = q_{fpp0} - m\cdot G_p$$
+
+Assim a duração do plateau será:
+
+$$t_{plateau} = \frac{G_p^*}{q_{plateau}} = \frac{q_{plateau}-q_{fpp0}}{-m\times q_{plateau}} = \frac{1}{m}\cdot\left(\frac{q_{fpp0}}{q_{plateau}}-1\right)$$
+
+<small>Nota: $q$ em Sm³/d e $m$ em d⁻¹, logo $t_{plateau}$ sai em dias de operação (dividir por $uptime$ para obter anos). O parâmetro $m=A\cdot N_w\cdot J$; a curva adimensional é a mesma para qualquer $N_w$.</small>
+
+
+![Potencial de produção uma função $p_R$ e $Q_p$](img/plateau-ends.png){fig-align="center" width="70%"}
+
+## Potencial de produção uma função $p_R$ e $Q_p$: tipos
+
+![Potencial de produção uma função $p_R$ e $Q_p$: tipos](img/pot-field-types.png){fig-align="center" width="70%"}
+
+
+* Reservatório de gás seco / óleo subsaturado (black Oil/Dead oil)
+* <span style="color:red;">Reservatório de óleo subsaturado (gás em solução)</span>
+* <span style="color:green;">Injeção de água / gás</span>
+
+## Potencial de produção: pós-plateau
+
+
+![Potencial de produção uma função do tipo pós-plateau](img/prod_decline.png){fig-align="center" width="70%"}
+
+A partir fim do plateau (Choke 100% aberto), $q_{fpp}$ será, admitindo gás seco:
+
+$$q_{f} = q_{fpp0} - m\cdot\left(G_p^* + \int_{t_{plateau}}^{t^*}q_f(t) dt\right)$$
+
+Rearranjando e derivando no tempo ($dt$), chegamos a:
+
+$$q_{f} = q_{plateau} - m\cdot\int_{t_{plateau}}^{t}q_f(t) dt\Rightarrow q_f = q_{plateau}\cdot e^{-m(t - t_{plateau})}$$
+
+Se o potencial de produção apresenta comportamento linear em relação à produção cumulativa, o perfil de produção pós-plateau tem comportamento exponencial.
+
+
+
+Portanto, se o potencial de produção será dado por:
+
+$$q_{campo} = q_f =  \begin{cases} q_{plateau}\quad\text{se $t \lt t_{plateau}$,}
+        \\
+        q_{plateau}\cdot e^{-m(t - t_{plateau})}\quad\text{se $t \ge t_{plateau}$}.
+        \end{cases}$$
+
+**Obs:** O coeficiente da função exponencial, que dita o declínio da taxa, depende tanto das características de declínio do reservatório (DCA), da “resistência” do fluxo na formação (e, em princípio, nas tubulações e linhas de fluxo de superfície) e do número de poços. Se o número de poços aumentar, o declínio será mais pronunciado
+
+::: {.callout-tip title="Fundamentação teórica: Potencial adimensional $q_{pp}/q_{pp,0} \times R_f$ e quando a linearidade falha"}
+**Stanko (2022, §1.6–1.8, Figs. 1-14 a 1-17)** demonstra uma propriedade notável: para poços independentes (*standalone*, sem tronco comum de superfície), a curva adimensional de potencial $\tilde{q}_{pp} = q_{fpp}/q_{fpp,0}$ em função do fator de recuperação $R_f = G_p/G$ **colapsa em uma única curva mestre** independentemente do número de poços $N_w$ ou do volume $G$! Contudo, a relação deixa de ser linear ($q_{fpp} = q_{fpp,0} - m G_p$) quando:
+
+- Os poços compartilham uma *flowline*/gasoduto tronco comum (adicionar poços eleva o atrito na linha compartilhada, de modo que $q_{fpp}(2N_w) < 2\,q_{fpp}(N_w)$, como ocorrerá no [Projeto Computacional 1](../../assignments/projeto-01.html)!);
+- Há cruzamento da pressão de bolha em reservatórios de óleo ($k_{ro}$ cai abruptamente) ou entrada de compressor/*gas-lift* (que produz um salto vertical $\Delta q_{fpp}$ na curva de potencial, estendendo o *plateau*).
+:::
+
+## Comportamento do potencial de produção
+
+![Comportamento do potencial de produção](img/pot-field-changes.png){fig-align="center" width="70%"}
+
+## Análise nodal: Próxima aula
+
+![Análise nodal: Próxima aula](img/choke-prod-syst.png){fig-align="center" width="70%"}
+
+
+<span style="color:blue;">Obs.:</span> Veremos que a pressão do separador pode ser alterada, assim como a temperatura. Porém, a eficiência da facilidade de produção poderá ser comprometida. Portanto, preferencialmente, $P_{sep}$ deve ser contante!
+
+# Síntese de Engenharia e Integração Sistêmica {#sec-sintese}
+A tabela abaixo organiza as formulações de acoplamento reservatório–poço–linha utilizadas nos cálculos de previsão de perfil desta aula e da [Aula 04](../04-nodal-analysis/index.html) (**Stanko, 2022, Cap. 1–2 e Apêndice A; Jansen, 2020, Cap. 3 e 6**):
+
+| Subsistema | Modelo / Regime Físico | Equação Governante Usual | Hipóteses e Limites de Validade |
+|:---|:---|:---|:---|
+| **Reservatório (MBAL)** | Tanque 0D — Gás seco volumétrico | $\dfrac{p_R}{Z_R} = \dfrac{p_i}{Z_i}\left(1 - \dfrac{G_p}{G}\right)$ | Sem influxo de água ($W_e=0$), $c_f \ll c_g$, equilíbrio espacial rápido de pressão |
+| **Reservatório (MBAL)** | Tanque 0D — Óleo subsaturado ($p_R > p_b$) | $p_R = p_i - \dfrac{B_o}{B_{oi}\,c_{eo}}\dfrac{N_p}{N}$ | Compressibilidade efetiva $c_{eo}$ constante, sem capa de gás ou aquífero ativo |
+| **Influxo (IPR)** | Óleo monofásico (PSS / SS) | $q_{\bar{o}} = J\,(p_R - p_{wf})$ | $p_{wf} \ge p_b$, Darcy laminar, $\mu_o B_o$ avaliado na pressão média |
+| **Influxo (IPR)** | Óleo saturado / Composto (Vogel) | $q_{\bar{o}} = q_b + \dfrac{J p_b}{1{,}8}\left[1 - 0{,}2\dfrac{p_{wf}}{p_b} - 0{,}8\left(\dfrac{p_{wf}}{p_b}\right)^2\right]$ | Gás em solução ($p_{wf} < p_b$), sem efeitos não-Darcy severos; atualizar $J$ com a depleção |
+| **Influxo (IPR)** | Gás seco (*Backpressure*) | $q_{{\bar{g}}} = C_R\,(p_R^2 - p_{wf}^2)^n$ | Regime PSS, $0{,}5 \le n \le 1{,}0$, $\mu_g Z$ aproximadamente constante (para alta pressão, preferir $m(p)$) |
+| **Coluna (TPR)** | Gás seco monofásico inclinado | $q_{{\bar{g}}} = C_T\left(\dfrac{p_{wf}^2}{e^S} - p_{wh}^2\right)^{0{,}5}$ | Sem condensação/água livre ($v_g > v_{g,\text{Turner}}$), $Z_{av}, T_{av}, f_M$ médios no trecho |
+| **Linha de Fluxo (FPR)** | Gás seco horizontal ($S \to 0$) | $q_{{\bar{g}}} = C_{FL}\left(p_{dc}^2 - p_{sep}^2\right)^{0{,}5}$ | Duto horizontal sem acúmulo de líquido nas baixadas, escoamento turbulento rugoso |
+
+# Perguntas de revisão {#sec-revisao}
+
+1. Explique como o balanço de materiais (MBAL) e a relação de influxo (IPR) se acoplam a cada passo de tempo para gerar o perfil de produção, e qual o efeito da escolha de $\Delta t$ no esquema explícito.
+2. Deduza ou explique a equação da IPR composta (linear + Vogel) para um poço em reservatório subsaturado ($p_R > p_b$) operando com pressão de fundo abaixo do ponto de bolha ($p_{wf} < p_b$).
+3. Por que a viscosidade efetiva de uma mistura óleo–água apresenta um pico acentuado próximo à inversão de fases, e como isso afeta a curva TPR do poço?
+4. Explique fisicamente a origem do formato em 'J' da curva TPR multifásica, diferenciando o papel do *liquid holdup* ($H_L$) em baixas vazões e do atrito em altas vazões.
+5. O que é o carregamento de líquido (*liquid loading*) em poços de gás e como o critério de velocidade crítica de Turner permite diagnosticá-lo?
+6. Mostre analiticamente que, se o potencial de produção de um campo decresce linearmente com a produção acumulada ($q_{fpp} = q_{fpp,0} - m G_p$), então o declínio pós-*plateau* é estritamente exponencial.
+7. Em que situações reais a curva adimensional de potencial de produção deixa de ser independente do número de poços $N_w$?
+
+# Referências {#sec-referencias}
+
+1. Jahn, Cook, Graham, Introdução à exploração e produção de Hidrocarbonetos, Editora Elsevier, 2ª ed., 2012.
+1. Bai, Y.; Bai, Q., Sistemas Marítimos de Produção de Petróleo, Editora Elsevier, 2012.
+1. Golan, M, Whitson, C.H. Well Performance, 2nd Ed., Prentice Hall, 1991.
+1. Guo, B., Ghalambor, A., Lyons, W. C. Petroleum Production Engineering, A Computer-Assisted Approach. Netherlands: Elsevier Science. 2011.
+1. Brill, J.P., Beggs, H.D., 1974. Two-phase flow in pipes. INTERCOMP course. Hague.
+1. Hall, K.R., Yarborough, L., 1973. A new equation of state for Z-factor calculations. Oil Gas J. 71, 82-92.
+1. Guo, B.; Liu, X.; Tan, X. *Petroleum Production Engineering*. 2nd ed., Elsevier, 2017 (Cap. 3 — *Reservoir Deliverability*; Cap. 4 — *Wellbore Flow Performance*; Cap. 7 — *Forecast of Well Production*; §12.5 — *Liquid Loading of Gas Wells*).
+1. Jansen, J.-D. *Nodal Analysis of Oil and Gas Production Systems*. SPE Textbook Series, Vol. 20, 2020 (Cap. 3 — Escoamento monofásico; Cap. 4 — Escoamento multifásico, *slip*, *holdup* e curvas de *intake*; Cap. 6 — Fundamentos de IPR).
+1. Stanko, M. *Petroleum Production Systems — Compendium* (TPG4230 / TPG4245). NTNU, Trondheim, v. 1.7.3, 2022 (Cap. 1 — *Field Performance*, potencial de produção adimensional, pp. 17–37; Cap. 2, §2.1 — IPR; Cap. 9 — *Gas well liquid loading*; Apêndice A — Equação de vazão no *tubing* de gás).
+
+# Material complementar e associações na disciplina {#sec-associacoes .unnumbered}
+
+Este manuscrito integra o ecossistema da disciplina **EPET-067 — Instalações de Produção Petrolíferas**. Utilize as associações cruzadas abaixo para transitar entre a apresentação de slides, a página-roteiro da aula, as listas de exercícios/projetos computacionais e as demais aulas conectadas:
+
+- **Apresentação da Aula 03**: [🎞️ Abrir Slides Interativos (RevealJS)](../../slides/03-prod-profile-calcs.html) · [⬇️ Baixar Slides em PDF](../../slides/pdf/03-prod-profile-calcs.pdf)
+- **Página da Aula 03 no Site**: [📋 Roteiro, Pré-visualização dos Slides e Resumo](../03-prod-profile-calcs.html)
+- **Índices Gerais**: [🏠 Página Inicial do Curso](../../index.html) · [📖 Índice de Lectures](../index.html) · [🎞️ Índice de Slides](../../slides/index.html) · [📝 Índice de Listas e Projetos](../../assignments/index.html)
+
+## Listas de exercícios e projetos associados {.unnumbered}
+
+- [📝 **Lista 02** — IPR, perda de carga, chokes, linhas de fluxo e perfil de produção (AB1)](../../assignments/lista-02.html) ([📄 Enunciado PDF](../../assignments/pdf/hw2.pdf))
+- [📝 **Projeto Computacional 1** — Previsão do perfil de produção e extensão de platô de campos de gás offshore (AB1)](../../assignments/projeto-01.html) ([📄 Enunciado PDF](../../assignments/pdf/projeto-01.pdf))
+- [📄 **Lista de Revisão A** — Propriedades físicas dos fluidos de petróleo e gás natural (com soluções)](../../assignments/revisao-a.html) ([📄 PDF com soluções](../../assignments/pdf/revisao-A.pdf))
+- [📄 **Lista de Revisão B** — Relações de desempenho IPR, TPR, CPR, FPR e PPR (com soluções)](../../assignments/revisao-b.html) ([📄 PDF com soluções](../../assignments/pdf/revisao-B.pdf))
+
+## Conexões temáticas com outras aulas {.unnumbered}
+
+- **Aula 00a — Revisão de Ferramentas Computacionais**: [📖 Manuscrito](../00a-review-comp-tools/index.html) · [📋 Página da Aula](../00a-review-comp-tools.html) · [🎞️ Slides](../../slides/00a-review-comp-tools.html)
+- **Aula 02 — Perfil de Produção**: [📖 Manuscrito](../02-prod-profile/index.html) · [📋 Página da Aula](../02-prod-profile.html) · [🎞️ Slides](../../slides/02-prod-profile.html)
+- **Aula 04 — Análise Nodal do Sistema de Produção**: [📖 Manuscrito](../04-nodal-analysis/index.html) · [📋 Página da Aula](../04-nodal-analysis.html) · [🎞️ Slides](../../slides/04-nodal-analysis.html)
+
+::: {.callout-note appearance="simple"}
+⬅️ **Aula Anterior (02)**: [📖 Perfil de Produção](../02-prod-profile/index.html) ([📋 Aula](../02-prod-profile.html) · [🎞️ Slides](../../slides/02-prod-profile.html))  
+➡️ **Aula Próxima (04)**: [📖 Análise Nodal do Sistema de Produção](../04-nodal-analysis/index.html) ([📋 Aula](../04-nodal-analysis.html) · [🎞️ Slides](../../slides/04-nodal-analysis.html))
+:::

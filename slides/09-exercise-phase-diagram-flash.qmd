@@ -1,0 +1,199 @@
+---
+title: "Exercício: Diagrama de Fases e Flash"
+subtitle: "EPET-067 · Instalações de Produção Petrolíferas — Exercício de aplicação de flash e separação"
+author: "Prof. Jonathan da Cunha Teixeira"
+institute: "Engenharia de Petróleo · CTEC · UFAL"
+lang: pt-BR
+format:
+  revealjs:
+    theme: [simple, ../assets/css/slides.scss]
+    slide-level: 2
+    navigation-mode: linear
+    slide-number: c/t
+    scrollable: true
+    smaller: true
+    toc: false
+    html-math-method: katex
+    code-copy: true
+    chalkboard: true
+    footer: "EPET-067 · Aula 09 — Exercício: Diagrama de Fases e Flash &nbsp;|&nbsp; [📋 Página da Aula](../lectures/09-exercise-phase-diagram-flash.html) · [📖 Manuscrito](../lectures/09-exercise-phase-diagram-flash/index.html) · [🎞️ Slides](index.html) · [🏠 Curso](../index.html)"
+    width: 1280
+    height: 720
+---
+
+## Introdução às Instalações Petrolíferas
+
+### Exercício sistema de produção (aplicações do comportamento de fases e cálculo flash)
+
+**Objetivo**: Utilização dos conhecimento do comportamento de fase e cálculo flash nos processos de produção de petróleo e gás
+
+### Produção de hidrocarbonetos
+
+::: {.small}
+
+***Produzir, separar***, transportar e armazenar fluidos de petróleo são as principais responsabilidades de um engenheiro de petróleo e gás natural.
+
+![](../images/production-scheme.png){height="300px" fig-align="center"}
+
+:::
+
+## Facilidades de Produção
+
+![](../images/process-diagram-og.png){height="500px" fig-align="center"}
+
+## Facilidades de Produção
+
+![](../images/process-diagrama-og-2.png){height="500px" fig-align="center"}
+
+## Facilidades de Produção
+
+![](../images/process-diagram-groups.png){height="500px" fig-align="center"}
+
+## Facilidades de Produção
+
+![](../images/process-diagram-og-vals.png){height="500px" fig-align="center"}
+
+## Separação de óleo e gás produzidos
+
+![](../images/sep-description.png){width="1200px" fig-align="center"}
+
+## Separação de óleo e gás produzidos
+
+![](../images/sep.png){width="1200px" fig-align="center"}
+
+## Características da corrente de fluxo
+
+::: {.small}
+
+Tipos de fluidos/fases dependerá de:
+
+* Tipos de poços/reservatório
+  * gás seco (<span style="color:red;">gás</span> <span style="color:blue;">água</span>)
+  * gás condensado ([não-]retrógrado) (<span style="color:red;">gás</span>, <span style="color:orange;">condensados</span>, <span style="color:blue;">água</span>)
+  * óleo ([não-]retrógrado) (<span style="color:red;">gás</span>, <span style="color:green;">óleo</span>, <span style="color:orange;">condensados</span>, <span style="color:blue;">água</span>)
+
+Poderá ser uma mistura:
+* heterogênea
+* Homogênea (emulsão, espuma)
+
+Separação completa dependerá de:
+* Pressão
+* Temperatura
+* Densidade
+* Composição
+
+:::
+
+## Fatores que afetam a separação
+
+::: {.small}
+
+* Vazão de gás e líquido
+* Pressão e temperatura de operação e projeto
+* Regime de fluxo (Slugging ou Surging)
+* Propriedades físicas (densidade, compressibilidade,…)
+* Presença de impurezas (parafina, areia, calcário,…)
+* Tendências de formação de espuma do óleo
+* Tendências corrosivas dos líquidos ou gases
+
+:::
+
+![](../images/stream-types.png){height="380px" fig-align="center"}
+
+## Simulação de Produção (Programa fornecido)
+
+![Linguagens de programação.](https://i.ytimg.com/vi/GXYRgQ0zvq8/maxresdefault.jpg){width="1100px" fig-align="center"}
+
+## Simulação de Produção no DWSIM
+
+![Trem de separação no HYSYS](../images/process-sim.png){width="1100px" fig-align="center"}
+
+## Composição da linha do manifold (Programas)
+
+| componente |  fração molar |
+| ---------  | ---------- |
+| Metano     | 0.5 |
+| Propano    | 0.2 |
+| Decano     | 0.3 |
+
+![](../images/phase-behavior.png){height="420px" fig-align="center"}
+
+## Condições nos estágios de separação
+
+| processo | T(°C) | P (bar) |
+| -------- | ----- | ------- |
+| estágio 1| 70 | 50 |
+| estágio 2| 50 | 35 |
+| estágio 3 (tanque de estoque)| 15.66 | 1.01325 |
+
+![](../images/3stages-sep.png){height="420px" fig-align="center"}
+
+## Requerido
+
+Considerando uma linha de fluxo de 1 kmol/s, calcule o seguinte:
+* Composições de líquido e gás nos separadores e fração molar (V) de cada estágio (Use a equação de Wilson modificada para estimar as razões de equilíbrio Ki e o equação de Rachford-Rice, conforme programas fornecidos)
+
+* Estimar a vazão (em Sm³/d) de óleo e gás de superfície e a produção de GOR. Para isso você terá que: 
+    1. Calcular a composição do óleo e gás de superfície, 
+    2. calcular o fluxo molar de gás e óleo
+    3. Calcule a densidade de óleo e gás de superfície. (Para calcular densidades usando a Equação de Estado de Peng Robinson).
+* Comparar com a composição sorteado (usando sua matrícula)
+
+| componente |  fração molar |
+| ---------  | ---------- |
+| Nitrogênio | 0.003672 |
+| CO2        | 0.001092 |
+| Metano     | 0.429256 |
+| Etano     | 0.046897 |
+| Propano    | 0.029618 |
+| i‐butano   | 0.014919 |
+| n‐butano   | 0.009325 |
+| i‐pentano  | 0.008446 |
+| n‐pentano  | 0.005030 |
+| Hexano     | 0.018433 |
+| Heptano    | 0.041418 |
+| Octano     | 0.049891 |
+| Nonano     | 0.038403 |
+| Decano     | 0.303600 |
+
+## Condições nos estágios de separação
+
+| processo | T(°C) | P (bar) |
+| -------- | ----- | ------- |
+| estágio 1| 75 | 65 |
+| estágio 2| 65 | 20 |
+| estágio 3| 60 | 2 |
+| Condição padrão (tanque de estoque) | 15.66 | 1.01325 |
+
+![](../images/3stages-sep.png){height="420px" fig-align="center"}
+
+## Solicitações 
+
+Considerando uma linha de fluxo de 1 kmol/s, calcule o seguinte:
+1. Altere o número de estágios: 1, 2 e 4 estágios
+2. Proponha a temperatura e a pressão do 3° estágio (incógnitas $T_3$ e $p_3$) de modo que o GOR seja mínimo (maior recuperação de líquido estável) ao usar 3 estágios
+3. Compare a recuperação de líquido no final do trem de separação para 1, 2 e 3 estágios. Criar um gráfico de recuperação de líquidos no 3° estágio
+4. Mude a composição para uma linha de gás (a ser fornecido)
+5. Análise de sensibilidade da primeira etapa, P (80, 50 a 30)
+
+![Fluxo de trabalho.](../images/sumary-sep.png){width="300px" fig-align="center"}
+
+## Referências
+
+1. Van Ness, H. C., Abbott, M. M.,_ Smith, J. M., Swihart, M. T. - Introdução a engenharia química termodinâmica, Ed McGran Hill, 9ª ed., 2022
+1. Sandler, S. I. Engenharia Bioquímica, Química e termodinâmica. Wiley, 5ª Ed, 2020
+1. [Manual do DWSIM](https://dwsim.inforside.com.br/docs/mobile/tech_manual.pdf)
+
+## Material complementar {.unnumbered}
+
+::: {.small}
+
+- 📖 [**Notas de Aula Expandidas (Manuscript)**](../lectures/09-exercise-phase-diagram-flash/index.html)
+- 📋 [**Página da Aula 09 no Portal do Curso**](../lectures/09-exercise-phase-diagram-flash.qmd)
+- ⬇️ [**Baixar Apresentação em PDF**](pdf/09-exercise-phase-diagram-flash.pdf){target="_blank"}
+- 📝 [**Lista 04** — Separação flash, constantes de equilíbrio e trem de três estágios (AB2)](../assignments/lista-04.qmd)
+- 📝 [**Projeto Computacional 2** — Projeto final: trem de separação, fracionamento de GLP e ciclo Brayton (AB2)](../assignments/projeto-02.qmd)
+
+⬅️ **Anterior**: [08 · DWSIM: Comportamento de Fases e ELV](08-dwsim.qmd) ([📖 Manuscrito](../lectures/08-dwsim/index.html))
+
+:::

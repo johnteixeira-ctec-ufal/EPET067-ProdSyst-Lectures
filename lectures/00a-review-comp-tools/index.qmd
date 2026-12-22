@@ -1,0 +1,742 @@
+---
+title: "Revisão de Ferramentas Computacionais"
+subtitle: "EPET-067 Instalações de Produção Petrolíferas — Notas de Aula 00a"
+author:
+  - name: Jonathan da Cunha Teixeira
+    affiliation: Universidade Federal de Alagoas (UFAL), Centro de Tecnologia (CTEC), Curso de Engenharia de Petróleo
+    email: jonathan.teixeira@ctec.ufal.br
+abstract: |
+  Estas notas revisam e aprofundam o ferramental computacional empregado ao longo de EPET-067 para modelagem, simulação e auditoria de sistemas de produção de petróleo e gás natural: ambientes reprodutíveis em notebooks (Deepnote, Jupyter e Colab), estruturas de dados e *data frames* para séries operacionais e tabelas PVT, visualização diagnóstica com Matplotlib e métodos numéricos do ecossistema NumPy/SciPy (busca de raízes de equações não lineares, resolução de equações cúbicas de estado, regressão e calibração de modelos, interpolação monotônica e funções especiais). Discutem-se armadilhas clássicas de engenharia — inconsistência dimensional entre unidades SI e de campo, seleção espúria de raízes termodinâmicas, instabilidade na interseção nodal e confusão entre convergência numérica, calibração e validação física (Jansen, 2020, Apêndices A e D; Stanko, 2022, §3.2).
+keywords: [Python, SciPy, métodos numéricos, equação de estado, Peng-Robinson, ajuste de curvas, interpolação, consistência dimensional]
+lang: pt-BR
+other-links:
+  - text: "Página da Aula 00a"
+    href: "../00a-review-comp-tools.html"
+    icon: "journal-text"
+  - text: "Slides RevealJS (00a)"
+    href: "../../slides/00a-review-comp-tools.html"
+    icon: "easel"
+  - text: "Slides em PDF (00a)"
+    href: "../../slides/pdf/00a-review-comp-tools.pdf"
+    icon: "file-earmark-pdf"
+  - text: "Lista de Revisão A"
+    href: "../../assignments/revisao-a.html"
+    icon: "check2-square"
+  - text: "Índice de Aulas (Lectures)"
+    href: "../index.html"
+    icon: "collection"
+  - text: "Início do Curso"
+    href: "../../index.html"
+    icon: "house"
+---
+
+::: {.callout-note appearance="simple"}
+**Navegação na disciplina:** [🏠 Início do Curso](../../index.html) · [📖 Índice de Aulas](../index.html) · [📋 Página da Aula 00a](../00a-review-comp-tools.html) · [🎞️ Slides (RevealJS)](../../slides/00a-review-comp-tools.html) · [⬇️ Slides (PDF)](../../slides/pdf/00a-review-comp-tools.pdf) · [📄 Lista de Revisão A](../../assignments/revisao-a.html)
+:::
+
+::: {.callout-tip title="Como estudar com estas notas expandidas"}
+Este manuscrito reorganiza integralmente os slides da **Aula 00a** em texto corrido e os aprofunda com blocos adicionais de engenharia (**Fundamentação teórica**, **Nota de engenharia**, **Observação** e **Atenção / Armadilha**), além de uma **Síntese de Engenharia e Integração Sistêmica** baseada nos livros-texto de **Guo, Liu & Tan (2017)**, **Stanko (2022)** e **Jansen (2020)**. Utilize os links acima (ou na barra lateral direita) para alternar entre o manuscrito, os slides interativos RevealJS, a página da aula e as listas/projetos associados.
+:::
+
+# Ambiente de trabalho, reprodutibilidade e linguagem {#sec-1}
+
+Na engenharia de produção integrada, cálculos de perda de carga, balanço de materiais e equilíbrio de fases precisam ser auditáveis por outros engenheiros (memória de cálculo viva). Notebooks interativos unificam hipóteses físicas, equacionamento em LaTeX, código-fonte e gráficos diagnósticos em um único documento. Independentemente da plataforma adotada (Jupyter local, VS Code, Deepnote ou Google Colab), todo cálculo de engenharia deve explicitar unidades, condições-padrão adotadas e critérios de convergência (Stanko, 2022, Apêndice J).
+
+## O quê é o deepnote?
+
+O [Deepnote](https://deepnote.com/) é um [bloco de anotações Jupyter hospedado](https://datasciencenotebook.org/jupyter-notebook-online) com uma série de recursos para tornar os notebooks melhores para colaboração e mais fáceis de usar para usuários menos técnicos.
+
+Ao ter [colaboração](https://datasciencenotebook.org/jupyter-realtime-collaboration), [versionamento](https://datasciencenotebook.org/jupyter-version-control) e [comentários](https://datasciencenotebook.org/jupyter-comments) em tempo real, é uma ótima plataforma para equipes que precisam colaborar no mesmo notebook. Além disso, as equipes podem organizar seus notebook em uma estrutura wiki-like para que tudo seja fácil de encontrar.
+
+![O quê é o deepnote?](img/deepnote-icon.png){fig-align="center" width="70%"}
+
+Nele adiciona uma série de recursos para facilitar o trabalho em notebooks. Por exemplo, permite que você se conecte diretamente a fontes de dados externas (**ex.** Snowflake, Postgres, etc...) e tem um builder gráfico para visualização.
+
+Deepnote tem um nível gratuito e oferece ainda mais vantagens gratuitas para [usuários educacionais](https://deepnote.com/education).
+
+## Caracteristicas
+
+* Compatível com [jupyter notebook](https://jupyter.org/);
+* Linguagem de programação aceitas:
+  * Python
+  * Julia
+  * R
+  * Scala
+  * Ruby
+  * etc.
+* Possibilidade de conexão com:
+  * data warehouses (AWS, GCP, etc.)
+  * bancos de dados (Postgres, MongoDB, etc.)
+  
+
+## Caracteristicas (cont.)
+
+* O agendamento de notebooks (runs) é integrado
+* Execução de notebooks em contêineres (*DockerFile*)
+* Edição colaborativa, possibilidade de vários editores ao mesmo tempo!
+* Totalmente configuráveis, assim podemos realizar qualquer configuração e gerenciar bibliotecas
+* **acesso a GPU’s e TPU's**, este último apenas no plano pago
+* Não depende de maquina local.
+
+## Python
+
+Linguagem de programação que apresenta como pontos fortes:
+
+* **Alto nível**;
+* **Interpretada** de scripts;
+* Tipagem dinâmica e forte;
+* **Multiplataforma**;
+* Interativa;
+* Interoperabilidade com bibliotecas externas escritas em C, Fortran;
+* Python pode se tornar mais rápido por meio de **bibliotecas externas**, compiladores JIT (`numba`) e otimizações com ferramentas como o `cython`;
+
+## "Duck" Tipagem
+
+A tipagem dinâmica (*duck typing*), embora prática, torna a linguagem Python mais lenta, pois:
+
+> "Se anda como um pato e grasna como um pato, então é um pato"
+
+Para realizar qualquer operação em uma variável, o python realiza muitas operações e lê muitos metadados.
+
+::: {.callout-note title="Nota de engenharia: Consistência dimensional e conversão entre unidades SI e de campo"}
+Linguagens de tipagem dinâmica manipulam números puros sem carregar unidades físicas automaticamente. Conforme destaca **Jansen (2020, Apêndice A-4)**, erros de unidades estão entre as falhas mais graves em projetos de produção. Adote uma disciplina estrita nos códigos:
+
+1. **Condições-padrão (*Standard Conditions*)**: no SI prático de petróleo usam-se $p_{sc} = 1{,}01325\text{ bar}$ ($101\,325\text{ Pa}$) e $T_{sc} = 15\ ^\circ\text{C}$ ($288{,}15\text{ K}$) ou $15{,}56\ ^\circ\text{C}$ ($60\ ^\circ\text{F}$), enquanto em unidades de campo americanas (*Field Units*) usam-se $14{,}696\text{ psia}$ e $60\ ^\circ\text{F}$ ($519{,}67\ ^\circ\text{R}$). Sempre documente qual convenção define o $\text{Sm}^3$ ou $\text{scf}$ (**Guo et al., 2017, Apêndice A**).
+2. **Pressão absoluta vs. manométrica**: todas as equações termodinâmicas (fator $Z$, EOS de Peng–Robinson, balanço $p/Z$ e IPR/TPR de gás em $p^2$) exigem **pressão absoluta** (`bara`, `psia`) e **temperatura absoluta** (`K`, `°R`). Usar `barg` ou `°C` diretamente em $pV = ZnRT$ invalida todo o cálculo.
+3. **Padrão recomendado**: converta todas as entradas para SI coerente (`Pa`, `K`, `m`, `kg`, `s`, `mol`) na fronteira de entrada das funções e só converta para unidades práticas de engenharia (`bar`, `°C`, `Sm³/d`, `STB/d`) na exibição de tabelas e gráficos.
+:::
+
+## Atalhos importantes
+
+* Ctrl + Espaço - Lista de Funções, variáveis, opções, etc.
+* Ctrl + S - Salva o status atual do notebook
+* Ctrl + F9 - Roda todo o notebook
+* Ctrl + F8 - Roda a célula anterior
+* Ctrl + F10 - Roda a próxima célula
+* Ctrl + / - Comenta a linha ou linhas selecionadas
+* Shift + Alt + Seta - Seleciona em bloco
+
+# Estruturas de dados, séries de produção e *data frames* {#sec-2}
+
+Dados reais de produção — pressões de fundo ($p_{wf}$) e de cabeça ($p_{wh}$), aberturas de *choke*, testes de poço, análises composicionais e tabelas PVT (*Black-Oil*) — são naturalmente multivariados e tabulares. Vetores NumPy garantem desempenho numérico vetorizado, dicionários organizam metadados de poços e equipamentos, e *data frames* (`pandas` em Python, `DataFrames.jl` em Julia) estruturam séries históricas para limpeza, filtragem e reconciliação.
+
+## Principais tipos de variáveis
+
+1. Lista| array
+1. Dicionário
+1. Dados tabelados (*data frames*)
+
+## Lista | array (Python)
+
+Basicamente são "**vetores**" que armazenam qualquer tipo de variáveis (int, float, string, etc...)
+
+```python
+# Define a lista
+param = ["Porosidade", "Permeabilidade", "Vazão de óleo", "Vazão de gás", "Influxo"]
+
+# imprime, depois que rodar a célula, apenas o primeiro elemento da lista
+param[0]
+```
+
+```python
+# Define a lista
+vals = [0.3, 1000, 1.58e6, 8.65e6, 1.06e5]
+
+# imprime, depois que rodar a célula, a lista criada
+vals
+```
+
+> **Atenção:** Indexação de vetores no Python inicia em 0 (zero)
+
+::: {.callout-tip title="Observação: Vetorização NumPy em varreduras de análise nodal e malhas PVT"}
+Evite usar listas puras do Python (`list`) para cálculos matemáticos elemento a elemento. Um `numpy.ndarray` executa operações compiladas em C sobre vetores inteiros de vazão $q$ ou pressão $p$, acelerando em $50\times$ a $200\times$ a geração de curvas IPR/TPR ([Aula 03](../03-prod-profile-calcs/index.html) e [Aula 04](../04-nodal-analysis/index.html)) e envelopes de fases ([Aula 06](../06-phase-diagram-flash-calcs/index.html)), além de aproximar a escrita do código da própria notação vetorial da engenharia.
+:::
+
+## Dicionários (Python)
+
+São vetores com identificação indexada, podem armazenar qualquer tipo de variáveis (int, float, string, etc...)
+
+```python
+# Define dicts
+rocha = {"Porosidade": [0.2, 0.5, 0.9], "Permeabilidade": [1000., 506, 100.]}
+
+historico = {"Vazão de óleo": [1.58e6, 2.63e6, 5.8e6], "Vazão de gás": [9.85e6, 1.03e7, 1.038e7]}
+
+# compõe 2 ou mais dict em um outro dict
+campo = {"propriedades": rocha, "dados": historico}
+
+# imprime, depois que rodar a célula, o dicionário criado
+campo
+```
+
+## Acessando dados dos Dicionários
+
+O acesso aos dados de um dicionário é feito através da identificação indexada
+
+```python
+# acessar os dados de permeabilidade do campo
+print("Permeabilidade: ", campo["propriedades"]["Permeabilidade"])
+
+# acessar os a Vazão de óleo do histórico do campo
+print("Qo [STB]: ", campo["dados"]["Vazão de óleo"])
+```
+
+* O acesso é o mesmo para <span style="color:purple;">Julia</span> e <span style="color:blue;">Python</span>
+
+![Acessando dados dos Dicionários](img/df.png){fig-align="center" width="70%"}
+
+## Data frames
+
+É um conjunto de informações dispostos em tabelas, que podem ser analisados, processados, filtrados e adicionar outros dados (também tabelados), similar a uma banco de dados. Pode ser criados a partir de valores separados por vírgula (arquivos .csv), ou a partir de um dicionário. **É necessário** importar a biblioteca `pandas` (para <span style="color:blue;">Python</span>) e `DataFrames` (para <span style="color:purple;">Julia</span>).
+
+![Data frames](img/deepnote-4.png){fig-align="center" width="70%"}
+
+::: {.callout-note title="Observação: Distinção entre variáveis medidas, derivadas e previstas em *data frames*"}
+Ao estruturar dados operacionais de campo em `pandas.DataFrame`, mantenha colunas separadas e claramente nomeadas para: (a) **variáveis medidas** diretamente por instrumentos (`p_wh_bar`, `T_wh_C`, `choke_pct`), sujeitas a ruído, deriva e falhas de sensor; (b) **variáveis derivadas/alocadas** (`q_oil_Sm3d` rateada de teste de poço); e (c) **predições do modelo** (`p_wf_calc_bar`). Jamais sobrescreva o dado bruto medido com valores filtrados ou imputados.
+:::
+
+## Criando Data frame a partir de arquivos csv
+
+Primeiro precisamos subir o arquivo csv para o [deepnote](https://deepnote.com/) artravés de `+`, abrindo uma caixa de diálogo para seleção de um arquivo qualquer.
+
+
+![Criando Data frame a partir de arquivos csv](img/adf.png){fig-align="center" width="70%"}
+
+## Criando Data frame a partir de arquivos csv II (Python)
+
+Quando o arquivo estiver no diretório de arquivos temporários, basta criar o data frame, através de:
+
+```python
+# importa a biblioteca pandas
+import pandas as pd
+
+# Cria o data frame
+df = pd.read_csv("/root/work/data.csv")
+
+# Mostra o data frame ao final do processo
+df
+```
+
+## Criando Data frame a partir de dicionário (Python)
+
+```python
+# importa a biblioteca pandas (caso não tenha importado antes)
+import pandas as pd
+
+# importanto numpy
+import numpy as np
+
+# gerador de números aleatórios (semente fixa para reprodutibilidade)
+rng = np.random.default_rng(42)
+
+# criando aleatoriamente 10 dados entre 100 e 200
+x = 100 + 100*rng.random(10)
+# criando aleatoriamente 10 dados entre 60 e 80
+y = 60 + 20*rng.random(10) 
+
+# Cria o data frame
+df = pd.DataFrame.from_dict({'x': x, 'y': y})
+
+# Mostra o data frame ao final do processo
+df
+```
+
+## Acessando dados do Data frame
+
+* Modo 1 (funciona para <span style="color:blue;">Python</span>)
+
+```python
+df['x']
+```
+
+* Modo 2 (funciona para <span style="color:blue;">Python</span> e <span style="color:purple;">Julia</span>)
+
+```python
+df.x
+```
+
+## Analisando dados do Data frame (Python)
+
+* Descrição geral dos dados
+
+```python
+df.describe(include='all')
+```
+
+* Mostrando apenas os primeiros valores
+
+```python
+df.head()
+```
+
+* Mostrando apenas os últimos valores
+
+```python
+df.tail()
+```
+
+* Mostrando aleatoriamente 5 valores
+
+```python
+df.sample(5)
+```
+
+## Modificando dados do Data frame (Python)
+
+* Alterando os nomes das colunas
+
+```python
+df.columns = ['aleatorio1', 'aleatorio2']
+df
+```
+
+* Alterando valores
+
+```python
+df['aleatorio1'] = 0.778 * df['aleatorio1'] + 2.0
+df
+```
+
+* Criando novos valores
+
+```python
+df['aleatorio1_original'] = df['aleatorio1'] / 0.778 - 2.0
+df['aleatorio1xaleatorio2'] = df['aleatorio1'] * df['aleatorio2']
+df
+```
+
+* Removendo valores
+
+```python
+# Para remover definitivamente a coluna, utilizar o inplace=True
+df.drop('aleatorio1', axis='columns', inplace=True)
+df
+```
+
+* Criando novos valores nulos
+
+```python
+df['zeros'] = 0.0
+df
+```
+
+# Visualização diagnóstica em engenharia de produção {#sec-3}
+
+Em sistemas acoplados reservatório–poço–superfície, o gráfico não é mero ornamento: é instrumento primário de verificação física. Inspecionar visualmente curvas IPR $\times$ TPR/VLP, envelopes de fases $p$–$T$, mapas operacionais de *chokes*/compressores e resíduos de regressão permite detectar imediatamente multiplicidade de raízes, cruzamentos do ponto de bolha e extrapolações indevidas (Jansen, 2020, Cap. 1 e Cap. 8).
+
+## Plotagem de dados (Python)
+
+A biblioteca `matplotlib` é uma coletânea de comandos e funções, muito parecidas com o `MATLAB`, por simplificação usamos os comandos/funções `inline` usando a macro `%matplotlib inline`, da seguinte forma:
+
+```python
+# importanto biblioteca...
+import matplotlib.pyplot as plt
+%matplotlib inline
+```
+
+## Gráfico 1D (Python)
+
+A plotagem segue a seguinte sintaxe:
+
+> plt.plot(x, y, linha_marcador_config, label="legenda")
+> plt.xlabel("nome-do-eixo-x")
+> plt.ylabel("nome-do-eixo-y")
+> plt.legend()
+
+```python
+# importanto biblioteca...
+import matplotlib.pyplot as plt
+%matplotlib inline
+
+# criando aleatoriamente 10 dados entre 100 e 200
+rng = np.random.default_rng(42)
+x = 100 + 100*rng.random(10)
+
+plt.plot(x, 5.8 * x + 1 + rng.normal(0, 3, x.shape),'o', label="dados aleatórios")
+plt.xlabel("x"); plt.ylabel("y")
+plt.legend()
+```
+
+::: {.callout-tip title="Nota de engenharia: Boas práticas gráficas para memoriais de cálculo (EPET-067)"}
+Segundo as diretrizes de comunicação técnica compiladas por **Stanko (2022, Apêndice J)** a partir das notas de Standing e Golan, todo gráfico técnico submetido nas listas e projetos da disciplina deve conter:
+
+- Rótulos nos eixos com grandeza física, símbolo e **unidade explícita** entre colchetes, ex.: `Vazão de gás, q_g [10⁶ Sm³/d]` e `Pressão de fundo, p_wf [bara]`;
+- Diferenciação clara entre **dados medidos** (marcadores discretos: `'o'`, `'s'`, sem linha ligando ruído) e **modelos/correlações** (curvas contínuas ou tracejadas);
+- Indicação explícita de limites operacionais (ex.: pressão de bolha $p_b$, razão crítica do *choke*, velocidade erosional ou capacidade máxima do separador).
+:::
+
+## Multiplos gráficos 1D (Python)
+
+```python
+# importanto biblioteca...
+import matplotlib.pyplot as plt
+%matplotlib inline
+
+# usando funções e arrays do numpy
+t = np.arange(0,5,.2)
+# adicionar gráfico por gráfico
+plt.plot(t,t,'b');
+plt.plot(t,t**2, '-.r');
+plt.plot(t,t**3, 'g');
+plt.plot(t,t**4, '-ok');
+# ou inline tudo em uma única chamada
+#plt.plot(t,t,'b', t, t**2, 'r', t, t**3, 'g');
+plt.legend(['linear', 'quadrática','cúbica', 'quarta']);
+plt.ylim([0,50]);
+```
+
+## Gráfico 2D (Python)
+
+A plotagem segue a seguinte sintaxe:
+
+> plt.contour(x, y, valures, color='cor-da-linha', levels=valores-para-os-contornos)
+> plt.contourf(x, y, valures)
+> plt.colorbar()
+
+```python
+import numpy as np
+
+x,y = np.meshgrid(np.arange(-2, 2, .2), np.arange(-2, 2, .25))
+z = x*np.exp(-x**2 - y**2)
+plt.contourf( x, y, z)
+plt.colorbar()
+plt.contour(x, y, z, colors = 'k', linewidths=3.0)
+```
+
+## Gráfico 2D II (Python)
+
+Melhorando o plot
+
+```python
+# importanto biblioteca...
+import matplotlib.pyplot as plt
+%matplotlib inline
+import numpy as np
+
+x,y = np.meshgrid(np.arange(-2, 2, .2), np.arange(-2, 2, .25))
+z = x*np.exp(-x**2 - y**2)
+plt.contourf( x, y, z)
+plt.colorbar()
+cv = plt.contour(x, y, z, colors = 'k', linewidths=3.0, levels=np.linspace(-2,2, 40))
+# Adiciona os valores dos contornos, fig.levels[::x] controla a frequencia dos valores, menos x mais contornos
+plt.clabel(cv, cv.levels[::2], inline=1, fontsize=10)
+```
+
+## Outros Matplotlib exemplos (Python)
+
+Mais Informações:
+
+* [PyPlot Tutorial](http://matplotlib.org/users/pyplot_tutorial.html)
+* [`plot()` function reference](http://matplotlib.org/api/pyplot_api.html#matplotlib.pyplot.plot)
+* [Samples gallery](http://matplotlib.org/gallery.html)
+
+![Outros Matplotlib exemplos (Python)](https://www.fullstackpython.com/img/logos/scipy.png){fig-align="center" width="70%"}
+
+# SciPy: raízes não lineares, EOS cúbicas, calibração e interpolação {#sec-4}
+
+Quase todos os modelos estacionários desta disciplina recaem em quatro operações numéricas fundamentais (Jansen, 2020, Apêndice D): (i) resolução de equações algébricas não lineares escalares ou em rede (ponto de operação na [Aula 04](../04-nodal-analysis/index.html) e equação de Rachford–Rice na [Aula 06](../06-phase-diagram-flash-calcs/index.html)); (ii) raízes polinomiais de equações de estado cúbicas; (iii) estimação de parâmetros por mínimos quadrados (calibração de IPR e declínio); e (iv) interpolação de tabelas PVT e curvas de bombas/compressores.
+
+## Biblioteca Scipy
+
+A biblioteca utilizada para a realização de ajustes é o `scipy`. Ele apresenta módulos ou um kit de ferramentas ciêntífico (*Scientific Toolkit*) em python, de onde existem uma série de funções de algebra linear, otimização, zero de funções, "resolvedores" numéricos (*solvers*). Todos estes separado em subpacotes que cobrem diferentes áreas da computação ciêntífica.
+
+### Módulos do Scipy
+
+
+* Funções especiais (`scipy.special`)
+* Otimização (`scipy.optimize`)
+* Integrações (`scipy.integrate`)
+* Interpolações (`scipy.interpolate`)
+* Algebra linear (`scipy.linalg`)
+* Estatistica (`scipy.stats`)
+* Processamento de imagem (`scipy.ndimage`)
+* Funções de entrada/saida de arquivos (`scipy.io`)
+* E muito mais...
+
+## Zero de funções não-lineares (Python)
+
+Há varios métodos de encontrar o zero (raiz) usando o `scipy` ou até mesmo o `numpy`. Dentre os métodos que podemos listar são:
+
+* Secante
+* Bissecção
+* Newton
+
+`fsolve` e `root` (módulo `optimize`) usam métodos híbridos do tipo Newton/Powell; secante, bissecção e Newton também estão disponíveis em `scipy.optimize` (`secant`/`newton`, `bisect`, `brentq`) 
+
+![Uso de Zero de funções não-lineares (Python). Fonte: 10.4043/8776-MS](img/Fig-2-V-L-E-of-the-Five-Reservoir-Fluids.png){fig-align="center" width="70%"}
+
+::: {.callout-warning title="Atenção / Armadilha: Convergência numérica não é validação física: métodos fechados vs. abertos"}
+Em problemas de produção (**Jansen, 2020, Apêndice D-1**), a escolha do algoritmo de busca de raízes para $f(x)=0$ tem implicações físicas diretas:
+
+- **Métodos de confinamento (`scipy.optimize.brentq`, bisseção, *regula falsi*)**: exigem um intervalo $[a, b]$ físico com troca de sinal, $f(a)\cdot f(b) < 0$, e **garantem** convergência dentro do domínio válido — ideais para a equação monotônica de Rachford–Rice ($V \in [0, 1]$ na [Aula 06](../06-phase-diagram-flash-calcs/index.html)) e para o balanço de materiais $p/Z$ de gás seco ($p_R \in [p_{ab}, p_i]$ na [Aula 03](../03-prod-profile-calcs/index.html)).
+- **Métodos abertos (`newton`, `fsolve` / Newton–Raphson)**: convergem quadraticamente perto da raiz, mas dependem da estimativa inicial $x_0$ e da derivada $f'(x)$. Na análise nodal multifásica ([Aula 04](../04-nodal-analysis/index.html)), a curva TPR em formato de "J" pode cruzar a IPR em **dois pontos** (um instável à esquerda e um estável à direita): um `fsolve` inicializado em baixa vazão pode convergir exatamente para o ponto fisicamente **instável**, ou divergir para vazões/pressões negativas! Sempre inspecione o gráfico de $f(x)$, verifique $|f(x^*)| < \text{tol}$ e teste a estabilidade física.
+:::
+
+## Equação de estado (EOS)
+
+Uma equação de estado é uma **equação termodinâmica** que descreve o estado da matéria sob um dado conjunto de condições físicas (PVT). É uma equação constitutiva que provê uma relação matemática entre duas ou mais funções de estado associadas com a matéria, tais como sua temperatura, pressão, volume, energia interna ou entropia. Equações de estado são úteis para a descrição das propriedades de fluidos e de misturas de fluidos (Propriedades dos HC).
+
+### EOS de Peng-Robinson
+
+
+Na engenharia de reservatórios precisamos entender o comportamento dos fluidos (água, gás e óleo), nas diferentes condições de reservatórios e de superfície.
+
+A equação de estado mais utilizada é a EOS de Peng-Robinson (1976), que nada mais é que uma modificação da equação de Van der Waals:
+
+$$p = \frac{RT}{\hat{v}-b_{PR}} - \frac{a_{PR}}{\hat{v}(\hat{v}+b_{PR}) + b_{PR}(\hat{v}-b_{PR})}$$
+
+onde: $a_{PR}=\sum_{i,j=1}^{n_c}y_iy_ja_{ij}$ e $b_{PR}=\sum_{i=1}^{n_c}y_ib_{i}$
+
+com, $a_{ii} = 0.45724\left(\frac{R^2T_{ci}^2}{p_{ci}}\right)\alpha_i,\ a_{ij} = a_{ji} = \sqrt{a_{ii}a_{jj}}(1-k_{ij}), \quad \alpha_i=[1+m_i(1-\sqrt{T_{ri}})]^2$
+
+## EOS de Peng-Robinson solução
+
+A EOS de Peng-Robinson é uma variação apropriada para moléculas que são assimétricas, típica de mistura de HC e é uma variação importante para a simulação do equilíbrio vapor-líquido e o diagrama de fases. 
+
+Quando a temperatura e a pressão de uma mistura gasosa e os parâmetros $a_{PR}$ e $b_{PR}$ são dados, então para encontrar o volume específico você teria que resolver o EOS cúbica para o volume específico, $\hat{v}$. Isso representa uma equação algébrica em uma incógnita, o volume específico. A EOS Peng–Robinson resulta em:
+
+$$p \hat{v}^3 + (b_{PR}p-RT)\hat{v}^2 + (a_{PR}-3pb_{PR}^2-2RTb_{PR})\hat{v} + (pb_{PR}^3+RTb_{PR}^2 - a_{PR}b_{PR}) = 0$$
+
+Com a resolução desta equação cúbica, podemos determinar quaisquer propriedades do fluido ou mistura.
+
+
+![EOS de Peng-Robinson solução](img/Van_der_Waals_CO2.svg.png){fig-align="center" width="70%"}
+
+## EOS de Peng-Robinson algoritmo
+
+**Passo#1**: Primeiro, você precisa preparar uma função que calculará um $f(x)$, neste caso $f(\hat{v})$, para uma dada temperatura, pressão e propriedades termodinâmicas, irá calcular o $b_{PR}$ e $a_{PR}$ e retornar a EOS cúbica. Poderás chama-la de "volume_espec".
+
+**Passo#2**: Teste! a função "volume_espec", para emitir um resultado. **SEMPRE É BOM FAZER TESTES NO DECORRER DA IMPLEMENTAÇÂO!!!**, pois é para isso que serve o notebook.
+
+**Passo#3**: Quando você usa “fzero”, a função "volume_espec" será avaliada para uma variedade de $\hat{v}$, cujo o valor retornado é o volume específico da mistura de HC nas condições avaliadas.
+
+```python
+from scipy.optimize import fsolve
+v = fsolve(volume_espec, 2.0)
+```
+
+```julia
+v = nlsolve(volume_espec!, [2.0])
+```
+
+Com isso, você poderá plotar $p$ x $Z$ para a mistura de HC.
+
+::: {.callout-important title="Fundamentação teórica: Forma polinomial em $Z$ e seleção termodinâmica das raízes líquida e vapor"}
+Reescrevendo a EOS de Peng–Robinson (1976) em termos do fator de compressibilidade $Z = p\hat{v}/(RT)$, obtém-se o polinômio cúbico adimensional (**Jansen, 2020, §2.5; Aula 06**):
+
+$$Z^3 - (1 - B)Z^2 + (A - 3B^2 - 2B)Z - (AB - B^2 - B^3) = 0$$
+
+com $A = \dfrac{a\alpha\, p}{(RT)^2}$ e $B = \dfrac{b\, p}{RT}$ (onde a covolume físico impõe que toda raiz válida satisfaça $Z > B$, equivalente a $\hat{v} > b$). Usar `np.roots([1, -(1-B), A-3*B**2-2*B, -(A*B-B**2-B**3)])` é muito mais seguro que `fsolve` com um único chute inicial, porque revela **todas** as três raízes:
+
+- **1 raiz real ($Z > B$)** e 2 complexas conjugadas: sistema monofásico/supercrítico;
+- **3 raízes reais distintas**: a menor raiz ($Z_L > B$) representa a fase **líquida**, a maior ($Z_V$) representa a fase **vapor**, e a raiz intermediária corresponde a uma região mecanicamente instável ($\partial p/\partial \hat{v} > 0$) sem significado físico. Se uma única fase estiver presente dentro da região de três raízes reais, a raiz termodinamicamente estável é aquela que apresenta **menor energia livre de Gibbs** (menor coeficiente de fugacidade $\phi$).
+:::
+
+## Ajuste de curvas
+
+Dado um conjunto de dados composto por um grupo de pontos (ex.: um histórico de produção), queremos encontrar o melhor ajuste que represente este conjunto de dados.
+
+Muitas vezes temos um conjunto de dados composto por dados seguindo uma tendência ou uma expressão não-linear conhecida, mas cada dado tem um desvio padrão que os torna dispersos pela linha de melhor ajuste. Podemos obter uma única linha usando a função `curve-fit()`, usando `SciPy`.
+
+## Ajustando curvas (linear e não-linear)
+
+Para esta aplicação, precisamos de dados de teste para implementar o ajuste de curva e podemos definir um simples x, como input, e y, como output, de dados. Você pode aplicar o mesmo método para seus dados de resposta.
+
+Em seguida, definiremos várias funções para usar na função 'curve_fit` e verificaremos suas diferenças no ajuste. Você também pode adicionar ou alterar as equações para obter os melhores parâmetros de ajuste para seus dados.
+
+Usamos as equações abaixo como as funções de ajuste:
+
+$$y = ax^2 + bx + c,\qquad y = ax^3 + bx + c,\qquad y = ax^3 + bx^2 + c,\qquad y = ae^{bx}+c$$
+
+Com as equações definidas, escrevemos em python a seguir.
+
+::: {.callout-note title="Observação: Calibração vs. validação independente em dados de teste de poço"}
+Um coeficiente de determinação $R^2 \approx 0{,}99$ ao ajustar `scipy.optimize.curve_fit` sobre um teste isócrono de gás ($q_g = C(p_R^2 - p_{wf}^2)^n$, como na [Lista de Revisão B](../../assignments/revisao-b.html)) ou sobre curvas de declínio de Arps (**Guo et al., 2017, Cap. 8**) não valida o modelo fora das condições ensaiadas. Sempre:
+
+1. Inspecione a matriz de covariância `pcov` retornada por `curve_fit` ($\sigma_i = \sqrt{\mathrm{diag}(\mathrm{pcov})_i}$): com apenas 3 ou 4 pontos ruidosos, $C$ e $n$ apresentam forte colinearidade;
+2. Verifique se os parâmetros estimados respeitam os **limites físicos** (por exemplo, $0{,}5 \le n \le 1{,}0$ na equação de *backpressure*; se o ajuste livre fornecer $n = 1{,}25$, houve não estabilização transiente no teste e o parâmetro não pode ser extrapolado!);
+3. Distinga **calibração** (ajuste aos dados históricos disponíveis) de **validação** (teste preditivo frente a medições independentes não utilizadas na regressão, **Stanko, 2022, §3.2**).
+:::
+
+## Ajustando curvas (código 1/2) (Python)
+
+```python
+from scipy.optimize import curve_fit
+
+# dados
+y = np.array([12,11,13,15,16,16,15,14,15,12,11,12,8,10,9,7,6])
+x = np.array(range(len(y)))
+
+
+# funções de ajuste
+def func1(x, a, b, c):
+    return a*x**2+b*x+c
+
+def func2(x, a, b, c):
+    return a*x**3+b*x+c
+
+def func3(x, a, b, c):
+    return a*x**3+b*x**2+c
+
+def func4(x, a, b, c):
+    return a*np.exp(b*x)+c 
+```
+
+## Ajustando curvas (código 2/2) (Python)
+
+```python
+# Ajuste
+params, _ = curve_fit(func1, x, y)
+a, b, c = params[0], params[1], params[2]
+yfit1 = a*x**2+b*x+c
+
+params, _  = curve_fit(func2, x, y)
+a, b, c = params[0], params[1], params[2]
+yfit2 = a*x**3+b*x+c
+
+params, _  = curve_fit(func3, x, y)
+a, b, c = params[0], params[1], params[2]
+yfit3 = a*x**3+b*x**2+c
+
+params, _  = curve_fit(func4, x, y)
+a, b, c = params[0], params[1], params[2]
+yfit4 = a*np.exp(x*b)+c
+
+# visualizando os resultados...
+plt.plot(x, y, 'bo', label="dados")
+plt.plot(x, yfit1, label="y=a*x^2+b*x+c")
+plt.plot(x, yfit2, label="y=a*x^3+b*x+c")
+plt.plot(x, yfit3, label="y=a*x^3+b*x^2+c")
+plt.plot(x, yfit4, label="y=a*exp(b*x)+c")
+plt.xlabel('x')
+plt.ylabel('y')
+plt.legend(loc='best', fancybox=True, shadow=True)
+plt.grid(True)
+plt.show() 
+```
+
+## Interpolação de funções
+
+A **interpolação** consiste em determinar, a partir de um conjunto de **dados discretos**, uma **função** ou um conjunto de **funções** analíticas que possam servir para a determinação de qualquer valor no domínio de definição. Pode-se ver a interpolação como um processo numérico que mapeia uma função discreta para uma função contínua onde não sabemos a expressão!.
+
+![Interpolação de funções](img/scipy_interp.png){fig-align="center" width="70%"}
+
+### Interpolação de funções (código) (Python)
+
+```python
+import numpy as np
+x = np.arange(-1,11)
+y = np.exp(-x/3.)
+f = lambda xn: np.interp(xn, x, y)  # interpolação linear
+
+xnew = np.arange(0, 9, 0.1)
+ynew = f(xnew)   # usamos a função de interpolação definida com `np.interp` (`interp1d` é legado no SciPy)
+plt.plot(x, y, 'o', xnew, ynew, '+');
+```
+
+::: {.callout-warning title="Nota de engenharia: Interpolar não é extrapolar: preservação de monotonicidade em tabelas PVT"}
+Tabelas de propriedades de fluidos ($B_o(p)$, $R_s(p)$, $Z(p,T)$, $\mu_o(p)$) e curvas características de bombas (BCS/ESP) possuem derivadas descontínuas em pontos físicos críticos — notadamente na **pressão de bolha $p_b$**, onde $B_o(p)$ passa de crescente ($p < p_b$, liberação de gás) a decrescente ($p > p_b$, compressão de líquido subsaturado) (**Stanko, 2022, §4.1**). Aplicar *spline* cúbico global através de $p_b$ gera oscilações não físicas (efeito de Gibbs/overshoot) que podem impedir a convergência de simuladores de rede. Prefira interpolação linear por partes (`np.interp`) ou interpolação cúbica monotônica (`scipy.interpolate.PchipInterpolator`), interpolando separadamente os ramos saturado e subsaturado, e **sinalize explicitamente qualquer extrapolação** fora do intervalo experimental.
+:::
+
+# Funções especiais em escoamento e transferência de calor {#sec-5}
+
+Soluções analíticas de problemas transientes de difusividade hidráulica no reservatório (regime infinito atuante em testes de pressão e *tight gas*) e de difusão térmica radial/axial em poços e dutos submarinos apoiam-se na integral exponencial $E_1(x)$ e na função erro $\mathrm{erf}(x)$, implementadas em `scipy.special`.
+
+## Funções Especiais
+
+Como o próprio nome diz... neste módulo encontraremos diversas funções especiais e amplamente utilizadas nas soluções analíticas de problemas de fluxo em meio porosos:
+
+* Função exponencial integral ($E_1$)
+* Função de erro ($\mathtt{erf}$)
+
+### Função exponencial integral
+
+Esta é uma função especial, que é definida por:
+
+$$E_1(x) = \int_x^\infty\frac{e^{-\xi}}{\xi}d\xi$$
+
+e apresenta a seguinte forma:
+
+![Funções Especiais](https://mathworld.wolfram.com/images/eps-svg/ExponentialIntegral.svg){fig-align="center" width="70%"}
+
+::: {.callout-tip title="Fundamentação teórica: Convenção de sinal entre $E_1(x)$ e $\mathrm{Ei}(-x)$ no SciPy e aplicações em E&P"}
+Atenção à convenção matemática no `scipy.special`: em muitos livros de engenharia de reservatórios (**Jansen, 2020, Cap. 6; Guo et al., 2017, Cap. 3**), a solução da linha-fonte para fluxo radial transiente em reservatório infinito escreve-se com $\mathrm{Ei}(-x)$, relacionada a $E_1(x)$ para $x > 0$ por:
+
+$$E_1(x) = -\mathrm{Ei}(-x) = \int_x^\infty \frac{e^{-\xi}}{\xi}\,d\xi$$
+
+Logo, a queda de pressão transiente é $p_i - p(r,t) = \dfrac{q\mu B}{4\pi k h} E_1\!\left(\dfrac{\phi \mu c_t r^2}{4 k t}\right)$, que em Python pode ser avaliada diretamente como `scipy.special.exp1(x)` (positiva para $x>0$) ou `-scipy.special.expi(-x)`. Para $x < 0{,}01$ (tempos suficientemente longos no poço $r=r_w$), vale a aproximação logarítmica clássica $E_1(x) \approx -\ln(\gamma x) = \ln(1/x) - 0{,}5772$, origem da constante $-3{,}23$ na equação transiente da IPR em unidades de campo ([Aula 03](../03-prod-profile-calcs/index.html)). Já a função erro `scipy.special.erf` governa perfis transientes de resfriamento (*cooldown*) de linhas submarinas após parada de produção — cálculo crítico para determinar a janela de tempo livre de formação de hidratos (**Stanko, 2022, Cap. 7–8**).
+:::
+
+## Função de erro ($\mathtt{erf}$)
+
+Outra função especial, que apresenta a seguinte definição:
+
+$$\mathtt{erf}(x) = \frac{2}{\sqrt{\pi}}\int_0^x e^{-t^2}\,dt$$
+
+Com o seguinte comportamento:
+
+![Função de erro ($\mathtt{erf}$)](https://mathworld.wolfram.com/images/eps-svg/Erf.svg){fig-align="center" width="70%"}
+
+## Funções Especiais (código) (Python)
+
+```python
+import scipy.special as sc
+x = np.linspace(0.05, 3)  # E1(x) definida para x > 0
+
+sc.exp1(x)
+
+plt.plot(x, sc.exp1(x))
+plt.xlabel('$x$');
+plt.ylabel('$E_1(x)$');
+plt.grid();
+plt.show();
+```
+
+# Síntese de Engenharia e Integração Sistêmica {#sec-sintese}
+Ao longo de toda a disciplina, cada módulo físico será traduzido em algoritmos numéricos. A tabela a seguir sintetiza o mapeamento entre os problemas de engenharia de produção de EPET-067, suas formulações matemáticas e as ferramentas numéricas recomendadas (**Jansen, 2020, Apêndice D**):
+
+| Problema de Engenharia na Disciplina | Aula / Projeto Associado | Natureza Matemática | Ferramenta Python / SciPy Recomendada | Verificação Física Obrigatória |
+|:---|:---|:---|:---|:---|
+| Fator $Z$ e volume molar por EOS cúbica (SRK / PR) | [Aula 00a](index.html) · [Aula 06](../06-phase-diagram-flash-calcs/index.html) · [Lista Rev. A](../../assignments/revisao-a.html) | Polinômio cúbico em $Z$ | `numpy.roots` (preferível a `fsolve`) | Filtrar raízes reais com $Z > B$; escolher menor ($L$) e maior ($V$) ou menor energia de Gibbs |
+| Balanço de materiais de gás seco ($p_R/Z_R$ acoplado) | [Aula 03](../03-prod-profile-calcs/index.html) · [Projeto 1](../../assignments/projeto-01.html) | Ponto fixo / raiz escalar monótona | Substituição sucessiva ou `scipy.optimize.brentq` | $p_{ab} \le p_R \le p_i$ e $0 < Z_R(p_R, T_R) < 2$ |
+| Fração vaporizada no cálculo *flash* (Rachford–Rice) | [Aula 06](../06-phase-diagram-flash-calcs/index.html) · [Aula 07](../07-prod-syst-calc/index.html) · [Projeto 2](../../assignments/projeto-02.html) | Raiz escalar monótona com polos assintóticos | `scipy.optimize.brentq` em $[0, 1]$ (após checar sub-resfriamento/superaquecimento) | Testar $\sum z_i K_i > 1$ e $\sum z_i / K_i > 1$ antes de chamar `brentq`; conferir $\sum x_i = \sum y_i = 1$ |
+| Integração de gradiente $dp/ds$ em poço e linha (TPR / FPR) | [Aula 03](../03-prod-profile-calcs/index.html) · [Lista Rev. B](../../assignments/revisao-b.html) | EDO de 1ª ordem acoplada a $T(s)$ e PVT | `scipy.integrate.solve_ivp` (RK45) ou marcha espacial $\ge 100$ segmentos | Verificar sinal dos termos gravitacional, friccional e convectivo; checar transição bifásica ($p < p_b$) |
+| Ponto de operação nodal (IPR $\cap$ TPR) e redes | [Aula 04](../04-nodal-analysis/index.html) · [Lista 02](../../assignments/lista-02.html) · [Projeto 1](../../assignments/projeto-01.html) | Raiz não linear (possivelmente múltipla) ou sistema algébrico | Varredura gráfica + `brentq` no ramo de alta vazão; `scipy.optimize.root` para redes | Estabilidade dinâmica ($dp_{req}/dq > dp_{disp}/dq$) e razão crítica no *choke* |
+| Calibração de testes de poço ($C, n$; $J$) e declínio | [Aula 02](../02-prod-profile/index.html) · [Aula 03](../03-prod-profile-calcs/index.html) · [Lista Rev. B](../../assignments/revisao-b.html) | Regressão não linear de mínimos quadrados | `scipy.optimize.curve_fit` com limites físicos `bounds=(...)` | Resíduos sem tendência sistemática, incerteza dos parâmetros e $0{,}5 \le n \le 1{,}0$ |
+
+# Perguntas de revisão {#sec-revisao}
+
+1. Qual a diferença conceitual e prática entre convergência numérica, calibração de parâmetros e validação física independente de um modelo de produção?
+2. Por que a equação cúbica de estado de Peng–Robinson na forma $Z$ pode apresentar uma ou três raízes reais? Qual condição física ($Z > B$) toda raiz válida deve respeitar e como selecionar as raízes das fases líquida e vapor?
+3. Compare `scipy.optimize.brentq` e `scipy.optimize.fsolve` na determinação do ponto de operação entre uma curva IPR e uma curva TPR multifásica em formato de 'J'. Qual o risco de usar um método aberto sem inspeção gráfica?
+4. Por que interpolar uma tabela *Black-Oil* de $B_o(p)$ com um único *spline* cúbico cruzando a pressão de bolha $p_b$ produz erros físicos, e como contorná-los?
+5. Explique a relação entre `scipy.special.exp1(x)` e `scipy.special.expi(-x)` e cite um problema de reservatório e um problema térmico de garantia de escoamento onde essas funções especiais aparecem.
+6. Quais erros ocorrem ao alimentar pressão manométrica (`barg` ou `psig`) ou temperatura em `°C` diretamente em cálculos de fator de compressibilidade $Z$ e equações de fluxo de gás em termos de $p^2$?
+
+# Referências {#sec-referencias}
+
+1. Guo, B.; Liu, X.; Tan, X. *Petroleum Production Engineering*. 2nd ed., Elsevier, 2017 (Cap. 2 e Apêndice A — Propriedades de fluidos e fatores de conversão).
+1. Jansen, J.-D. *Nodal Analysis of Oil and Gas Production Systems*. SPE Textbook Series, Vol. 20, Society of Petroleum Engineers, 2020 (Apêndice A — Sistemas de unidades SI e de campo; Apêndice D — Métodos numéricos para busca de raízes e integração de EDOs).
+1. Stanko, M. *Petroleum Production Systems — Compendium* (TPG4230 / TPG4245). NTNU, Trondheim, v. 1.7.3, 2022 (§3.2 — Incertezas em modelos de produção; Apêndice J — Comunicação técnica em engenharia).
+
+# Material complementar e associações na disciplina {#sec-associacoes .unnumbered}
+
+Este manuscrito integra o ecossistema da disciplina **EPET-067 — Instalações de Produção Petrolíferas**. Utilize as associações cruzadas abaixo para transitar entre a apresentação de slides, a página-roteiro da aula, as listas de exercícios/projetos computacionais e as demais aulas conectadas:
+
+- **Apresentação da Aula 00a**: [🎞️ Abrir Slides Interativos (RevealJS)](../../slides/00a-review-comp-tools.html) · [⬇️ Baixar Slides em PDF](../../slides/pdf/00a-review-comp-tools.pdf)
+- **Página da Aula 00a no Site**: [📋 Roteiro, Pré-visualização dos Slides e Resumo](../00a-review-comp-tools.html)
+- **Índices Gerais**: [🏠 Página Inicial do Curso](../../index.html) · [📖 Índice de Lectures](../index.html) · [🎞️ Índice de Slides](../../slides/index.html) · [📝 Índice de Listas e Projetos](../../assignments/index.html)
+
+## Listas de exercícios e projetos associados {.unnumbered}
+
+- [📄 **Lista de Revisão A** — Propriedades físicas dos fluidos de petróleo e gás natural (com soluções)](../../assignments/revisao-a.html) ([📄 PDF com soluções](../../assignments/pdf/revisao-A.pdf))
+
+## Conexões temáticas com outras aulas {.unnumbered}
+
+- **Aula 03 — Perfil de Produção: Cálculos**: [📖 Manuscrito](../03-prod-profile-calcs/index.html) · [📋 Página da Aula](../03-prod-profile-calcs.html) · [🎞️ Slides](../../slides/03-prod-profile-calcs.html)
+- **Aula 06 — Comportamento de Fases e Cálculo Flash**: [📖 Manuscrito](../06-phase-diagram-flash-calcs/index.html) · [📋 Página da Aula](../06-phase-diagram-flash-calcs.html) · [🎞️ Slides](../../slides/06-phase-diagram-flash-calcs.html)
+- **Aula 08 — DWSIM: Comportamento de Fases e ELV**: [📖 Manuscrito](../08-dwsim/index.html) · [📋 Página da Aula](../08-dwsim.html) · [🎞️ Slides](../../slides/08-dwsim.html)
+
+::: {.callout-note appearance="simple"}
+➡️ **Aula Próxima (00b)**: [📖 Cadeia de Valor da Indústria de Petróleo e Gás](../00b-value-chain/index.html) ([📋 Aula](../00b-value-chain.html) · [🎞️ Slides](../../slides/00b-value-chain.html))
+:::

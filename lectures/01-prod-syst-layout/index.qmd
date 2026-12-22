@@ -1,0 +1,383 @@
+---
+title: "Layout e Componentes do Sistema de Produção"
+subtitle: "EPET-067 Instalações de Produção Petrolíferas — Notas de Aula 01"
+author:
+  - name: Jonathan da Cunha Teixeira
+    affiliation: Universidade Federal de Alagoas (UFAL), Centro de Tecnologia (CTEC), Curso de Engenharia de Petróleo
+    email: jonathan.teixeira@ctec.ufal.br
+abstract: |
+  Estas notas descrevem a arquitetura física e funcional dos sistemas de produção de petróleo e gás natural (*onshore* e *offshore*), cobrindo toda a cadeia desde a região próxima ao poço (*near-wellbore*), completação e barreiras de segurança de subsuperfície (DHSV/SCSSV, *packer*, árvore de natal seca vs. molhada), até arranjos submarinos (*templates*, poços satélites, *jumpers*, *manifolds*, PLEM/PLET, umbilicais, *flowlines* e *risers*), sistemas de medição/teste de poços e facilidades de superfície. Discutem-se os critérios técnicos e econômicos que distinguem desenvolvimentos terrestres e marítimos, bem como campos de óleo e de gás (Guo, Liu & Tan, 2017, Cap. 1 e Cap. 9; Stanko, 2022, Cap. 1 e Cap. 6; Jansen, 2020, §1.4).
+keywords: [sistema de produção, arquitetura submarina, árvore de natal, barreiras de segurança, manifold, template, PLEM, PLET, teste de poços]
+lang: pt-BR
+other-links:
+  - text: "Página da Aula 01"
+    href: "../01-prod-syst-layout.html"
+    icon: "journal-text"
+  - text: "Slides RevealJS (01)"
+    href: "../../slides/01-prod-syst-layout.html"
+    icon: "easel"
+  - text: "Slides em PDF (01)"
+    href: "../../slides/pdf/01-prod-syst-layout.pdf"
+    icon: "file-earmark-pdf"
+  - text: "Lista 01 (AB1)"
+    href: "../../assignments/lista-01.html"
+    icon: "pencil-square"
+  - text: "Índice de Aulas (Lectures)"
+    href: "../index.html"
+    icon: "collection"
+  - text: "Início do Curso"
+    href: "../../index.html"
+    icon: "house"
+---
+
+::: {.callout-note appearance="simple"}
+**Navegação na disciplina:** [🏠 Início do Curso](../../index.html) · [📖 Índice de Aulas](../index.html) · [📋 Página da Aula 01](../01-prod-syst-layout.html) · [🎞️ Slides (RevealJS)](../../slides/01-prod-syst-layout.html) · [⬇️ Slides (PDF)](../../slides/pdf/01-prod-syst-layout.pdf) · [📝 Lista 01](../../assignments/lista-01.html) · [📝 Lista 02](../../assignments/lista-02.html)
+:::
+
+::: {.callout-tip title="Como estudar com estas notas expandidas"}
+Este manuscrito reorganiza integralmente os slides da **Aula 01** em texto corrido e os aprofunda com blocos adicionais de engenharia (**Fundamentação teórica**, **Nota de engenharia**, **Observação** e **Atenção / Armadilha**), além de uma **Síntese de Engenharia e Integração Sistêmica** baseada nos livros-texto de **Guo, Liu & Tan (2017)**, **Stanko (2022)** e **Jansen (2020)**. Utilize os links acima (ou na barra lateral direita) para alternar entre o manuscrito, os slides interativos RevealJS, a página da aula e as listas/projetos associados.
+:::
+
+# O sistema de produção integrado, funções e elementos {#sec-1}
+
+O sistema de produção compreende todos os equipamentos interligados que transportam, controlam, separam, tratam, medem e exportam os fluidos desde a formação produtora até o ponto de transferência de custódia (Jansen, 2020, §1.4). Sob a ótica da engenharia de sistemas, nenhum componente opera isoladamente: reservatório, coluna de produção, linhas e planta de processo estão acoplados hidraulicamente, termicamente e termodinamicamente.
+
+## O que é o sistema de produção?
+
+![O que é o sistema de produção?](img/production-scheme.png){fig-align="center" width="70%"}
+
+## Funções do sistema de produção
+
+* *Fornecer* um *canal* para o fluxo de fluidos do *reservatório* para a *superfície*, e às vezes também da superfície para a *subsuperfície*,
+* *Separar* os fluidos do reservatório produzidos uns dos outros,
+* *Minimizar* a produção ou os efeitos negativos de *subprodutos*,
+* *Armazenar* os fluidos produzidos se eles não puderem ser exportados imediatamente
+* *Medir* as quantidades de fluidos produzidos e *controlar* o processo de produção
+* *Fornecer* uma parte da *energia* necessária para transportar fluidos pelo sistema.
+
+::: {.callout-important title="Nota de engenharia: Acoplamento hidráulico global e migração de gargalos"}
+Reservatório, completação, coluna (*tubing*), *choke*, *flowline*, *manifold*, *riser*, separador e sistema de compressão/exportação formam um único circuito em série/paralelo: a pressão mantida no separador primário ($p_{sep}$) propaga-se a montante como contrapressão até a face da formação ($p_{wf}$), condicionando o *drawdown* ($p_R - p_{wf}$) e a vazão produzida. Por isso, **o ótimo de um componente isolado raramente coincide com o ótimo do sistema integrado**: ampliar o diâmetro de uma *flowline* só eleva a produção se a perda de carga superficial for o fator limitante e pode deslocar o gargalo (*bottleneck migration*) para a capacidade de gás/água do separador ou para a velocidade erosional no *choke* ([Aula 04](../04-nodal-analysis/index.html)).
+:::
+
+## Elementos do sistema de produção
+
+* Área *próxima ao poço* (*near-wellbore*) do reservatório, ou seja, a zona de vários metros na direção radial *ao redor dos poços* na profundidade do reservatório,
+* Poços do reservatório até a *cabeça do poço* na superfície,
+* *Linhas de fluxo* das cabeças dos poços para as *instalações de superfície*,
+* Instalações de superfície, são compostas por *separadores*, *bombas*, *compressores* e outros equipamentos para *tratamento* e *medição*,
+* *Tanques de armazenamento* e *tubulações* até o consumidor final ou pontos de vendas, que podem, por exemplo, ser uma válvula na entrada de um gasoduto de transporte de gás ou no ponto de descarga de um *terminal de petróleo* que abastece navios-tanque.
+
+### Tarefas do engenheiro de produção (petróleo)
+
+* Entender a **subsuperfície**, mecanismos de produção, e produtividade dos poços
+  * Qual a qualidade do reservatório?
+  * Quanto e por quanto tempo o reservatório irá produzir?
+
+::: {.callout-note title="Fundamentação teórica: Equipamentos de subsuperfície e filosofia das duas barreiras de segurança"}
+Entre a formação produtora e a árvore de natal na cabeça do poço existem elementos críticos de integridade que todo engenheiro de produção deve considerar nos cálculos hidráulicos (**Guo, Liu & Tan, 2017, §1.2–1.5 e Cap. 9; Stanko, 2022, §6.1.2**):
+
+1. **Coluna de produção (*tubing*) e *production packer***: o fluido deve escoar pelo *tubing* dimensionado para a vazão do poço (e substituível em *workover*), enquanto o *packer* veda o espaço anular entre *tubing* e revestimento de produção (*casing*), protegendo o revestimento contra altas pressões e fluidos corrosivos ($\text{CO}_2, \text{H}_2\text{S}$).
+2. **Válvula de segurança de subsuperfície (DHSV / SCSSV — *Surface-Controlled Subsurface Safety Valve*)**: instalada na coluna cerca de $30\text{--}100\text{ m}$ abaixo do leito marinho (ou da superfície), mantida aberta por pressão hidráulica via linha de controle. Em caso de perda de pressão hidráulica, incêndio ou dano catastrófico à cabeça do poço, uma mola fecha a válvula automaticamente (*fail-safe closed*).
+3. **Princípio das duas barreiras independentes (NORSOK D-010 / ANP SGIP)**: durante toda a operação de poços surgentes, devem existir ao menos **duas barreiras testadas e independentes** entre o reservatório e o meio ambiente — tipicamente:
+   - *Barreira primária*: fluido no anular + *packer* + coluna abaixo da DHSV + própria DHSV;
+   - *Barreira secundária*: revestimento de produção cimentado + cabeça de poço + válvula mestra (*master valve*) da árvore de natal.
+:::
+
+## Tarefas do engenheiro de produção (petróleo)
+
+* Entender a subsuperfície, **mecanismos de produção**, e produtividade dos poços
+  * Quanto de *energia* ainda resta no reservatório?
+  * Necessário mais poços para produzir os fluidos?
+  * Vazão máxima, requerida e mínima de fluidos?
+
+* Entender a subsuperfície, mecanismos de produção, e **produtividade dos poços**
+  * Quanto é (será) a Vazão máxima, requerida e mínima de fluidos no(s) poço(s)|sistema?
+  * Quais os fluidos produzidos (sistema de coleta/*gathering*)?
+
+* Entender a subsuperfície, mecanismos de produção, e produtividade dos poços
+* Monetizar o desenvolvimento do campo
+  * Produzir a maior quantidade de fluidos da reserva.
+  * Tempo da fase de desenvolvimento, platô (plateau) e de declínio.
+  * Medir quantidade de ganho (inicío do retorno - *cashflow*).
+
+* Entender a subsuperfície, mecanismos de produção, e produtividade dos poços
+* Monetizar o desenvolvimento do campo
+* Otimizar o desenvolvimento do campo
+  * Maximizar o retorno
+  * Reduzir os custos de produção, operação, tratamento e intervenção.
+  * Reduzir falhas
+  * Garantir o fluxo contínuo do **dinheiro**
+
+## Tópicos $\in$ ao sistema de produção
+
+![Tópicos $\in$ ao sistema de produção](img/prod-topics.png){fig-align="center" width="70%"}
+
+# Arquitetura submarina, completação e arranjos de poços {#sec-2}
+
+Em desenvolvimentos marítimos (*offshore*), especialmente em águas profundas e ultraprofundas como na margem brasileira e no Mar do Norte, as cabeças de poço e os equipamentos de coleta operam no leito marinho (*wet trees*) e conectam-se a unidades estacionárias de produção (FPSOs, semissubmersíveis, Spars ou TLPs) por meio de *flowlines*, *risers* e umbilicais eletro-hidráulicos (Stanko, 2022, Cap. 6).
+
+## Sistema de produção petrolífera
+
+* onshore (terra)
+* offshore (mar)
+
+![Sistema de produção petrolífera](img/process-diagram-og.png){fig-align="center" width="70%"}
+
+![Sistema de produção petrolífera](img/process-diagrama-og-2.png){fig-align="center" width="70%"}
+
+## Sistema de produção e injeção submarino
+
+![Sistema de produção e injeção submarino (Illustration: Equinor)](img/subsea-system.png){fig-align="center" width="70%"}
+
+## Componentes do sistema de produção e injeção submarino
+
+* Cabeça do poço
+* Arvore de natal molhada (*template* ou *satellite*: wet x-mas tree)
+* Template de produção
+* Manifold
+* Dispositivos de separação e separadores (tri)bifásicos
+* Bombas, compressores e unidades de geração de energia
+* Controladores e monitores de produção (*sand prod.*, medidores de vazão, etc.)
+* Umbilicais
+* Linhas de fluxo (*flowlines*) e risers
+
+::: {.callout-tip title="Nota de engenharia: Árvore de natal seca (*dry tree*) vs. árvore de natal molhada (*wet tree*) e o papel do umbilical"}
+Conforme **Stanko (2022, §6.1.2, Tabela 6-1)**, a localização da árvore de natal é um dos divisores de águas na concepção de campos *offshore*:
+
+- **Árvore de natal seca (*dry x-mas tree*)**: instalada no convés de plataformas fixas (jaquetas), TLPs ou Spars; permite acesso vertical direto aos poços com sonda ou *wireline/coiled tubing* da própria plataforma (baixo OPEX de intervenção), mas limita o alcance horizontal aos poços perfurados a partir da unidade e torna a plataforma sensível ao peso de múltiplos *risers* rígidos;
+- **Árvore de natal molhada (ANM / *wet x-mas tree*)**: instalada no leito marinho (padrão dominante em FPSOs de águas profundas e ultraprofundas no Brasil, $>1000\text{--}2200\text{ m}$); confere enorme flexibilidade espacial para drenar grandes áreas reservatório, porém qualquer intervenção mecânica pesada no poço exige contratar uma sonda/embarcação dedicada de alto custo diário.
+
+Em sistemas submarinos, o **umbilical eletro-hidráulico** funciona como o "cordão umbilical" entre a UEP e as ANMs/*manifolds*, abrigando tubos de fluido hidráulico de alta pressão (acionamento de válvulas), cabos elétricos/fibra óptica (leitura de sensores permanentes de fundo PDG e de cabeça) e linhas de injeção contínua de produtos químicos (MEG/metanol anti-hidrato, inibidores de incrustação, parafina e corrosão).
+:::
+
+## Layout/Arranjo do sistema submarino
+
+Os poços no sistema de produção offshore, são arranjados de 2 maneiras:
+
+1. Template
+1. Satélites [link](https://www.youtube.com/watch?v=sFgFENOVAWk)
+
+![Layout-Arranjo do sistema submarino (10.1007/s40430-021-02851-7)](img/Subsea-production-system-overview-2.jpeg){fig-align="center" width="70%"}
+
+## Template wells
+
+Templates que agrupam 2/4/6/8 poços em um mesmo módulo e mesma central de comando (umbilical único para os "slots" dos poços), geralmente, ancorados por estacas de sucção.
+
+![Template wells](img/template.png){fig-align="center" width="70%"}\
+Template do campo Vega subsea no mar do norte. (Ilustração: Equinor)
+![Template wells](img/offshore-cartoon.png){fig-align="center" width="70%"}
+
+![Template wells](img/template-4slot.jpg){fig-align="center" width="70%"}\
+Instalação template Campo de Åsgard
+![Template wells](img/template-8slots.png){fig-align="center" width="70%"}\
+Instalação template em Ormen Lange
+
+![Template wells (Illustration: Equinor)](img/subsea-system.png){fig-align="center" width="70%"}
+
+::: {.callout-tip title="Observação: *Template* integrado versus poços satélites com *manifold* em *cluster*"}
+Poços agrupados em *template* compartilham uma fundação estrutural única e um *manifold* integrado (muito comuns no Mar do Norte, como em Vega, Åsgard e Ormen Lange — **Stanko, 2022, Cap. 6**), dispensando mobilizações repetidas da sonda de perfuração e encurtando *jumpers* e umbilicais. Em contrapartida, limitam o número de *slots* pré-fabricados (4, 6 ou 8) e exigem poços direcionais de grande afastamento para atingir zonas distantes do reservatório. No pré-sal brasileiro, predominam poços **satélites** individuais (ou em *clusters* com *manifold* submarino), interligados diretamente ao FPSO ou ao *manifold* por linhas flexíveis ou rígidas, privilegiando a antecipação do primeiro óleo (*early production*) e flexibilidade de locação geológica.
+:::
+
+## Satellite wells
+
+Poços satélites são poços que não estão agrupados em um template. Estes poços são conectados ao Manifold submarino, através de dutos rígidos, chamados de *jumpers*. Utilizados quando há a necessidade de um sistema complexo de injeção e produção em diferentes áreas e em diferentes campos.
+
+![Satellite wells (10.1007/s40430-021-02851-7)](img/Subsea-production-system-overview-2.jpeg){fig-align="center" width="70%"}
+
+![Satellite wells (Ilustração: Equinor)](img/spread-struct-res.png){fig-align="center" width="70%"}
+
+## Jumpers
+
+Dutos rígidos cuja a função é conectar hidraulicamente os poços ao manifold submarino. Podem ser verticais (ideal para água {ultra}profundas, facilmente instalável devido a gravidade, peso, e efeitos da correnteza) ou horizontais (ideal para águas rasas)
+
+![Jumpers](img/jumper-V.png){fig-align="center" width="70%"}\
+Aker Solution | Aker Solutions ASA
+![Jumpers](img/jumper-connection.png){fig-align="center" width="70%"}\
+retirado de [dwinirestu-wordpress](https://dwinirestu.wordpress.com/2015/02/05/subsea-pipeline-tie-in/) [vídeo](https://www.youtube.com/watch?v=7zLv756i_F4)
+
+::: {.callout-note title="Nota de engenharia: Requisitos de *pigging* (*round-trip pigging*) no layout de *manifolds* e *flowlines*"}
+Ao interligar um *template* ou *manifold* submarino distante à plataforma, raramente se instala uma única linha de produção isolada quando há risco de deposição de parafina ou formação de hidratos (**Guo et al., 2017, Cap. 22; Stanko, 2022, §7.6**). Projetam-se **linhas duplas (*dual flowlines*)** conectadas no *manifold* por uma válvula de laço de *pig* (*pigging loop*): isso permite lançar o *pig* a partir do lançador no convés do FPSO por uma linha e recebê-lo de volta pela linha gêmea (*round-trip pigging*), removendo depósitos parafínicos e líquidos acumulados sem intervenção submarina. Os raios mínimos de curvatura ($\ge 3D\text{ a }5D$) dos *jumpers* e do PLEM devem ser compatíveis com a passagem do *pig*.
+:::
+
+## Template vs Satellite wells - aspectos similares à dry/wet x-mas
+
+| Poços em template | poços satélites |
+| ----------------- | --------------- |
+| Usado para poços direcionais com grandes desvios | Poços verticais e curtos  |
+| poços perfurados em um único local, sem necessidade de mobilização da sonda/Plataforma  | A plataforma de perfuração deve ser mobilizada com frequência |
+| Menor quantidade de equipamentos submarinos  | Mais linhas de fluxo, pipelines. Manifolds são necessários  |
+
+# Estruturas de coleta, *manifolds*, PLEM/PLET e teste de poços {#sec-3}
+
+*Manifolds*, PLEMs e PLETs racionalizam a malha submarina ao consolidar a produção (ou distribuir a injeção) de múltiplos poços em troncos coletores, reduzindo o número de *risers* na plataforma, viabilizando *pigging* e permitindo o teste periódico ou medição multifásica individual de cada poço para alocação de produção.
+
+## Módulo manifold de produção (injeção)
+
+![Módulo manifold de produção (injeção)](img/manifold-subsea.jpg){fig-align="center" width="70%"}\ 
+Aker Solutions
+![Módulo manifold de produção (injeção)](img/subsea-production-manifold-system-combo.jpg){fig-align="center" width="70%"}\
+Módulo manifold
+
+## Manifold de produção (injeção)
+
+* Manifolds submarinos têm sido usados para simplificar o sistema submarino, para **minimizar o uso de dutos e risers submarinos e para otimizar o fluxo de fluido de produção no sistema**.
+
+* O manifold é um **arranjo de tubulações e válvulas que reúne (produção) ou distribui (injeção de água ou gás) o fluxo de vários poços para uma ou mais linhas de fluxo/risers**, permitindo controlar e monitorar o fluxo.
+
+![Manifold de produção-injeção (BP Skarv Idun Manifold)](img/BPSkarvIdunManifold-1-750x430.jpg){fig-align="center" width="70%"}
+
+## Manifold de produção + template
+
+![Manifold de produção + template (Fonte: Malachite)](img/manifold-template.png){fig-align="center" width="70%"}
+
+![Manifold de produção + template (Bak et al., 2006)](img/scketch-manifold.png){fig-align="center" width="70%"}
+
+## Manifold e teste de poços (medições)
+
+![Manifold e teste de poços (medições)](img/anp-test.png){fig-align="center" width="70%"}![Manifold e teste de poços (medições)](img/anp-test-1.png){fig-align="center" width="70%"}![Manifold e teste de poços (medições)](img/anp-test-2.png){fig-align="center" width="70%"}
+
+![Manifold e teste de poços (medições)](img/scketch-manifold-test.png){fig-align="center" width="70%"}![Manifold e teste de poços (medições)](img/scketch-manifold-test-2.png){fig-align="center" width="70%"}
+
+Usando um medidor multifásico (vazão de líquido: O+W) [1ª imagem]
+Usando separador teste [2ª imagem].
+
+::: {.callout-important title="Nota de engenharia: Teste de poços, medidores multifásicos (MPFM) e alocação de produção"}
+Medir periodicamente as vazões individuais de óleo, gás e água de cada poço ($q_o, q_g, q_w$) é requisito regulatório (Resolução Conjunta ANP/Inmetro nº 1/2013) e condição indispensável para calibrar as curvas IPR/TPR ([Aula 03](../03-prod-profile-calcs/index.html)) e detectar irrupção de água/gás. Existem três abordagens complementares:
+
+1. **Separador de teste dedicado**: uma linha de teste exclusiva conduz um poço por vez do *manifold* até o separador de teste na superfície, onde as fases separadas são medidas com boa exatidão ($\pm 1\text{--}3\%$), mas exige uma linha/*riser* extra e tempo de estabilização de várias horas por poço;
+2. **Medidor multifásico submarino ou de superfície (MPFM)**: mede óleo, gás e água em linha sem separação física (combinando Venturi, capacitância/micro-ondas e densitometria gama), eliminando a linha de teste, porém com maior incerteza ($\pm 5\text{--}10\%$, degradando em frações volumétricas de gás $\text{GVF} > 90\text{--}95\%$);
+3. **Medição Virtual de Vazão (*Virtual Flow Metering* — VFM)**: estima a vazão em tempo real a partir dos sensores de pressão e temperatura permanentes (PDG no fundo, sensores a montante/jusante do *choke* na ANM) usando modelos físicos calibrados de IPR, TPR e *choke* ([Aula 04](../04-nodal-analysis/index.html)).
+
+Na **alocação de produção**, a soma das vazões estimadas dos $N_w$ poços nunca coincide exatamente com a **medição fiscal** na saída da planta (incerteza $\lesssim 0{,}25\text{--}0{,}5\%$ para óleo e $\lesssim 1\%$ para gás), aplicando-se um fator de reconciliação/rateio proporcional.
+:::
+
+## PLEM (*PipeLine End Manifold*) [vídeo](https://www.youtube.com/watch?v=JkdYs_-PLKw&list=PLJBPGA24dsn_qlANRXdUS8tP3iCNRFDJK&index=2)
+
+Estrutura instalada na extremidade de um duto, com tubulações e válvulas que interligam 2 ou mais dutos/linhas de fluxo (ex.: ao riser), reduzindo a necessidade de risers adicionais
+
+![](img/2-Figure2-1.png){fig-align="center" width="70%"}\
+
+### PLET (*PipeLine End Termination*) [vídeo](https://www.youtube.com/watch?v=JkdYs_-PLKw&list=PLJBPGA24dsn_qlANRXdUS8tP3iCNRFDJK&index=2)
+
+Terminação na extremidade de um duto, com um único conector (*hub*) para o *jumper* que o liga ao manifold, à árvore de natal ou à base do riser
+
+![](img/plem.jpg){fig-align="center" width="70%"}
+
+# Sistemas terrestres (*onshore*) e comparação estratégica de desenvolvimentos {#sec-4}
+
+Embora campos terrestres contenham exatamente os mesmos elementos funcionais (poço, cabeça, *choke*, linha de coleta, *manifold*, separador de teste e estação coletora), o acesso direto à cabeça do poço altera radicalmente o custo de perfuração e intervenção, o espaçamento de poços, a filosofia de elevação artificial e o perfil econômico do empreendimento.
+
+## Sistema de produção em terra (*onshore*)
+
+* Standalone|Satelites
+* Network
+
+![Sistema de produção em terra *onshore* (Tabuleiro dos Martins - Petrosynergy)](img/alagoas_tabuleiro.jpg){fig-align="center" width="70%"}\ 
+
+![Sistema de produção em terra onshore (Campo Urucu)](img/urucu-ruc-luc.png){fig-align="center" width="70%"}
+
+## Manifold de produção *onshore*
+
+![](img/manifold.jpg){fig-align="center" width="80%"}\ 
+picture-alliance-Wintershall
+
+![](img/Flowline-2.jpg){fig-align="center" width="70%"}\
+Manifold de produção da HEISCo no Kuwait
+
+## Manifold e teste de poços (*onshore*)
+
+![Manifold e teste de poços (*onshore*)](img/onshore-PD%26I.png){fig-align="center" width="70%"}
+
+![Tester da FMC Technologies](img/onshore-test.png){fig-align="center" width="70%"}\
+
+![Separator skids da Majestic](img/onshore-test-truck.png){fig-align="center" width="70%"}
+
+## Produção onshore vs offshore
+
+![Produção onshore vs offshore (Stanko, 2022)](img/onshore-offshore-Surface-and-subsurface-facilities.jpg){fig-align="center" width="70%"}
+
+::: {.callout-tip title="Observação: Por que campos marítimos exigem poucos poços de altíssima produtividade?"}
+Em um campo terrestre maduro (como na Bacia Sergipe-Alagoas, ex. Tabuleiro do Martins na [Lista 03](../../assignments/lista-03.html)), um poço raso com unidade de bombeio mecânico pode ser econômico produzindo $5\text{--}30\text{ m}^3/\text{d}$, pois o DRILLEX e o OPEX de intervenção com sonda de produção terrestre (*workover rig*) são baixos. Já em águas ultraprofundas (pré-sal), onde um único poço completado e interligado pode superar $\text{US\$ }80\text{--}150\text{ milhões}$, a viabilidade econômica exige poços capazes de produzir $2\,000\text{--}7\,000\text{ Sm}^3/\text{d}$ ($12\,000\text{--}45\,000\text{ bbl/d}$) de óleo por poço, o que impõe completações de grande diâmetro ($5\tfrac{1}{2}"\text{ a }7"$), monitoramento inteligente e injeção de água/gás planejada desde o início da produção (**Stanko, 2022, Cap. 5–6**).
+:::
+
+## Perfis de produção onshore e offshore
+
+| Onshore | Offshore |
+| --------- | ------------ |
+| fase de desenvolvimento longa (avaliação de subsuperfísice detalhada) | fase de desenvolvimento curta (avaliação limitada) |
+| Produção utilizando poucos poços | produzir maior quantidade o  mais rápido possível (retorno do investimento ) |
+| Produção transportada para instalações de produção vizinhas (+ próximas) | Necessário projetar, construir e instalar as facilidades antes de produção (*standalone*)  |
+| Maiores e melhores info. do reservatório $\rightarrow$ produzir melhor gerenciamento/plan. | Durante a fase de avaliação as info. coletadas são limitadas a dados estáticos ($\phi, K, z, A,$ tipo de *trap*, IP)|
+| Planejar injeção de água/gas em último estágio | Planejar injeção de água/gas desde o início (retorno ) |
+|  | Tomar grandes decisões com info. limitadas |
+
+![Perfis de produção onshore e offshore](img/cashflow-onshore-offshore.png){fig-align="center" width="70%"}
+
+## Desenvolvimento de campos de petróleo vs gás
+
+| Petróleo | Gás |
+| --------- | ------------ |
+| Fácil de transportar (pipelines) | Necessita de uma grande infraestrutura |
+| Fácil venda no mercado internacional | Comprador/consumidor local (p/ ter retorno do investimento ) |
+| Armazenamento em tanques | Dependendo da reserva usar GNL (Planta, transportador, e unidade de captação)  |
+| Preço do óleo válido internacionalmente | Preço do gás depende da região |
+| Problemas de garantia de escoamento | Problemas de garantia de escoamento e corrosão |
+| Duração do plateau 3-12 anos | Duração do plateau 10-30 anos|
+
+::: {.callout-note title="Observação: Restrições de escoamento e monetização: óleo vs. gás associado e não associado"}
+O petróleo estabilizado tem alta densidade energética líquida e mercado global *spot*, podendo ser estocado nos tanques do casco de um FPSO ($1{,}0\text{--}2{,}0\text{ milhões de barris}$, **Stanko, 2022, Tabela 6-1**) e escoado por navios aliviadores (*offloading*) mesmo a centenas de quilômetros da costa. O gás natural, por ter massa específica muito menor, não pode ser estocado economicamente em grandes volumes na plataforma sem liquefação (FLNG): depende de gasodutos até a costa com contratos de longo prazo (*take-or-pay*, *plateau* de 15–25 anos) ou de compressores de alta pressão para reinjeção no reservatório (controle de *flaring* exigido pela ANP, recuperação secundária/WAG e gestão de $\text{CO}_2$).
+:::
+
+# Síntese de Engenharia e Integração Sistêmica {#sec-sintese}
+A tabela abaixo sintetiza a função hidráulica/operacional, as variáveis monitoradas e os modos típicos de falha/restrição de cada elo da cadeia física estudada nesta aula (**Guo, Liu & Tan, 2017, Cap. 1 e 9–11; Stanko, 2022, Cap. 6–7; Jansen, 2020, §1.4**):
+
+| Elo do Sistema | Componentes Principais | Função no Sistema Integrado | Variáveis-Chave de Engenharia | Principais Gargalos / Riscos Operacionais |
+|:---|:---|:---|:---|:---|
+| **1. Reservatório & *Near-Wellbore*** | Zona canhoneada, *gravel pack*/tela, fraturas | Entrega de fluidos do meio poroso ao fundo do poço | $\bar{p}_R, p_{wf}, T_R, k, h, S$ (IPR — [Aula 03](../03-prod-profile-calcs/index.html)) | Depleção, dano à formação (*skin*), cone de água/gás, produção de areia, *condensate banking* |
+| **2. Coluna de Produção & Poço** | *Tubing*, *packer*, DHSV/SCSSV, mandris de *gas-lift* / BCS | Condução vertical/inclinada com contenção segura em duas barreiras | $d_{tub}, L, \theta, H_L$, $\Delta p_{grav}, \Delta p_{fric}$ (TPR — [Aula 03](../03-prod-profile-calcs/index.html)) | Perda hidrostática elevada, *liquid loading* em gás, incrustação (*scale*), corrosão |
+| **3. Cabeça de Poço & Controle** | Árvore de natal (seca/molhada), válvula *choke* (*bean*/*needle*) | Isolamento seguro, regulagem de vazão e desacoplamento de pressão | $p_{wh}, p_{dc}, T_{wh}, d_{choke}$ ([Aula 04](../04-nodal-analysis/index.html)) | Erosão por areia/alta velocidade, resfriamento Joule–Thomson e bloqueio por hidratos |
+| **4. Coleta & Transporte Multifásico** | *Jumpers*, *templates*, *manifolds*, PLEM/PLET, *flowlines*, *risers*, umbilicais | Agrupamento de poços, transporte até a UEP, injeção química e *pigging* | $p_{man}, \Delta p_{FL}, U$ (troca térmica), $v_{eros}$ (FPR — [Aula 03](../03-prod-profile-calcs/index.html)) | Golfadas severas (*severe slugging* no *riser*), deposição de parafina/hidratos, contrapressão entre poços |
+| **5. Processamento Primário & Exportação** | Separadores trifásicos, tratadores de óleo/água, compressores, medição fiscal | Separação de fases, enquadramento comercial e compressão/bombeio | $p_{sep}, T_{sep}, t_{res}, K_i, W_{comp}$ ([Aulas 05–09](../05-flow-diagram-system/index.html)) | Limite de tratamento de água/gás, espumas e emulsões estáveis, *surge* em compressores |
+
+# Perguntas de revisão {#sec-revisao}
+
+1. Liste as seis funções primordiais de um sistema de produção de petróleo e gás e indique as fronteiras inicial e final do sistema.
+2. Explique o princípio das duas barreiras independentes de segurança em um poço produtor e descreva a função do *packer* de produção e da válvula DHSV (SCSSV).
+3. Compare árvores de natal secas (*dry trees*) e árvores de natal molhadas (*wet trees*) quanto à escolha da plataforma, custo de intervenção (*workover*) e flexibilidade de locação de poços.
+4. Diferencie poços agrupados em *template* de poços satélites interligados a *manifold*, apontando as vantagens e limitações de cada arranjo e a função dos *jumpers*, PLEM e PLET.
+5. Compare os três métodos de determinação da vazão individual de poços (separador de teste, medidor multifásico MPFM e medição virtual VFM) e explique por que é necessária a reconciliação/alocação frente à medição fiscal.
+6. Por que campos de gás natural exigem *plateaus* contratuais longos (10–30 anos) e infraestrutura dedicada antes do início da produção, ao passo que campos de óleo *offshore* privilegiam *plateaus* mais altos e curtos (3–12 anos) com FPSOs?
+
+# Referências {#sec-referencias}
+
+1. Guo, B., Liu, X., Tan, X. Petroleum Production Engineering. United Kingdom: Elsevier Science. 2017.
+1. Guo, B., Ghalambor, A., Lyons, W. C. Petroleum Production Engineering, A Computer-Assisted Approach. Netherlands: Elsevier Science. 2011.
+1. Jahn, Cook, Graham, Introdução à exploração e produção de Hidrocarbonetos, Editora Elsevier, 2ª ed., 2012.
+1. Bai, Y.; Bai, Q., Sistemas Marítimos de Produção de Petróleo, Editora Elsevier, 2012.
+1. ANP, https://atosoficiais.com.br/anp/resolucao-conjunta-n-1-2013-
+1. Jansen, J.-D. *Nodal Analysis of Oil and Gas Production Systems*. SPE Textbook Series, Vol. 20, 2020 (§1.4 — *Oil and Gas Production Systems*, pp. 19–23).
+1. Stanko, M. *Petroleum Production Systems — Compendium* (TPG4230 / TPG4245). NTNU, Trondheim, v. 1.7.3, 2022 (Cap. 1 — *Field Performance*; Cap. 6 — *Offshore Structures for Oil and Gas Production*, arquitetura de cabeça de poço e estratégia de segurança, pp. 143–157).
+
+# Material complementar e associações na disciplina {#sec-associacoes .unnumbered}
+
+Este manuscrito integra o ecossistema da disciplina **EPET-067 — Instalações de Produção Petrolíferas**. Utilize as associações cruzadas abaixo para transitar entre a apresentação de slides, a página-roteiro da aula, as listas de exercícios/projetos computacionais e as demais aulas conectadas:
+
+- **Apresentação da Aula 01**: [🎞️ Abrir Slides Interativos (RevealJS)](../../slides/01-prod-syst-layout.html) · [⬇️ Baixar Slides em PDF](../../slides/pdf/01-prod-syst-layout.pdf)
+- **Página da Aula 01 no Site**: [📋 Pré-visualização dos Slides e Resumo](../01-prod-syst-layout.html)
+- **Índices Gerais**: [🏠 Página Inicial do Curso](../../index.html) · [📖 Índice de Lectures](../index.html) · [🎞️ Índice de Slides](../../slides/index.html) · [📝 Índice de Listas e Projetos](../../assignments/index.html)
+
+## Listas de exercícios e projetos associados {.unnumbered}
+
+- [📝 **Lista 01** — Fases de desenvolvimento, funções e componentes dos sistemas de produção (AB1)](../../assignments/lista-01.html) ([📄 Enunciado PDF](../../assignments/pdf/hw1.pdf))
+
+## Conexões temáticas com outras aulas {.unnumbered}
+
+- **Aula 00b — Cadeia de Valor da Indústria de Petróleo e Gás**: [📖 Manuscrito](../00b-value-chain/index.html) · [📋 Página da Aula](../00b-value-chain.html) · [🎞️ Slides](../../slides/00b-value-chain.html)
+- **Aula 02 — Perfil de Produção**: [📖 Manuscrito](../02-prod-profile/index.html) · [📋 Página da Aula](../02-prod-profile.html) · [🎞️ Slides](../../slides/02-prod-profile.html)
+- **Aula 04 — Análise Nodal do Sistema de Produção**: [📖 Manuscrito](../04-nodal-analysis/index.html) · [📋 Página da Aula](../04-nodal-analysis.html) · [🎞️ Slides](../../slides/04-nodal-analysis.html)
+- **Aula 05 — Fluxogramas de Processo**: [📖 Manuscrito](../05-flow-diagram-system/index.html) · [📋 Página da Aula](../05-flow-diagram-system.html) · [🎞️ Slides](../../slides/05-flow-diagram-system.html)
+
+::: {.callout-note appearance="simple"}
+⬅️ **Aula Anterior (00b)**: [📖 Cadeia de Valor da Indústria de Petróleo e Gás](../00b-value-chain/index.html) ([📋 Aula](../00b-value-chain.html) · [🎞️ Slides](../../slides/00b-value-chain.html))  
+➡️ **Aula Próxima (02)**: [📖 Perfil de Produção](../02-prod-profile/index.html) ([📋 Aula](../02-prod-profile.html) · [🎞️ Slides](../../slides/02-prod-profile.html))
+:::

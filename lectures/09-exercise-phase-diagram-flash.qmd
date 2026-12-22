@@ -1,0 +1,56 @@
+---
+title: "09 · Exercício: Diagrama de Fases e Flash"
+subtitle: "Estudo integrador de trem de separação multiestágio, recuperação de líquido, RGO e sensibilidade"
+lang: pt-BR
+---
+
+::: {.callout-note appearance="simple"}
+**Acesso rápido do módulo 09:** [📖 **Notas de Aula (Manuscript)**](09-exercise-phase-diagram-flash/index.html) · [🎞️ **Slides (RevealJS)**](../slides/09-exercise-phase-diagram-flash.qmd) · [⬇️ **Slides (PDF)**](../slides/pdf/09-exercise-phase-diagram-flash.pdf){target="_blank"} · [📝 Lista 04](../assignments/lista-04.qmd) · [📝 Projeto Computacional 2](../assignments/projeto-02.qmd)
+:::
+
+## Resumo da aula
+
+Estas notas consolidam, por meio de um estudo de caso integrador (base direta do Projeto Computacional 2 e da Lista 04), o projeto e a otimização termodinâmica de um trem de separação multiestágio alimentado pela corrente de chegada do *manifold* (1 kmol/s). Compara-se o cálculo simplificado via equação de Wilson modificada frente à simulação rigorosa com Peng–Robinson no DWSIM para uma mistura real de 14 componentes ($\text{N}_2, \text{CO}_2$ e $\text{C}_1\text{--}\text{C}_{10}$), detalhando o equacionamento exato das métricas de superfície ($q_{\bar{o}}$, $q_{\bar{g}}$, RGO total e $B_o$), a otimização das pressões intermediárias e o acoplamento sistêmico entre a pressão do 1º separador, a contrapressão nos poços (Análise Nodal) e o consumo de potência de compressão (Guo, Liu & Tan, 2017, Cap. 10 e 11; Stanko, 2022, Cap. 2, 4 e Apêndice G; Jansen, 2020, Cap. 2 e 8).
+
+## Material didático integrado
+
+- 📖 [**Ler Notas de Aula Expandidas (Manuscript)**](09-exercise-phase-diagram-flash/index.html) — texto completo com observações de engenharia, formulações detalhadas, tabelas de síntese e perguntas de revisão.
+- 🎞️ [**Abrir Apresentação Interativa em Tela Cheia (Slides RevealJS)**](../slides/09-exercise-phase-diagram-flash.qmd)
+- ⬇️ [**Baixar Apresentação Original em PDF**](../slides/pdf/09-exercise-phase-diagram-flash.pdf){target="_blank"}
+
+### Pré-visualização dos slides (RevealJS)
+
+```{=html}
+<div class="slide-deck-container">
+  <iframe src="../slides/09-exercise-phase-diagram-flash.html" title="Slides 09 — Exercício: Diagrama de Fases e Flash" loading="lazy" allowfullscreen></iframe>
+</div>
+```
+
+## Estrutura das Notas de Aula (*Manuscript*)
+
+Acesse diretamente cada seção do [manuscrito expandido da Aula 09](09-exercise-phase-diagram-flash/index.html):
+
+1. [**Caracterização da corrente do *manifold* e fatores operacionais da separação**](09-exercise-phase-diagram-flash/index.html#sec-1) — Na chegada à unidade de produção, o fluido multifásico proveniente do *manifold* reflete a mistura combinada dos poços produtores.
+2. [**Modelagem em cascata: código simplificado (Wilson) versus DWSIM (Peng–Robinson)**](09-exercise-phase-diagram-flash/index.html#sec-2) — Primeiro avalia-se uma mistura ternária sintética ($\text{C}_1, \text{C}_3, \text{C}_{10}$) em 3 estágios com $K_i$ de Wilson + Rachford–Rice + densidades por Peng–Robinson, permitindo acompanhar analiticamente a cascata molar de cada estágio antes de passar à composição multicomponente completa.
+3. [**Estudo paramétrico da mistura de 14 componentes, otimização e integração sistêmica**](09-exercise-phase-diagram-flash/index.html#sec-3) — Aplicação ao fluido de 14 componentes ($1\text{ kmol/s}$ a $75\ ^\circ\text{C}$ e $65\text{ bar}$), investigando o número de estágios (1 a 4), a otimização de $(p_3, T_3)$ para mínima RGO e a sensibilidade à pressão de operação do 1º estágio ($80, 50$ e $30\text{ bar}$).
+4. [**Síntese de Engenharia e Integração Sistêmica**](09-exercise-phase-diagram-flash/index.html#sec-sintese) — Quadros comparativos, critérios de validade e visão integrada do sistema.
+5. [**Perguntas de Revisão & Referências**](09-exercise-phase-diagram-flash/index.html#sec-revisao) — 6 questões conceituais/aplicadas e bibliografia comentada.
+
+## Listas de exercícios e projetos associados (*Homework*)
+
+::: {.callout-important}
+## Atividades práticas relacionadas à Aula 09
+- [📝 **Lista 04** — Separação flash, constantes de equilíbrio e trem de três estágios (AB2)](../assignments/lista-04.qmd) ([📄 PDF](../assignments/pdf/hw4.pdf){target="_blank"})
+- [📝 **Projeto Computacional 2** — Projeto final: trem de separação, fracionamento de GLP e ciclo Brayton (AB2)](../assignments/projeto-02.qmd) ([📄 PDF](../assignments/pdf/EPET-067-projetos-computacionais-train-sep-glp-brayton-cycle.pdf){target="_blank"})
+:::
+
+## Conexões na disciplina
+
+- **Aula 04 — Análise Nodal do Sistema de Produção**: [📋 Página da Aula](04-nodal-analysis.qmd) · [📖 Manuscrito](04-nodal-analysis/index.html) · [🎞️ Slides](../slides/04-nodal-analysis.qmd)
+- **Aula 06 — Comportamento de Fases e Cálculo Flash**: [📋 Página da Aula](06-phase-diagram-flash-calcs.qmd) · [📖 Manuscrito](06-phase-diagram-flash-calcs/index.html) · [🎞️ Slides](../slides/06-phase-diagram-flash-calcs.qmd)
+- **Aula 07 — Projeto de Facilidades de Produção**: [📋 Página da Aula](07-prod-syst-calc.qmd) · [📖 Manuscrito](07-prod-syst-calc/index.html) · [🎞️ Slides](../slides/07-prod-syst-calc.qmd)
+- **Aula 08 — DWSIM: Comportamento de Fases e ELV**: [📋 Página da Aula](08-dwsim.qmd) · [📖 Manuscrito](08-dwsim/index.html) · [🎞️ Slides](../slides/08-dwsim.qmd)
+
+::: {.callout-tip appearance="simple"}
+⬅️ **Aula Anterior (08)**: [DWSIM: Comportamento de Fases e ELV](08-dwsim.qmd) ([📖 Manuscrito](08-dwsim/index.html) · [🎞️ Slides](../slides/08-dwsim.qmd))
+:::

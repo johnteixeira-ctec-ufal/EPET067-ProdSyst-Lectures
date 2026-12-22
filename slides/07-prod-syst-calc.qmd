@@ -1,0 +1,174 @@
+---
+title: "Projeto de Facilidades de Produção"
+subtitle: "EPET-067 · Instalações de Produção Petrolíferas — Dimensionamento e cálculo das facilidades de produção"
+author: "Prof. Jonathan da Cunha Teixeira"
+institute: "Engenharia de Petróleo · CTEC · UFAL"
+lang: pt-BR
+format:
+  revealjs:
+    theme: [simple, ../assets/css/slides.scss]
+    slide-level: 2
+    navigation-mode: linear
+    slide-number: c/t
+    scrollable: true
+    smaller: true
+    toc: false
+    html-math-method: katex
+    code-copy: true
+    chalkboard: true
+    footer: "EPET-067 · Aula 07 — Projeto de Facilidades de Produção &nbsp;|&nbsp; [📋 Página da Aula](../lectures/07-prod-syst-calc.html) · [📖 Manuscrito](../lectures/07-prod-syst-calc/index.html) · [🎞️ Slides](index.html) · [🏠 Curso](../index.html)"
+    width: 1280
+    height: 720
+---
+## Introdução às Instalações Petrolíferas
+
+### Projeto de facilidades de produção
+
+**Objetivo**: Entender, analisar e projetar o sistema de separadores de produção de petróleo e gás partindo das cartas GPSA (método analítico).
+
+## Sistema de produção
+
+::: {.small}
+
+![](../images/prod_syst_mech.png){width="700px" fig-align="center"}
+
+:::
+
+## Estagios de separação
+
+
+A separação de estágios é um processo no qual misturas de hidrocarbonetos são separadas em fases de vapor e líquido por **múltiplos flashes** de equilíbrio a pressões **consecutivamente** mais baixas. Uma separação em ***dois estágios*** requer **um separador e um tanque de armazenamento**, e uma separação em três estágios requer dois separadores e um tanque de armazenamento. O tanque de armazenamento é sempre contado como o estágio final da separação vapor-líquido.
+
+A separação de estágios reduz a pressão um pouco de cada vez, em etapas ou estágios, resultando em um líquido de tanque de estoque mais estável. Normalmente, um líquido de tanque de estoque estável pode ser obtido por uma separação de estágios de **não mais que quatro estágios**.
+
+![](../images/production-scheme.png){width="30px" fig-align="center"}
+
+## Estágios de separação: predição
+
+* Em sistemas de separação de **gás-associado de alta pressão** $\rightarrow$ **redução** gradual da **pressão** $\rightarrow$ aumentar significativamente a **recuperação dos líquidos** do tanque de estoque.
+
+* **Predição do desempenho** de um sistema de separação de múltiplos estágios pode ser realizada com **simuladores composicionais/processos** usando a **composição inicial do fluxo de poço** e as **temperaturas** e **pressões** operacionais dos vários **estágios**.
+
+![](../images/sim-process.png){width="800px" fig-align="center"}
+
+## Número de estágios de separação
+
+* 3 a 4 estágios de separação teoricamente aumentam a recuperação de líquido em relação à separação de dois estágios
+* $>$ 4 **raramente compensa o custo** dos separadores adicionais. 
+* Normalmente **dois estágios de separação mais o tanque de estoque** são praticamente ótimos!
+* A recuperação de líquido para separação em 2-estágios em relação à separação em estágio único geralmente varia de 2% a 25% nas recuperações de líquido.
+
+### Dimensionamento
+
+1. p e T operacionais do 1° estágios são geralmente determinada pela p e T da linha de fluxo características operacionais do poço. 
+1. A pressão geralmente varia de [600, 1200] psi ou [42, 83] bar. Quando a p da linha de fluxo > 42 bar $\rightarrow$ 1° estágio "anda"/opera na p e T da linha de fluxo.
+1. As pressões nas separações de baixo estágio podem ser determinadas com base em taxas de pressão e temperatura iguais entre os estágios:
+
+$$R_p = \left(\frac{p_1}{p_{st}}\right)^\frac{1}{N_{sep}}\quad e\quad R_T = \left(\frac{T_1}{T_{st}}\right)^\frac{1}{N_{sep}}\ (T\ \text{absoluta, K ou °R})$$
+
+sendo: $R_\varphi$ razão de queda de p/T inter-estágios, $\varphi_1$ p/T no 1° estágio (linha de produção), $\varphi_{st}$ p/T nas condições de armazenamento (ou condição padrão), $N_{sep}$ = número de estágios - 1.
+
+## Cálculo da p e T dos estágios de separação
+
+Uma separação em três estágios é proposta para tratar uma corrente de poço a uma pressão de fluxo de 1100 psia (~ 76 bar) e 140°F (~60ºC). Calcule as pressões e temperaturas em cada estágio de separação.
+
+![](../images/3stages-sep.png){height="420px" fig-align="center"}
+
+## Cálculo da p e T dos estágios de separação: formulário
+
+* Queda de pressão e temperatura
+
+$$R_p = \left(\frac{p_1}{p_{st}}\right)^\frac{1}{N_{sep}}\quad e\quad R_T = \left(\frac{T_1}{T_{st}}\right)^\frac{1}{N_{sep}}\ (T\ \text{absoluta, K ou °R})$$
+
+* Pressão e temperatura na condição de armazenamento
+  * Condição-padrão (14.7 psia e 60°F)
+  * Condição do tanque de armazenagem (depende das operações que ocorrem na facilidade)
+
+* Projeto: pressão de $\approx 76\rightarrow 1.01325$ bar e temperatura de $\approx 60°\rightarrow 15.6°$ C
+
+![](../images/3stages-sep.png){height="350px" fig-align="center"}
+
+## Cálculo flash usando cartas GPSA
+
+**Def.:** Cálculo para determinar a **quantidade e a composição de líquido e vapor** presentes em uma mistura a uma pressão e temperatura especificada
+
+**Eq.:** Obtidas através da **combinação** dos *balanço de material geral, componente e relação de equilíbrio*, gerando a equação de Rachford-Rice (RR):
+
+$$\sum_{i=1}^\mathcal{C}\frac{(1-K_i)z_i}{L+K_i(1-L)}=0\ ou\ \sum_{i=1}^\mathcal{C}\frac{(1-K_i)z_i}{V(K_i-1)+1}=0$$
+
+* Utilizamos as cartas para obter os valores de $K_i$ para uma pressão de "convergência" específica (entrando com $p$ e $T$ operacionais).
+
+$$\sum_{i=1}^\mathcal{C}\frac{(1-{\color{red}K_i})z_i}{L+{\color{red}K_i}(1-L)}=0\ ou\ \sum_{i=1}^\mathcal{C}\frac{(1-{\color{red}K_i})z_i}{V({\color{red}K_i}-1)+1}=0$$
+
+
+## Cartas GPSA: Leitura
+
+* Dado o par (<span style="color:blue;">30 bar, 60°C</span>) alinhamos na carta para encontrar o $K_i$
+
+![](../images/C5-read.png){height="500px" fig-align="center"}
+
+
+## Cálculo flash usando cartas GPSA
+
+A composição molar da linha de produção foi medida em laboratório conforme tabela abaixo. Estime: a composição e massa específica do óleo e do gás, além da GOR. Para isso, assuma que a pressão do separador é de 300 psia (~20 barsa) e a temperatura do separador de 120 °F (~49°C).
+
+| Componentes | composição molar |
+| ----------- | -----------------|
+| C1  | 0.8261 |
+| C4  | 0.1501 |
+| C7  | 0.0238 |
+
+![](../images/flash-sep.png){height="380px" fig-align="center"}
+
+## Memória de cálculo
+
+* RR:
+
+$$\sum_{i=1}^\mathcal{C}\frac{(1-K_i)z_i}{L+K_i(1-L)}=0\ ou\ \sum_{i=1}^\mathcal{C}\frac{(1-K_i)z_i}{V(K_i-1)+1}=0$$
+
+* massa específica do óleo (líquido) e gás:
+
+$$\frac{1}{\rho_L} = \sum_{i=1}^\mathcal{C}\frac{w_i}{\rho_{Li}},\ w_i=\frac{x_iMW_i}{\sum_j x_jMW_j}\ e\ \rho_g = \frac{MW_{a}^V p_{sep}}{z R T_{sep}}$$
+
+* GOR (volumes nas condições do separador):
+
+$$GOR = \frac{V_g}{V_L}=\frac{z V R T_{sep}\rho_L}{p_{sep}MW_a^LL}$$
+
+---
+
+![](../images/C1-C8.png){width="370px"}
+
+---
+
+![](../images/pvt-gas.png){width="400px"}
+
+---
+
+![](../images/gn-z.png){width="370px"}
+
+## Referências
+
+::: {.small}
+
+1. Guo, B., Liu, X., Tan, X. Petroleum Production Engineering. United Kingdom: Elsevier Science. 2017.
+1. Guo, B., Ghalambor, A., Lyons, W. C. Petroleum Production Engineering, A Computer-Assisted Approach. Netherlands: Elsevier Science. 2011.
+1. McCain, W.D. The Properties of Petroleum Fluids. Pennwell, 2nd Ed., 1990
+1. Danesh, A, PVT and Phase Behaviour of Petroleum Reservoir Fluids.Elsevier, 1998.
+1. Gas Processors Suppliers Association. “Engineering Data Book 9 th Edition. Tulsa.
+1. Poling, B.E. Prausnitz, J.M., O'Connell, J.P, The Properties of Gases and Liquids, McGraw-Hill, New York, 2000.
+
+:::
+
+## Material complementar {.unnumbered}
+
+::: {.small}
+
+- 📖 [**Notas de Aula Expandidas (Manuscript)**](../lectures/07-prod-syst-calc/index.html)
+- 📋 [**Página da Aula 07 no Portal do Curso**](../lectures/07-prod-syst-calc.qmd)
+- ⬇️ [**Baixar Apresentação em PDF**](pdf/07-prod-syst-calc.pdf){target="_blank"}
+- 📝 [**Lista 04** — Separação flash, constantes de equilíbrio e trem de três estágios (AB2)](../assignments/lista-04.qmd)
+- 📝 [**Projeto Computacional 2** — Projeto final: trem de separação, fracionamento de GLP e ciclo Brayton (AB2)](../assignments/projeto-02.qmd)
+
+⬅️ **Anterior**: [06 · Comportamento de Fases e Cálculo Flash](06-phase-diagram-flash-calcs.qmd) ([📖 Manuscrito](../lectures/06-phase-diagram-flash-calcs/index.html)) · ➡️ **Próxima**: [08 · DWSIM: Comportamento de Fases e ELV](08-dwsim.qmd) ([📖 Manuscrito](../lectures/08-dwsim/index.html))
+
+:::
